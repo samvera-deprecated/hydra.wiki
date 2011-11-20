@@ -165,7 +165,7 @@ So, two key points:
 # always change code at the app level, and never change anything in vendor/plugins.
 </b>
 
-"INITIAL_APP_MODS":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.INITIAL_APP_MODS.html explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.
+"Initial App Mods":https://github.com/projecthydra/hydra-head/wiki/Initial-App-Mods explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.
 
 
 h2. The new Content Type: JournalArticle
