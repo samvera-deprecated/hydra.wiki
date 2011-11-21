@@ -1,5 +1,5 @@
 h2. Solr Errors 
 
-h3. no searcher 'permissions' means that you haven't copied the solr configs into jetty
+h3. No searcher 'permissions' 
 
 When Solr complains that there is no searcher 'permissions', it means that you haven't copied the solr configs into jetty. You can fix this by running  <pre>rake hydra:jetty:config</pre> then stoping and starting jetty.
