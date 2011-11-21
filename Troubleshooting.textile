@@ -1,3 +1,5 @@
+Also see [[How do I ...]]
+
 h2. Solr Errors 
 
 h3. No searcher 'permissions' 
