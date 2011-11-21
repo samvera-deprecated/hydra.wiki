@@ -1,18 +1,18 @@
 Welcome to the hydra-head wiki!
 
-We maintain an introductory tutorial on [[Getting Started Building Your Own Hydra Application]]
+We maintain an introductory tutorial on [[Getting Started Building Your Own Hydra Application|How to get started]]
 
 Our FAQ page is called [[How do I ...]]
 
 When building a hydra-based application, you will enjoy knowing the info in these pages:
 
-* [[Defining a custom Controller that Manipulates Hydra Assets]]
-* [[Defining a custom Hydra Model]]
-* [[Understanding Hydra Access Controls]]
+* [[Defining a custom Controller that Manipulates Hydra Assets|How to create a hydra controller]]
+* [[Defining a custom Hydra Model|How to define a hydra model]]
+* [[Understanding Hydra Access Controls|Hydra Access Controls]]
 * [[Rake Tasks]]
 
 If you are making changes to the hydra-head code itself, you will want to read
 
-* [[Directions to Clone and Test the Rails 3 hydra-head Code]]
-* [[Git Workflow (with command line examples) for working on Hydra Projects]]
+* [[Directions to Clone and Test the Rails 3 hydra-head Code|testing the plugin]]
+* [[Git Workflow (with command line examples) for working on Hydra Projects|git workflow]]
 
