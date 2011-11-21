@@ -9,13 +9,11 @@ This tutorial is a work in progress.  We are actively seeking feedback.  If you 
 
 h2. What you will learn from this document
 
-Set up a Hydra Head (a Rails app that uses the hydra-head plugin) and run it.
-Define a new Content Type called JournalArticle.
-# Define the ActiveFedora Model for JournalArticles
-# Index JournalArticles into solr
-# Customize how JournalArticles appear in search results
-# Define JournalArticles “show” view
-# Define JournalArticles “edit” view 
+# Set up a Hydra Head (a Rails app that uses the hydra-head plugin) and run it
+# Understand how Hydra fits into and uses Rails MVC (Model, View, Controller) structures
+# Define an ActiveFedora Model for JournalArticles
+# Define Controller & Views for Creating, Editing, Viewing and Deleting Journal Articles
+# Customize how JournalArticles appear in Blacklight search results
 
 h2. Set up a new Hydra Head
 
@@ -42,7 +40,7 @@ _Stop any copies of jetty (or anything else using port 8983) before running this
 
 <pre>
   rake hydra:jetty:config 
-  rake hydra:jetty:start
+  rake jetty:start
 </pre>  
 
 This will start up a pre-configured jetty instance running Fedora and Solr on port 8983.
@@ -167,6 +165,11 @@ So, two key points:
 
 "Initial App Mods":https://github.com/projecthydra/hydra-head/wiki/Initial-App-Mods explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.
 
+h2. Hydra and Rails MVC (Model, View, Controller)
+
+In an MVC framework, the Model defines the attributes and behaviors of your various objects, allowing you to persist those objects and retrieve them.  By default, Rails Models uses ActiveRecord to persist & retrieve objects using SQL databases.  With Hydra, we use ActiveFedora to connect with Fedora and Solr instead of a SQL database.  
+
+Controllers handle requests from clients (ie. HTTP requests from a web browser), loading the necessary information and rendering the appropriate responses (ie. HTML pages returned to the browser).  They use your Models to load the information and they use your Views to render the response.  In this way, Controllers are like connectors or coordinators -- they coordinate the flow of activity in your application when it receives requests.
 
 h2. The new Content Type: JournalArticle
 
@@ -397,101 +400,63 @@ h3. Test Your Work
 
 (specs?  if features ... jetty must be running?)
 
-h3. Loading your new Model in the Rails App
+Now that you've defined the Model, you need to define the Controller & Views for Creating, Retrieving, Updating and Deleting (CRUD) Journal Articles.
 
-If you have put the new files you've created into app/models and/or the lib directory, then they will be automatically loaded by the application when you run it using 'rails server' or 'rails console'.
+h2. Defining Journal Articles Controller and Views
 
-h2. Play with JournalArticle objects in the Rails Console
+<pre> 
+# spec/controllers/journal_articles_controller_spec.rb
+describe JournalArticlesController do
 
-First, rather than using the UI of the Rails app, let's interact directly with the code for a bit.
-
-If they are not already running, start up Fedora and Solr on port 8983:
-
-<pre>rake hydra:jetty:start</pre>
-
-Now bring up the Rails console (command line interface for interacting with your Rails app)
-
-<pre>rails console</pre>
-
-h3. (1) Create a new JournalArticle Object
-
-In the console, create a JournalArticle object by entering these lines:
-
-<pre>
-  article = JournalArticle.new
-  article.save
-  # In case you're curious, explore a bit...
-  article.pid
-  article.datastreams.keys
-  article.datastreams["descMetadata"].class
-  article.datastreams["rightsMetadata"].class
-  article.relationships
+  describe "creating" do
+    it "should render the create page"
+       get :new
+       assigns[:journal_article].should be_kind_of JournalArticle
+       renders.should == "new"
+    end
+  end
+end
 </pre>
 
-h3. (2) Set Basic Access Controls on the JournalArticle Object
+... no controller ...
 
-The access controls in the hydra-head plugin work on the assumption that you will put your access controls information into a datastream called rightsMetadata and then index the values from that datastream into Solr.  The plugin provides all the tools that you need in order to do this.  Most of the work is handled for you by this line in your model:
-
-<pre>
-  has_metadata :name => "rightsMetadata", :type => Hydra::RightsMetadata
-</pre>
-
-The plugin defaults to *denying access* when the permissions are unclear.  This means that in cases where there is no rightsMetadata datastream or the information in the datastream is unclear or incomplete, the Hydra head will act like the object does not exist.  _The object will not show up in search results and you will not be able to view it._
-
-To give yourself permission to view and edit an object, you need to set those permissions.  For example, if we want the object to show up in search results for everyone but we only want a user called archivist1@example.com to edit it, we can do the following:
+h3. URL Routing for JournalArticles
 
 <pre>
-  article = JournalArticle.load_instance("changeme:30")
-  article.permissions({"group"=>"public"}, "read")
-  article.permissions({"person"=>"archivist1@example.com"}, "edit")
-  article.save
+# config/routes.rb
+...
+   resources :journal_articles
+...
 </pre>
 
-hydra-head provides you with tools to expose a permissions editor to your end-users.  This allows them to control who can discover/read/download/edit the objects they create.
-
-h3. (3) Save the Changes into Fedora
-
-Any time you change an object, you must tell the application when to save those changes to Fedora by calling .save
-
-<pre>article.save</pre>
-
-h3. How to Explicitly (re)Index the JournalArticle in Solr 
-
-By default, ActiveFedora automatically updates Solr whenever you save an object to Fedora.  If you want to re-index it, all you have to do is load an instance of the object and call its update_index method.  For example, if you wanted to update an object that has a pid "changeme:30", you could do it like this:
+h3. Defining the JournalArticlesController
 
 <pre>
-  article = JournalArticle.load_instance("changeme:30")
-  article.update_index
+# app/controllers/journal_articles_controller.rb
+class JournalArticlesController < ApplicationController
+  def new
+    @journal_article = JournalArticle.new
+  end
+end
 </pre>
 
-Internally, the update_index method uses Solrizer to get the object into Solr.  Solrizer is specifically designed to help you keep your solr indexes up to date.
+h3. The "Create" View
 
-"Solrizer Documentation":http://hudson.projecthydra.org/job/solrizer/Documentation/
+h4. Cucumber Test for "Create" View
 
-"Solrizer on GitHub":https://github.com/projecthydra/solrizer
+<pre>
+Given I am logged in as archivist1@example.com
+And I am on the home page
+When I click "Add a Journal Article"
+Then I should see ...
+When I fill in ...
+And I click "Create this Journal Article"
+Then I should see "Journal Article 'My title' created."
+</pre>
 
-Solrizer is able to figure out how to index XML based on the OM Terminologies you've defined.  It defaults to indexing nearly everything in generic ways, but there are many ways to customize this behavior. See the "Solrizer Documentation":http://hudson.projecthydra.org/job/solrizer/Documentation/ for more information about how it works.
-
-h2. Defining Custom Views for JournalArticles
-
-Now that you've created a couple objects and indexed them, you can view them in the application.  Remember, _objects will not show up in search results unless the permissions are set properly in rightsMetadata_.
-
-h3. Add a link to create an Article
+h4. "Add a Journal Article" button
 
 First, we need to add a link to the Hydra Head that lets you create Journal Articles.  To do this, you need to override the _add_asset_links view partial.  Here's the cucumber test for what you want:
-
-<pre>
-  Feature: Button to Add Articles
-    In order to create Journal Articles
-    As a person with submit permissions
-    I want to see a button for adding articles
-
-    Scenario: button to add articles on home page
-      Given I am logged in as "archivist1@example.com"
-      When I am on the home page
-      Then I should not see "Add a MODS Asset"
-      And I should see "Add an Article"
-</pre>
 
 hydra-head puts a list of "add asset" links into the user_util_links section of the page.  This list is defined in app/views/_add_asset_links.html.erb. By default, this list includes links for adding Images, MODS Assets and Generic Content.  We want it to have just one link -- create an Article.  To override the list, create a file at app/views/_add_asset_links.html.erb and put this into it:
 
@@ -499,46 +464,179 @@ hydra-head puts a list of "add asset" links into the user_util_links section of 
   <div id="select-item-box">
     <ul id="select-item-list">
       <li>
-        <%= link_to_create_asset 'Add an Article', 'journal_article' %>
+        <%= link_to new_journal_article 'Add a Journal Article' %>
       </li>
     </ul>
   </div>
 </pre>
 
-Now start your application and visit http://localhost:3000
+h4. Form for Creating Journal Articles
 
-h3. Default Views
+h4. Controller "Create" Method
+
+<pre>
+# spec/controllers/journal_articles_controller_spec.rb
+describe JournalArticlesController do
+
+  describe "creating" do
+    it "should render the create page" do
+       ...
+    end
+    it "should support create requests" do
+       post :create, :journal_article=>{"title"=>"My title"}
+       ja = assigns[:journal_article]
+       ja.title.should == "My title"
+    end
+  end
+end
+</pre>
+
+Restart the app, load up http://localhost:3000/journal_articles/new and try it out.
+
+h3. The "Edit" View
+
+h4. The Fixture Object for tests
+
+h4. Cucumber Test for "Edit"
+
+<pre>
+  Given I am on the edit page for "hydra:fixture_journal_article"
+  And I fill in "Title" with "The History of Hopscotch"
+  When I click "Save"
+  Then I should see "The History of Hopscotch has been updated."
+</pre>
+
+h4. Controller Edit & Update Methods
+
+<pre>
+# spec/controllers/journal_articles_controller_spec.rb
+describe JournalArticlesController do
+
+  describe "creating" do
+    ...
+  end
+
+  describe "editing" do
+    it "should support edit requests" do
+       get :edit, :id=>"hydra:fixture_journal_article"
+       assigns[:journal_article].should be_kind_of JournalArticle
+       assigns[:journal_article].pid.should == "hydra:fixture_journal_article"
+    end
+    it "should support updating objects" do
+       put :update, :journal_article=>{"title"=>"My Newest Title"}
+       ja = assigns[:journal_article]
+       ja.title.should == "My Newest Title"
+    end
+  end
+end
+</pre>
+
+<pre>
+# app/controllers/journal_articles_controller.rb
+class JournalArticlesController < ApplicationController
+  def new
+    ...
+  end
+
+  def edit
+    @journal_article = JournalArticle.find(params[:id])
+  end
+
+  def update
+    @journal_article = JournalArticle.find(params[:id])
+    @journal_article.update_attributes(params[:journal_article])
+    redirect_to :edit
+  end
+end
+</pre>
+
+h4. Form for Editing Journal Articles
+
+<pre>
+# app/views/journal_articles/edit.html.erb
+<%= form_for @journal_article do |f| %>
+  <%= f.label :title %>
+  <%= f.text_field :title %>
+  <%= f.submit "Save"
+<% end %>
+</pre>
+
+h3. The Show Page
+
+h4. Controller "Show" Method
+
+The show method definition is almost identical to the edit method.  With time, the two methods will accumulate different logic within your application, but for now they both have one basic role: load the requested object and pass it into the requested view template.
+
+<pre>
+# app/controllers/journal_articles_controller.rb
+class JournalArticlesController < ApplicationController
+  def new
+    ...
+  end
+
+  def show
+    @journal_article = JournalArticle.find(params[:id])
+  end
+
+  def edit
+    @journal_article = JournalArticle.find(params[:id])
+  end
+
+  def update
+    ...
+  end
+end
+</pre>
+
+h4. View Template for "Show"
 
 
-JournalArticles will show up with the default views until you create custom views for that content type
+<pre>
+# app/views/journal_articles/edit.html.erb
+<h1><%= @journal_article.title %></h1>
+<dl>
+  <dt>Title</dt>
+  <dd>
+    <%= @journal_article.title %>
+  </dd>
+  <dt>Journal</dt>
+  <dd>
+    <%= @journal_article.journal_title %>
+  </dd>
+</dl>
+</pre>
 
-search results, facets
-detail & edit views
+h2. Journal Articles in Blacklight Search Results
 
-h3. Customize how JournalArticles appear in search results
+h3. Look at the Solr Document for a Journal Article
 
-h3. Change the Search Result Headings
+title_t, journal_title_t
 
-h3. Define JournalArticles “show” view
+active_fedora_model_s and Blacklight.config[:display_type]
 
+h3. The _index partial
 
-h3. Define JournalArticles “edit” view
+<pre>
+# app/views/journal_articles/_index.html.erb
+<dl>
+  <dt>Title</dt>
+  <dd>
+    <%= document["title_t"] %>
+  </dd>
+  <dt>Journal</dt>
+  <dd>
+    <%= document["journal_title_t"] %>
+  </dd>
+</dl>
+</pre>
 
+h2. Access Controls in your Edit Forms
 
-displaying MODS edit
-rednering permissions_edit views
-rendering file uploader
+h3. Cucumber Test
 
-h3. The File List
+h3. The Permissions Partial in hydra-head
 
--- show & edit
-
-h2. Miscellaneous
-
-
-* Link to info on overriding styling
-* Overriding Helpers
-
+h3. Look at PermissionsController in hydra-head
 
 h2. Reference
 
