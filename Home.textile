@@ -1,3 +1,5 @@
+h1. Hydra Head Developer Wiki
+
 Welcome to the hydra-head wiki!
 
 h2. Getting Started
