@@ -4,6 +4,8 @@ Welcome to the hydra-head wiki!
 
 h2. Getting Started
 
+Installation instructions are in the "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/. 
+
 We maintain an introductory tutorial on [[Getting Started Building Your Own Hydra Application|How to get started]]
 
 h2. Reference for Hydra Implementers
