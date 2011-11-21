@@ -2,6 +2,8 @@ h1. How Do I ...
 
 This is a list of questions a Hydra implementer might ask, and where to find the appropriate documentation.
 
+Also see [[Troubleshooting]]
+
 h4. Determine How (ActiveFedora, OM, Solrizer, Solrizer-Fedora, Blacklight ...) fits into the Hydra stack and what it is responsible for?
 
 h4. Learn more about test first development?
