@@ -63,7 +63,7 @@ If Rails still does not seem to be working properly, consult the output on the c
 
 h2. Tour: Out of the Box
 
-Now that you've set up an empty Hydra Head, you might want to walk through the [[Out of the Box]] tour.  That page simply tours through what comes out of the box with hydra-head and lets you run the hydra-head tests within your app in case you want to confirm that everything was installed properly.   
+Now that you've set up an empty Hydra Head, you might want to walk through the [[Out of the Box Tour]].  That page simply tours through what comes out of the box with hydra-head and lets you run the hydra-head tests within your app in case you want to confirm that everything was installed properly.   
 
 Otherwise, to learn how to actually create a Rails app using hydra-head, continue reading on this page.
 
