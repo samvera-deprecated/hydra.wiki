@@ -11,9 +11,15 @@ h2. What you will learn from this document
 
 # Set up a Hydra Head (a Rails app that uses the hydra-head plugin) and run it
 # Understand how Hydra fits into and uses Rails MVC (Model, View, Controller) structures
-# Define an ActiveFedora Model for JournalArticles
+# Define an ActiveFedora Model for JournalArticles
 # Define Controller & Views for Creating, Editing, Viewing and Deleting Journal Articles
 # Customize how JournalArticles appear in Blacklight search results
+
+We maintain a reference copy of the Hydra Head that is described in this Tutorial.  It contains working versions of all the Models, Controllers, Views, and tests that you will be creating.  If you get stuck, take a look at those files for ideas.  We also maintain a Hudson build for this reference copy in order to ensure that all of the tests pass.
+
+The code: http://github.com/projecthydra/hydra-tutorial-application
+The Hudson Build: http://hudson.projecthydra.org/job/hydra-tutorial-app/
+
 
 h2. Set up a new Hydra Head
 
@@ -230,6 +236,7 @@ The constraints of a metadata schema sometimes force us to put information into 
 
 h5. Unit tests for the expected behaviors of a JournalArticleModsDatastream 
 
+This test is a bit more fine-grained than you really need, but it lets you see how you can access the information in an XML Datastream with OM.
 <pre>
 # spec/datastreams/journal_article_mods_datastream_spec.rb
 require 'spec_helper'
@@ -419,15 +426,23 @@ Here's an example of what rightsMetadata XML looks like:
   </rightsMetadata>
 </pre>
 
+
+The Hydra::RightsMetadata datastream definition is provided by hydra-head, so we don't need to implement it or write tests for it.
+
 h4. RELS-EXT & DC Datastreams (Fedora defaults)
 
 There are two special datastreams that Fedora creates for you -- the DC datastream and the RELS-EXT datastream.  We don't really use the DC datastream.  It contains simple Dublin Core metadata that mainly exists for Fedora's internal use.  The RELS-EXT datastream contains RDF representing the relationships between the objects in a Fedora repository.  ActiveFedora and Hydra both use these RDF relationships in a number of ways.  For more information about how to work with RDF relationships in ActiveFedora, see the ActiveFedora documentation links at the end of this tutorial.
 
 h3. Defining the Model and adding the Datastreams to it
 
+Now we're ready to assemble the JournalArticle model and make its tests pass.  First, rerun the tests to see them pass:
+
+<pre>rake spec</pre>
+
 <b><i>Create a file in app/models called journal_article.rb</i></b> and put these lines into it:
 
 <pre>
+# app/models/journal_article.rb
 # a Fedora object for the Journal Article hydra content type
 class JournalArticle < ActiveFedora::Base
   include Hydra::ModelMethods
@@ -437,18 +452,78 @@ class JournalArticle < ActiveFedora::Base
 end
 </pre>
 
-<b>(CAN WE DO TESTING NOW?)</b>
+Rerun the tests in journal_article_spec.rb and you will see actual failures (probably in red) instead of the error message about JournalArticle being undefined.
+
+<pre>rspec ./spec/models/journal_article_spec.rb</pre>
+
+<pre>
+.F
+
+Failures:
+
+  1) JournalArticle should have the attributes of a journal article and support update_attributes
+     Failure/Error: @article.update_attributes( attributes_hash )
+     ActiveFedora::UnknownAttributeError:
+       unknown attribute: end_page
+     # ./spec/models/journal_article_spec.rb:31
+
+Finished in 7.51 seconds
+2 examples, 1 failure
+
+Failed examples:
+
+rspec ./spec/models/journal_article_spec.rb:19 # JournalArticle should have the attributes of a journal article and support update_attributes
+</pre>
+
+"2 examples, 1 failure" means that the first test is now passing.  You have defined the datastreams correctly using has_metadata.  Now we need to make the JournalArticle model delegate the attributes we want to the descMetadata datastream.  To do that, add these lines into the JournalArticle class defnition:
+
+<pre>
+  # The delegate method allows you to set up attributes on the model that are stored in datastreams
+  # When you set :unique=>"true", searches will return a single value instead of an array.
+  delegate :title, :to=>"descMetadata", :unique=>"true"
+  delegate :abstract, :to=>"descMetadata", :unique=>"true"
+  
+  delegate :start_page, :to=>"descMetadata"
+  delegate :end_page, :to=>"descMetadata"
+  delegate :publication_date, :to=>"descMetadata"
+  delegate :journal_title, :to=>"descMetadata"
+  delegate :journal_volume, :to=>"descMetadata"
+  delegate :journal_issue, :to=>"descMetadata"  
+</pre>
 
 
 h3. Test Your Work
 
-<b>THE TESTS WE WROTE ABOVE SHOULD PASS NOW ...</b>
+Now rerun the tests.  They should all pass.
 
-(specs?  if features ... jetty must be running?)
+<pre>
+rspec ./spec/models/journal_article_spec.rb
+
+..
+
+Finished in 8.09 seconds
+2 examples, 0 failures
+</pre>
+
+<pre>rake spec
+....*
+
+Pending:
+  User add some examples to (or delete) /Users/matt/Develop/projects/hydra-tutorial-app/spec/models/user_spec.rb
+    # Not Yet Implemented
+    # ./spec/models/user_spec.rb:4
+
+Finished in 8.12 seconds
+5 examples, 0 failures, 1 pending
+</pre>
+
+The test that's marked "pending" was generated when you ran the blacklight generator.  You can either add some assertions to it or delete it in order to make your test suite "green" (everything passing, nothing pending). 
+
+
+h2. Defining Journal Articles Controller and Views
 
 Now that you've defined the Model, you need to define the Controller & Views for Creating, Retrieving, Updating and Deleting (CRUD) Journal Articles.
 
-h2. Defining Journal Articles Controller and Views
 
 <pre> 
 # spec/controllers/journal_articles_controller_spec.rb
