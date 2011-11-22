@@ -118,11 +118,64 @@ This tutorial will only cover the very basics of defining an ActiveFedora Model 
 
 h3. Tests to Define Expected Behaviors
 
-(<b>MUST HAVE EXAMPLES HERE PERTINENT TO EXPECTED JOURNAL ARTICLE BEHAVIORS</b>)
+These tests describe how our JournalArticle objects will behave once the Model is fully defined.  We will have to do a few things before these tests pass, but it's important to define your goals before you start coding.
+
+<pre>
+# spec/models/journal_article_spec.rb
+require File.expand_path(File.dirname(__FILE__) + '/../spec_helper')
+
+describe JournalArticle do
+  
+  before(:each) do
+    # This gives you a test article object that can be used in any of the tests
+    @article = JournalArticle.new
+  end
+  
+  it "should have the specified datastreams" do
+    # Check for descMetadata datastream with MODS in it
+    @article.datastreams.keys.should include("descMetadata")
+    @article.descMetadata.class.should == JournalArticleModsDatastream
+    # Check for rightsMetadata datastream
+    @article.datastreams.keys.should include("rightsMetadata")
+    @article.rightsMetadata.should == Hydra::RightsMetadata
+  end
+  
+  it "should have the attributes of a journal article and support update_attributes" do
+    attributes_hash = {
+      "title" => "All the Awesome you can Handle",
+      "abstract" => "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "journal_title" => "The Journal of Cool",
+      "publication_date" => "1967-11-01",
+      "journal_volume" => "3",
+      "journal_issue" => "2",
+      "start_page" => "25",
+      "end_page" => "30",
+    }
+    
+    @article.update_attributes( attributes_hash )
+    
+    @article.title.should == attributes_hash["title"]
+    @article.abstract.should == attributes_hash["abstract"]
+    @article.journal_title.should == attributes_hash["journal_title"]
+    @article.publication_date.should == attributes_hash["publication_date"]
+    @article.journal_volume.should == attributes_hash["journal_volume"]
+    @article.journal_issue.should == attributes_hash["journal_issue"]
+    @article.start_page.should == attributes_hash["start_page"]
+    @article.end_page.should == attributes_hash["end_page"]
+  end
+end
+</pre>
 
 h4. Run the tests
 
 The test code should execute but the tests should fail because we haven't written the code yet.
+
+On the command line, run <pre>rake spec</pre>
+
+You should get an error complaining that
+<pre>spec/models/journal_article_spec.rb:3: uninitialized constant JournalArticle (NameError) </pre>
+
+This is because we haven't defined the Model yet. Now let's define the JournalArticle Model, but first we have to define the datastream that will contain its MODS XML descriptive metadata.
 
 h3. Defining the Datastreams
 
@@ -175,9 +228,76 @@ Example of the MODS XML we will be creating:
 
 The constraints of a metadata schema sometimes force us to put information into structures that don't map directly to the vocabulary that we use when talking about that information.  The "title" has ended up in a spot that you might call the "mods titleInfo title" and the "start page" has ended up in a spot that you might call the <pre>"mods host-relatedItem part pages-extent start"</pre> or <pre>"//mods/relatedItem[@type=host]/part/extent[@unit='pages']/start"</pre> ... quite the mouthful, isn't it?  This is where OM comes in.  OM lets us define a Terminology that will allow us to access values in the xml based on our natural vocabulary (title, start page, etc.) while also allowing us to access those same values using the more cumbersome XML-speak when necessary.
 
-h5. WRITE TESTS HERE!  (for the expected behaviors of a descMetadata datastream model?)
+h5. Unit tests for the expected behaviors of a JournalArticleModsDatastream 
 
-specs to test model?  features?
+<pre>
+# spec/datastreams/journal_article_mods_datastream_spec.rb
+require 'spec_helper'
+
+describe JournalArticleModsDatastream do
+  before(:each) do
+    @mods = fixture("article_mods_sample.xml")
+    @ds = JournalArticleModsDatastream.from_xml(@mods)
+  end
+  it "should expose bibliographic info for journal articles with explicit terms and simple proxies" do
+    @ds.mods.title_info.main_title.should == ["SAMPLE ARTICLE TITLE"]
+    @ds.title.should == ["SAMPLE ARTICLE TITLE"]
+    @ds.abstract.should == ["THIS IS AN ABSTRACT"]
+    @ds.journal.title_info.main_title.should == ["SAMPLE HOST JOURNAL TITLE"]   
+    @ds.journal_title.should == ["SAMPLE HOST JOURNAL TITLE"]   
+    @ds.journal.issue.date.should == ["FEB. 2007"]
+    @ds.publication_date.should == ["FEB. 2007"]
+    @ds.journal.issue.volume.number.should == ["2"]
+    @ds.journal_volume.should == ["2"]
+    @ds.journal.issue.level.number.should == ["18"]
+    @ds.journal_issue.should == ["18"]
+    @ds.journal.issue.pages.start.should == ["195"]
+    @ds.start_page.should == ["195"]
+    @ds.journal.issue.pages.end.should == ["230"]
+    @ds.end_page.should == ["230"]
+  end
+
+  
+  it "should expose nested/hierarchical metadata" do
+    @ds.author.first_name.should == ["George","Abraham"]
+    @ds.author.last_name.should == ["Washington", "Lincoln"]
+    @ds.author.role.text.should == ["Creator", "Contributor"]
+    @ds.author(0).first_name.should == ["George"]
+    @ds.author(0).last_name.should == ["Washington"]
+    @ds.author(0).role.text.should == ["Creator"]
+  end
+end
+</pre>
+
+
+You need to add this simple method to your spec helper so that the tests will be able to load xml files from the spec/fixtures directory.
+
+<pre>
+# spec/spec_helper.rb
+...
+Spec::Runner.configure do |config|
+
+  ...
+
+  def fixture(file)
+    File.new(File.join(File.dirname(__FILE__), 'fixtures', file))
+  end
+end
+</pre>
+
+Now download the sample MODS xml from https://raw.github.com/projecthydra/hydra-tutorial-application/master/spec/fixtures/journal_article_mods_sample.xml and save it as spec/fixtures/journal_article_mods_sample.xml
+
+Now run the test to see it fail before we write the code to make it pass.  We know that the journal_article_spec.rb tests are still failing, so instead of using rake spec to run all the tests, we will just run this one spec file from the command line:
+
+<pre>rspec spec/datastreams/journal_article_mods_datastream_spec.rb</pre>
+
+You should see an error that includes a message like this: 
+
+<pre>hydra-tutorial-app/spec/datastreams/journal_article_mods_datastream_spec.rb:3: uninitialized constant JournalArticleModsDatastream (NameError)</pre>
+
+Now we will define the JournalArticleModsDatastream class so the test will pass.
+
+
 
 h5. Coding the descMetadata Datastream model
 
@@ -186,6 +306,8 @@ Here's how we define the datastream class for the descMetadata.  Notice that we 
 <b><i>Create a new file in app/models called journal_article_mods_datastream.rb</i></b> and put this into it (NOTE: you could also save this file as lib/journal_article_mods_datastream.rb and get the same results):
 
 <pre>
+# app/models/datastreams/journal_article_mods_datastream.rb
+
 # a Fedora Datastream object containing Mods XML for the descMetadata 
 # datastream in the Journal Article hydra content type, defined using 
 # ActiveFedora and OM.
@@ -198,7 +320,7 @@ class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
     t.title_info(:path=>"titleInfo") {
       t.main_title(:index_as=>[:facetable],:path=>"title", :label=>"title")
     }
-    t.author {
+    t.author(:path=>"name", :attributes=>{:type=>"personal"}) {
       t.first_name(:path=>"namePart", :attributes=>{:type=>"given"})
       t.last_name(:path=>"namePart", :attributes=>{:type=>"family"})
       t.role {
@@ -209,8 +331,12 @@ class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
     t.journal(:path=>'relatedItem', :attributes=>{:type=>"host"}) {
       t.title_info(:ref=>[:title_info])
       t.issue(:path=>"part") {
-        t.volume(:path=>"detail", :attributes=>{:type=>"volume"}, :default_content_path=>"number")
-        t.level(:path=>"detail", :attributes=>{:type=>"number"}, :default_content_path=>"number")
+        t.volume(:path=>"detail", :attributes=>{:type=>"volume"}) {
+          t.number
+        }
+        t.level(:path=>"detail", :attributes=>{:type=>"level"}) {
+          t.number
+        }
         t.pages(:path=>"extent", :attributes=>{:unit=>"pages"}) {
           t.start
           t.end
@@ -220,7 +346,10 @@ class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
     }
       
     # these proxy declarations allow you to use more familiar term/field names that hide the details of the XML structure
-    t.title(:proxy=>[:title_info, :main_title])
+    t.title(:proxy=>[:mods, :title_info, :main_title])
+    t.journal_title(:proxy=>[:journal, :title_info, :main_title])
+    t.journal_volume(:proxy=>[:journal, :issue, :volume, :number])
+    t.journal_issue(:proxy=>[:journal, :issue, :level, :number])
     t.start_page(:proxy=>[:journal, :issue, :pages, :start])
     t.end_page(:proxy=>[:journal, :issue, :pages, :end])
     t.publication_date(:proxy=>[:journal, :issue, :date])
@@ -230,15 +359,20 @@ class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
 end # class
 </pre>
 
-This will allow you to access the metadata values like this when dealing with a JournalArticleModsDatastream object:
+Save that file and run the tests again.  They should pass.  You might get some extra information output onto the console while the tests run.
 
 <pre>
-  ds.term_values(:author, :first_name)
-  ds.term_values(:start_page)
-  ds.term_values(:journal, :issue, :pages, :start)  # same result as the previous line, but more detailed reference to the xml node
+rspec spec/datastreams/journal_article_mods_datastream_spec.rb
+..
+
+Finished in 7.26 seconds
+2 examples, 0 failures
 </pre>
 
-<b>(CAN WE DO TESTING NOW?  OR DO WE NEED TO DEAL WITH THE ENTIRE FEDORA OBJECT BEFORE TESTING?)</b>
+The key here is "2 examples, 0 failures".
+
+Try deleting lines from the datastream definition or changing values in the fixture xml then re-run the tests to see what it looks like when the tests fail.
+
 
 h4. rightsMetadata -- The Hydra Rights Metadata Datastream
 
