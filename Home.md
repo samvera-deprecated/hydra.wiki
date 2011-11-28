@@ -1,6 +1,7 @@
 h1. Hydra Head Developer Wiki
 
 Welcome to the hydra-head wiki!
+If you edit these pages, use textile as the edit mode (github defaults to Markdown, which messes up our markup).
 
 h2. Getting Started
 
