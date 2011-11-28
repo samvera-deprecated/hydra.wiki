@@ -18,6 +18,7 @@ When building a hydra-based application, you will enjoy knowing the info in thes
 * [[Defining a custom Hydra Model|How to define a hydra model]]
 * [[Understanding Hydra Access Controls|Hydra Access Controls]]
 * [[Rake Tasks]]
+* [[Deployment Tips]]
 
 h2. Reference for Hydra Contributors/Committers
 
