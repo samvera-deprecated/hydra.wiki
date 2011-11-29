@@ -3,7 +3,7 @@ h1. Directions to Clone and Test the Rails 3 hydra-head Code
 h2. For the Impatient 
 
 # clone the hydra-head code (to a fresh working copy) <pre>git clone git@github.com:projecthydra/hydra-head.git</pre>
-# switch tot he hydra-head directory <pre>cd hydra-head</pre>
+# switch to the hydra-head directory <pre>cd hydra-head</pre>
 # install bundler gem <pre>gem install bundler</pre>
 # Get the project dependencies <pre>bundle install</pre>
 # grab the jetty submodule <pre>git submodule init; git submodule update</pre>
