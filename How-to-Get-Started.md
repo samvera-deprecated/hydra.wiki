@@ -543,23 +543,23 @@ end
 
 h3. URL Routing for JournalArticles
 
-<pre>
+<pre> 
 # config/routes.rb
 ...
    resources :journal_articles
 ...
-</pre>
+</pre> 
 
 h3. Defining the JournalArticlesController
 
-<pre>
+<pre> 
 # app/controllers/journal_articles_controller.rb
 class JournalArticlesController < ApplicationController
   def new
     @journal_article = JournalArticle.new
   end
 end
-</pre>
+</pre> 
 
 h3. The "Create" View
 
