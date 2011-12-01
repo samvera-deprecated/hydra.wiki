@@ -579,16 +579,17 @@ h4. "Add a Journal Article" button
 
 First, we need to add a link to the Hydra Head that lets you create Journal Articles.  To do this, you need to override the _add_asset_links view partial.  Here's the cucumber test for what you want:
 
-hydra-head puts a list of "add asset" links into the user_util_links section of the page.  This list is defined in app/views/_add_asset_links.html.erb. By default, this list includes links for adding Images, MODS Assets and Generic Content.  We want it to have just one link -- create an Article.  To override the list, create a file at app/views/_add_asset_links.html.erb and put this into it:
+hydra-head puts a list of "add asset" links into the user_util_links section of the page.  This list is defined in app/views/_add_asset_links.html.erb. By default, this list includes links for adding Images, MODS Assets and Generic Content.  We want it to have just one link -- create an Article.  To override the list, create a file at app/views/_add_assets_links.html.erb and put this into it:
 
 <pre>
-  <div id="select-item-box">
-    <ul id="select-item-list">
-      <li>
-        <%= link_to new_journal_article 'Add a Journal Article' %>
-      </li>
-    </ul>
-  </div>
+<div id="select-item-box">
+  <a class="add-new-asset" href="#">Add a New Asset</a>
+  <ul id="select-item-list">
+    <li>
+      <%= link_to_create_asset 'Add an Article', 'journal_article' %>
+    </li>
+  </ul>
+</div>
 </pre>
 
 h4. Form for Creating Journal Articles
