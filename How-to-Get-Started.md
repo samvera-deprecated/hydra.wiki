@@ -554,12 +554,12 @@ h3. Defining the JournalArticlesController
 
 <pre> 
 # app/controllers/journal_articles_controller.rb
-class JournalArticlesController < ApplicationController
+class JournalArticlesController &lt; ApplicationController
   def new
     @journal_article = JournalArticle.new
   end
 end
-</pre> 
+</pre>
 
 h3. The "Create" View
 
@@ -582,14 +582,14 @@ First, we need to add a link to the Hydra Head that lets you create Journal Arti
 hydra-head puts a list of "add asset" links into the user_util_links section of the page.  This list is defined in app/views/_add_asset_links.html.erb. By default, this list includes links for adding Images, MODS Assets and Generic Content.  We want it to have just one link -- create an Article.  To override the list, create a file at app/views/_add_assets_links.html.erb and put this into it:
 
 <pre>
-<div id="select-item-box">
-  <a class="add-new-asset" href="#">Add a New Asset</a>
-  <ul id="select-item-list">
-    <li>
-      <%= link_to_create_asset 'Add an Article', 'journal_article' %>
-    </li>
-  </ul>
-</div>
+&lt;div id="select-item-box"&gt;
+  &lt;a class="add-new-asset" href="#"&gt;Add a New Asset&lt;/a&gt;
+  &lt;ul id="select-item-list"&gt;
+    &lt;li&gt;
+      &lt;%= link_to_create_asset 'Add an Article', 'journal_article' %&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
 </pre>
 
 h4. Form for Creating Journal Articles
@@ -655,7 +655,7 @@ end
 
 <pre>
 # app/controllers/journal_articles_controller.rb
-class JournalArticlesController < ApplicationController
+class JournalArticlesController &lt; ApplicationController
   def new
     ...
   end
