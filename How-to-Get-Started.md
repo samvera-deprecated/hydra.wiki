@@ -675,7 +675,7 @@ end
 h4. Form for Editing Journal Articles
 
 <pre>
-# app/views/journal_articles/edit.html.erb
+# app/views/journal_articles/_edit.html.erb
 &lt;%= form_for @journal_article do |f| %>
   &lt;%= f.label :title %>
   &lt;%= f.text_field :title %>
