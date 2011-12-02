@@ -319,7 +319,7 @@ Here's how we define the datastream class for the descMetadata.  Notice that we 
 # datastream in the Journal Article hydra content type, defined using 
 # ActiveFedora and OM.
 
-class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
+class JournalArticleModsDatastream &lt; ActiveFedora::NokogiriDatastream
 
   # OM (Opinionated Metadata) terminology mapping for the mods xml
   set_terminology do |t|
@@ -444,7 +444,7 @@ Now we're ready to assemble the JournalArticle model and make its tests pass.  F
 <pre>
 # app/models/journal_article.rb
 # a Fedora object for the Journal Article hydra content type
-class JournalArticle < ActiveFedora::Base
+class JournalArticle &lt; ActiveFedora::Base
   include Hydra::ModelMethods
   
   has_metadata :name => "descMetadata", :type=> JournalArticleModsDatastream
@@ -676,11 +676,11 @@ h4. Form for Editing Journal Articles
 
 <pre>
 # app/views/journal_articles/edit.html.erb
-<%= form_for @journal_article do |f| %>
-  <%= f.label :title %>
-  <%= f.text_field :title %>
-  <%= f.submit "Save"
-<% end %>
+&lt;%= form_for @journal_article do |f| %>
+  &lt;%= f.label :title %>
+  &lt;%= f.text_field :title %>
+  &lt;%= f.submit "Save"
+&lt;% end %>
 </pre>
 
 h3. The Show Page
@@ -691,7 +691,7 @@ The show method definition is almost identical to the edit method.  With time, t
 
 <pre>
 # app/controllers/journal_articles_controller.rb
-class JournalArticlesController < ApplicationController
+class JournalArticlesController &lt; ApplicationController
   def new
     ...
   end
@@ -715,17 +715,17 @@ h4. View Template for "Show"
 
 <pre>
 # app/views/journal_articles/edit.html.erb
-<h1><%= @journal_article.title %></h1>
-<dl>
-  <dt>Title</dt>
-  <dd>
-    <%= @journal_article.title %>
-  </dd>
-  <dt>Journal</dt>
-  <dd>
-    <%= @journal_article.journal_title %>
-  </dd>
-</dl>
+&lt;h1>&lt;%= @journal_article.title %>&lt;/h1>
+&lt;dl>
+  &lt;dt>Title&lt;/dt>
+  &lt;dd>
+    &lt;%= @journal_article.title %>
+  &lt;/dd>
+  &lt;dt>Journal&lt;/dt>
+  &lt;dd>
+    &lt;%= @journal_article.journal_title %>
+  &lt;/dd>
+&lt;/dl>
 </pre>
 
 h2. Journal Articles in Blacklight Search Results
@@ -740,16 +740,16 @@ h3. The _index partial
 
 <pre>
 # app/views/journal_articles/_index.html.erb
-<dl>
-  <dt>Title</dt>
-  <dd>
-    <%= document["title_t"] %>
-  </dd>
-  <dt>Journal</dt>
-  <dd>
-    <%= document["journal_title_t"] %>
-  </dd>
-</dl>
+&lt;dl>
+  &lt;dt>Title&lt;/dt>
+  &lt;dd>
+    &lt;%= document["title_t"] %>
+  &lt;/dd>
+  &lt;dt>Journal&lt;/dt>
+  &lt;dd>
+    &lt;%= document["journal_title_t"] %>
+  &lt;/dd>
+&lt;/dl>
 </pre>
 
 h2. Access Controls in your Edit Forms
