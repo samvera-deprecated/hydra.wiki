@@ -679,7 +679,7 @@ h4. Form for Editing Journal Articles
 &lt;%= form_for @journal_article do |f| %>
   &lt;%= f.label :title %>
   &lt;%= f.text_field :title %>
-  &lt;%= f.submit "Save"
+  &lt;%= f.submit "Save" %>
 &lt;% end %>
 </pre>
 
