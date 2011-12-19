@@ -1,6 +1,6 @@
 h2. Hardware Recommendations
 
-h3. Case Study: Hull
+h3. Hull's configuration
 
 The Hydra in Hull systems are implemented on a VMWare ESX 4.0.0 server.
 
@@ -18,6 +18,24 @@ The development environment has Fedora, Solr, and Hydra head all running in the 
 A central SQL cluster is utilized as the RDBMS back-end for all components that require one.
  
 ("Hull is basically a Microsoft ‘shop’, hence the OS for two of the three machines, but we needed to implement Hydra on Linux to get everything performing as it should.")
+
+h3. Stanford's configuration
+
+Stanford uses virtual machines from a pool of Xen Hypervisor servers.  Each server has the following specs:
+
+* Sun Fire X4600 M2
+* 8 quad-core AMD Opteron processors @ 2.3GHz
+* 256 GB RAM
+* NetApp SAN storage
+
+Stanford allocates two virtual machines per environment, and the current environment includes dev, test, and production.  All run RHEL5.  Each environment has the following VMs:
+
+* Fedora and Solr: 2 CPUs and 6GB memory
+* Hydra/Rails: 2 CPUs and 4GB memory
+
+They are also running a box dedicated to Oracle 11G, which has the following specs: Sun x4200, AMD Opteron 4core@2.4Ghz, 8GB RAM, RHEL 5.3, Oracle on NFS.
+
+Stanford plans to move the VMs to a pool of VMWare servers, with each VM running RHEL 6, in the short term.  They will either allocate more CPUs to the Fedora VM or create a dedicated Solr VM.  
 
 h2. Deployment Strategies
 
