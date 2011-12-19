@@ -1,6 +1,6 @@
 h2. Hardware Recommendations
 
-"See here.":https://wiki.duraspace.org/x/pRvNAQ.
+"See here.":https://wiki.duraspace.org/x/pRvNAQ
 
 h2. Deployment Strategies
 
