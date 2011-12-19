@@ -1,4 +1,23 @@
-h2. Hardware Recommendataions
+h2. Hardware Recommendations
+
+h3. Case Study: Hull
+
+The Hydra in Hull systems are implemented on a VMWare ESX 4.0.0 server.
+
+* Dell PowerEdge R900
+* 8 CPUs x 2.3GHz (Intel Xeon E7330 @ 2.40 GHz)
+* 65GB Memory
+* NetApp SAN-based storage
+
+The development environment has Fedora, Solr, and Hydra head all running in the same VM.  The test and production environments each consist of three virtual machines on the ESX server: one for Solr, one for Fedora, and one for the Hydra head.
+
+* Fedora:  Microsoft Windows Server 2008 R2, 2GB memory
+* Solr: Microsoft Windows Server 2008 R2, 6GB memory
+* Hydra head: Red Hat Enterprise Linux 5 (64-bit) 4GB memory
+
+A central SQL cluster is utilized as the RDBMS back-end for all components that require one.
+ 
+("Hull is basically a Microsoft ‘shop’, hence the OS for two of the three machines, but we needed to implement Hydra on Linux to get everything performing as it should.")
 
 h2. Deployment Strategies
 
