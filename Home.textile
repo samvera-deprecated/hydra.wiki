@@ -11,7 +11,7 @@ We maintain an introductory tutorial on [[Getting Started Building Your Own Hydr
 
 h2. API Docs
 
-The API Docs are at http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/
+The API Docs are on our "hudson server":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/
 
 h2. Reference for Hydra Implementers
 
