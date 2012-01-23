@@ -9,6 +9,10 @@ Installation instructions are in the "README":http://hudson.projecthydra.org/job
 
 We maintain an introductory tutorial on [[Getting Started Building Your Own Hydra Application|How to get started]]
 
+h2. API Docs
+
+The API Docs are at http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/
+
 h2. Reference for Hydra Implementers
 
 Our FAQ page is called [[How do I ...]]
