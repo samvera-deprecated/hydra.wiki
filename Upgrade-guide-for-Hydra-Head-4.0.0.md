@@ -12,3 +12,4 @@ If you're upgrading from a previous version of Hydra Head you may need to make t
 
 
 * ActiveFedora::SolrService.instance.conn.query should be changed to ActiveFedora::SolrService.query
+  Then don't call .hits on the output, that's already done for you.
