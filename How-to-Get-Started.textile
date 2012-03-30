@@ -47,6 +47,7 @@ _Stop any copies of jetty (or anything else using port 8983) before running this
 (Note that java 1.6 must be invoked by the "java" command or Fedora won't work.)
 
 <pre>
+  git clone git://github.com/projecthydra/hydra-jetty.git jetty
   rake hydra:jetty:config 
   rake jetty:start
 </pre>  
