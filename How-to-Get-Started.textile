@@ -84,7 +84,9 @@ Luckily, rails engines has made this easy - the Hydra code is organized so your 
 
 Moreover, to ensure your localizations won't be broken by upgrading the Hydra core code, we STRONGLY recommend that you <b>write tests for every local change you make</b>.  This will allow you to ensure that upgrading the core code doesn't break any local changes you have made.
 
-"Initial App Mods":https://github.com/projecthydra/hydra-head/wiki/Initial-App-Mods explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.
+h3. Dive deeper into testing
+
+"Initial App Mods":https://github.com/projecthydra/hydra-head/wiki/Initial-App-Mods explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.  If you continue with this tutorial, it will also demonstrate how make local changes using the recommend method.
 
 h2. Hydra and Rails MVC (Model, View, Controller)
 
