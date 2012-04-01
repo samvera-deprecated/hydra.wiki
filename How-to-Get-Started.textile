@@ -322,7 +322,7 @@ h5. Coding the descMetadata Datastream model
 
 Here's how we define the datastream class for the descMetadata.  Notice that we use set_terminology which defines its OM Terminology.  
 
-<b><i>Create a new file in app/models called journal_article_mods_datastream.rb</i></b> and put this into it (NOTE: you could also save this file as lib/journal_article_mods_datastream.rb and get the same results):
+<b><i>Create a new file in app/models/datastreams called journal_article_mods_datastream.rb</i></b> and put this into it (NOTE: you could also save this file as lib/journal_article_mods_datastream.rb and get the same results):
 
 <pre>
 # app/models/datastreams/journal_article_mods_datastream.rb
