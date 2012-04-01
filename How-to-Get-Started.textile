@@ -456,7 +456,7 @@ Now we're ready to assemble the JournalArticle model and make its tests pass.  F
 <pre>
 # app/models/journal_article.rb
 # a Fedora object for the Journal Article hydra content type
-class JournalArticle &lt; ActiveFedora::Base
+class JournalArticle < ActiveFedora::Base
   include Hydra::ModelMethods
   
   has_metadata :name => "descMetadata", :type=> JournalArticleModsDatastream
