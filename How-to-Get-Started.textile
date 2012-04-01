@@ -331,7 +331,7 @@ Here's how we define the datastream class for the descMetadata.  Notice that we 
 # datastream in the Journal Article hydra content type, defined using 
 # ActiveFedora and OM.
 
-class JournalArticleModsDatastream &lt; ActiveFedora::NokogiriDatastream
+class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
 
   # OM (Opinionated Metadata) terminology mapping for the mods xml
   set_terminology do |t|
