@@ -188,6 +188,12 @@ You should get an error complaining that
 
 This is because we haven't defined the Model yet. Now let's define the JournalArticle Model, but first we have to define the datastream that will contain its MODS XML descriptive metadata.
 
+If you get an error complaining that <pre>journal_article_spec.rb:2:in `require': no such file to load -- .../spec/spec_helper (LoadError)</pre> that means you need to run.
+
+<pre>
+rails g rspec:install
+</pre>
+
 h3. Defining the Datastreams
 
 A Fedora object is made up of any number of _datastreams_.  Datastreams can have content of any type and each datastream is identified by a _datastream id_ or _dsid_.  The ActiveFedora model tells us which datastreams to expect or create in an object and tells us what kind of content is expected inside each datastream.
