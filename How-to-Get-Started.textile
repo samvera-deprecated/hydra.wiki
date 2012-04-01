@@ -304,7 +304,7 @@ Spec::Runner.configure do |config|
 end
 </pre>
 
-Now download the sample MODS xml from https://raw.github.com/projecthydra/hydra-tutorial-application/master/spec/fixtures/journal_article_mods_sample.xml and save it as spec/fixtures/journal_article_mods_sample.xml
+Now download the sample MODS xml from <code>https://raw.github.com/projecthydra/hydra-tutorial-application/master/spec/fixtures/article_mods_sample.xml</code> and save it as <code>spec/fixtures/journal_article_mods_sample.xml</code>
 
 Now run the test to see it fail before we write the code to make it pass.  We know that the journal_article_spec.rb tests are still failing, so instead of using rake spec to run all the tests, we will just run this one spec file from the command line:
 
