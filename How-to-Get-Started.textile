@@ -132,8 +132,8 @@ h3. Tests to Define Expected Behaviors
 These tests describe how our JournalArticle objects will behave once the Model is fully defined.  We will have to do a few things before these tests pass, but it's important to define your goals before you start coding.
 
 <pre>
-# spec/models/journal_article_spec.rb
-require File.expand_path(File.dirname(__FILE__) + '/../spec_helper')
+# spec/modules/journal_article_spec.rb
+require 'spec_helper'
 
 describe JournalArticle do
   
@@ -145,10 +145,10 @@ describe JournalArticle do
   it "should have the specified datastreams" do
     # Check for descMetadata datastream with MODS in it
     @article.datastreams.keys.should include("descMetadata")
-    @article.descMetadata.class.should == JournalArticleModsDatastream
+    @article.descMetadata.should be_kind_of JournalArticleModsDatastream
     # Check for rightsMetadata datastream
     @article.datastreams.keys.should include("rightsMetadata")
-    @article.rightsMetadata.should == Hydra::RightsMetadata
+    @article.rightsMetadata.should be_kind_of Hydra::RightsMetadata
   end
   
   it "should have the attributes of a journal article and support update_attributes" do
@@ -165,16 +165,21 @@ describe JournalArticle do
     
     @article.update_attributes( attributes_hash )
     
+    # These attributes have been marked "unique" in the call to delegate, which causes the results to be singular
     @article.title.should == attributes_hash["title"]
     @article.abstract.should == attributes_hash["abstract"]
-    @article.journal_title.should == attributes_hash["journal_title"]
-    @article.publication_date.should == attributes_hash["publication_date"]
-    @article.journal_volume.should == attributes_hash["journal_volume"]
-    @article.journal_issue.should == attributes_hash["journal_issue"]
-    @article.start_page.should == attributes_hash["start_page"]
-    @article.end_page.should == attributes_hash["end_page"]
+    
+    # These attributes have not been marked "unique" in the call to the delegate, which causes the results to be arrays
+    @article.journal_title.should == [attributes_hash["journal_title"]]
+    @article.publication_date.should == [attributes_hash["publication_date"]]
+    @article.journal_volume.should == [attributes_hash["journal_volume"]]
+    @article.journal_issue.should == [attributes_hash["journal_issue"]]
+    @article.start_page.should == [attributes_hash["start_page"]]
+    @article.end_page.should == [attributes_hash["end_page"]]
   end
+  
 end
+
 </pre>
 
 h4. Run the tests
