@@ -27,7 +27,7 @@ h2. Set up a new Hydra Head
 
 See the "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html for instructions on creating a new Hydra Head
 
-We will be using both RSpec and Cucumber in this Tutorial., so make sure to follow the instructions in the "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html under "RSpec and Cucumber for Testing".  
+We will be using both RSpec and Cucumber in this Tutorial., so make sure to follow the instructions in the "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html under "RSpec and Cucumber for Testing".
 
 h3. Starting the App out of the Box
 
@@ -581,6 +581,12 @@ end
 h3. The "Create" View
 
 h4. Cucumber Test for "Create" View
+
+You will need to have run:
+
+<pre>
+rails g cucumber:install
+</pre>
 
 <pre>
 Given I am logged in as archivist1@example.com
