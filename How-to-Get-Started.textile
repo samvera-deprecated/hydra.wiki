@@ -248,6 +248,7 @@ The constraints of a metadata schema sometimes force us to put information into 
 h5. Unit tests for the expected behaviors of a JournalArticleModsDatastream 
 
 This test is a bit more fine-grained than you really need, but it lets you see how you can access the information in an XML Datastream with OM.
+
 <pre>
 # spec/datastreams/journal_article_mods_datastream_spec.rb
 require 'spec_helper'
