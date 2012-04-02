@@ -5,7 +5,7 @@ If you edit these pages, use textile as the edit mode (github defaults to Markdo
 
 h2. Getting Started
 
-Installation instructions are in the "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/. 
+Installation instructions are in the "README":https://github.com/projecthydra/hydra-head/blob/master/README.textile 
 
 We maintain an introductory tutorial on [[Getting Started Building Your Own Hydra Application|How to get started]]
 
@@ -31,4 +31,3 @@ If you are making changes to the hydra-head code itself, you will want to read
 
 * [[Directions to Clone and Test the Rails 3 hydra-head Code|testing the plugin]]
 * [[Git Workflow (with command line examples) for working on Hydra Projects|git workflow]]
-
