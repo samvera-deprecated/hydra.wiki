@@ -1,12 +1,33 @@
 If you're upgrading from a previous version of Hydra Head you may need to make the following changes:
 
-* Remove any instance of ActiveFedoraHelper from your code -- it's been excised. 
+## Required changes
 
-    require 'mediashelf/active_fedora_helper'
+* Many of the routes in the application have changed to /hydra (e.g. /permissions is now /hydra/permissions).   Please change these routes in config/initializers/hydra_config.rb (permsissions/permissions_form -> hydra/permissions/permissions_form). Other changed routes:
+
+    <pre>
+    asset_downloads_path        ->  hydra_asset_downloads_path
+    asset_contributor_path      ->  hydra_asset_contributor_path
+    asset_connect_path          ->  hydra_asset_connect_path
+    file_asset_path             ->  hydra_file_asset_path
+    new_asset_contributor_path  ->  new_hydra_asset_contributor_path</pre>
+
+* The search partial has been removed from app/catalog/_home_text.html.erb.  Edit your copy of this file and remove the line:
+
+    <code><%= render :partial=>'search_form' %></code>
+
+* When a query is done from solr, there's no need to call the ".hits" method anymore.  We recommend you search for .hits in the app/ directory and remove any instance you find.
+Then don't call .hits on the output, that's already done for you.
+
+
+## Optional changes (deprecations)
+
+* Remove any instance of ActiveFedoraHelper from your code -- it's deprecated. 
+
+    <code>require 'mediashelf/active_fedora_helper'</code>
 
 * Remove any instance of:
 
-      before_filter :require_solr
+    <code>before_filter :require_solr</code>
 
     This is no longer necessary, solr is automatically configured.
 
