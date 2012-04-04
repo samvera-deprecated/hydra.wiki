@@ -51,9 +51,6 @@ Then don't call .hits on the output, that's already done for you.
     config.assets.compress = !Rails.env.development?
     config.assets.debug = Rails.env.development?
     config.sass.line_comments = Rails.env.development?
-
-
-
     # Version of your assets, change this if you want to expire all your assets
     config.assets.version = '1.0'
     </pre>
