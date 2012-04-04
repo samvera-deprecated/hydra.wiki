@@ -18,7 +18,7 @@ If you're upgrading from a previous version of Hydra Head you may need to make t
 * When a query is done from solr, there's no need to call the ".hits" method anymore.  We recommend you search for .hits in the app/ directory and remove any instance you find.
 Then don't call .hits on the output, that's already done for you.
 
-* Upgrade rails to use the asset pipeline
+* If you're upgrading rails to use the asset pipeline:
 
   * Move everything in public/stylesheets to app/assets/stylesheets
   * Move everything in public/javascripts to app/assets/javascripts
@@ -34,7 +34,7 @@ Then don't call .hits on the output, that's already done for you.
       # gem 'therubyracer'
     end
     </pre>
-  * add to config/application.rb
+  * add to the top of config/application.rb
     <pre>
      if defined?(Bundler)
        # If you precompile assets before deploying to production, use this line
@@ -42,6 +42,20 @@ Then don't call .hits on the output, that's already done for you.
        # If you want your assets lazily compiled in production, use this line
        # Bundler.require(:default, :assets, Rails.env)
      end
+    </pre>
+    And this to the config section of that file:
+    <pre>
+    # Enable the asset pipeline
+    config.assets.enabled = true    
+    # Default SASS Configuration, check out https://github.com/rails/sass-rails for details
+    config.assets.compress = !Rails.env.development?
+    config.assets.debug = Rails.env.development?
+    config.sass.line_comments = Rails.env.development?
+
+
+
+    # Version of your assets, change this if you want to expire all your assets
+    config.assets.version = '1.0'
     </pre>
 
 ## Optional changes (deprecations)
