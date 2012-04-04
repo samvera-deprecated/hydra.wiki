@@ -1,4 +1,4 @@
-If you're upgrading from a previous version of Hydra Head you may need to make the following changes:
+(Upgrading from previous versions not covered by this document)
 
 ## Required changes
 
