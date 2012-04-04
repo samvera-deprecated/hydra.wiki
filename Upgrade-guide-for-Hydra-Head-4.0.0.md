@@ -20,11 +20,11 @@ Then don't call .hits on the output, that's already done for you.
 
 * Upgrade rails to use the asset pipeline
 
-** Move everything in public/stylesheets to app/assets/stylesheets
-** Move everything in public/javascripts to app/assets/javascripts
-** Remove any styles/scripts provided by blacklight/hydra
-** add to gemfile
-    <code>
+  * Move everything in public/stylesheets to app/assets/stylesheets
+  * Move everything in public/javascripts to app/assets/javascripts
+  * Remove any styles/scripts provided by blacklight/hydra
+  * add to gemfile
+    <pre>
     group :assets do
       gem 'sass-rails',   '~> 3.2.3'
       gem 'coffee-rails', '~> 3.2.1'
@@ -33,8 +33,16 @@ Then don't call .hits on the output, that's already done for you.
       gem 'compass-susy-plugin', '~> 0.9.0', :require => 'susy'
       # gem 'therubyracer'
     end
-    </code>
-
+    </pre>
+  * add to config/application.rb
+    <pre>
+     if defined?(Bundler)
+       # If you precompile assets before deploying to production, use this line
+       Bundler.require(*Rails.groups(:assets => %w(development test)))
+       # If you want your assets lazily compiled in production, use this line
+       # Bundler.require(:default, :assets, Rails.env)
+     end
+    </pre>
 
 ## Optional changes (deprecations)
 
