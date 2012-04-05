@@ -1,10 +1,14 @@
 h1. Hydra Head Developer Wiki
 
-Hydra-Head is a Ruby-on-Rails Engines plugin containing the core code for a Hydra application.
+Hydra-Head is a Ruby-on-Rails Engines plugin.  It is part of the Hydra framework - building blocks of code used to create a web application on top of Fedora content, with presentations both for end-users and for content manipulators.
 
-Architectural documentation for Hydra can be found at "http://wiki.duraspace.org/display/hydra/":http://wiki.duraspace.org/display/hydra/.  As of April 4, 2012, the page on the "Technical Framework and its Parts":https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts may be especially useful.  
+Github's wikis for projecthydra git repositories are targeted to developers.
+See the duraspace hydra wikis for information at the architecture level: "http://wiki.duraspace.org/display/hydra/":http://wiki.duraspace.org/display/hydra/
+Additionally, new adopters and potential adopters may find the pages here useful: "http://projecthydra.org/":http://projecthydra.org/
 
-If you edit these pages, use textile as the edit mode (github defaults to Markdown, which messes up our markup).
+As of April 4, 2012, the duraspace wiki page on the "Technical Framework and its Parts":https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts may be especially to developers new to the Hydra framework.  
+
+If you edit these pages, please use textile as the edit mode (github defaults to Markdown, which messes up our markup).
 
 h2. Getting Started
 
