@@ -2,7 +2,7 @@
 
 ## Required changes
 
-* Many of the routes in the application have changed to /hydra (e.g. /permissions is now /hydra/permissions).   Please change these routes in config/initializers/hydra_config.rb (permsissions/permissions_form -> hydra/permissions/permissions_form). Other changed routes:
+* Many of the routes in the application now prepend /hydra (e.g. /permissions is now /hydra/permissions).   Please change these routes in config/initializers/hydra_config.rb (permsissions/permissions_form -> hydra/permissions/permissions_form). Additional changed routes:
 
     <pre>
     asset_downloads_path        ->  hydra_asset_downloads_path
@@ -15,7 +15,7 @@
 
     <code><%= render :partial=>'search_form' %></code>
 
-* When a query is done from solr, there's no need to call the ".hits" method anymore.  We recommend you search for .hits in the app/ directory and remove any instance you find.
+* When a query is done from solr, there's no need to call the ".hits" method anymore.  We recommend you use the development environment of your choice to search for .hits in the app/ directory and remove any instance you find.
 Then don't call .hits on the output, that's already done for you.
 
 * If you're upgrading rails to use the asset pipeline:
@@ -57,7 +57,7 @@ Then don't call .hits on the output, that's already done for you.
 
 ## Optional changes (deprecations)
 
-* Remove any instance of ActiveFedoraHelper from your code -- it's deprecated. 
+* Remove any instance of ActiveFedoraHelper from your code -- it's deprecated.  It would look like this:
 
     <code>require 'mediashelf/active_fedora_helper'</code>
 
