@@ -1,6 +1,9 @@
 h1. Hydra Installation Prerequisites
 
-* "ruby":http://www.ruby-lang.org/en/    NOTE: version 1.8.7 or higher
+* "ruby":http://www.ruby-lang.org/en/
+** hydra-head gem 
+*** release 4.0 and above requires ruby 1.9.3
+*** release 3.3 and below expect ree 1.8.7 ("Ruby Enterprise Edition":http://www.rubyenterpriseedition.com/) in RVM (see below)
 * "rubygems":http://rubygems.org/pages/download
 * these ruby gems:
 ** "bundler":http://gembundler.com/
