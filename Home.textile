@@ -8,6 +8,8 @@ Additionally, new adopters and potential adopters may find the pages here useful
 
 As of April 4, 2012, the duraspace wiki page on the "Technical Framework and its Parts":https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts may be especially to developers new to the Hydra framework.  
 
+Developer questions can also be directed to the "hydra-tech list":http://groups.google.com/group/hydra-tech or the freenode #projecthydra IRC channel.
+
 If you edit these pages, please use textile as the edit mode (github defaults to Markdown, which messes up our markup).
 
 h2. Getting Started
