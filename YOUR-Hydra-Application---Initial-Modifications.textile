@@ -1,4 +1,4 @@
-h1. Initial Modifications to Your Own Hydra Application
+h1. YOUR Hydra Application - Initial Modifications
 
 This document explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.
 
