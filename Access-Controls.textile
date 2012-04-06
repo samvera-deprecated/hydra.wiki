@@ -1,4 +1,6 @@
-h1. Understanding Hydra Access Controls
+h1. Access Controls in Hydra
+
+This document is incomplete; please contribute if you can.
 
 h2. How Permissions are Expressed in Hydra rightsMetadata
 
