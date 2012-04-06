@@ -1,6 +1,8 @@
-h1. Testing the Rails 3 Hydra-Head Gem
+h1. For Contributors to the Hydra-Head Gem
 
-h2. For the Impatient 
+h2. Testing the Gem
+
+h3. For the Impatient 
 
 # Clone the Hydra-Head code (to a fresh working copy) <pre>git clone git@github.com:projecthydra/hydra-head.git</pre>
 # Switch to the hydra-head directory <pre>cd hydra-head</pre>
@@ -15,9 +17,9 @@ This rake task:
 ## runs rspec & cucumber tests
 ## kills jetty (in jettywrapper)
 
-h2. More Detailed Instructions & Notes
+h3. More Detailed Instructions & Notes
 
-h3. Hydra-Jetty
+h4. Hydra-Jetty
 
 In order to test the gem during development, the hydra-jetty is included as a submodule to provide both a fedora and solr instance.  Once you have cloned the github repository, run the following commands to load hydra-jetty:
 <pre>
@@ -34,7 +36,7 @@ rake hydra:jetty:load
 </pre>
 
 
-h3.  Testing the gem
+h4.  Testing the gem
 
 The gem must be tested within the context of a Rails 3 application.  
 
