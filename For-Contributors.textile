@@ -61,7 +61,7 @@ cucumber test_support/features/mods_asset_show.feature          # path to the fe
 </pre>
 
 
-h1. For Hydra-Head gem Developers
+h1. Especially for Hydra-Head Gem Developers
 
 h2. Note about vendor/cache directory
 
