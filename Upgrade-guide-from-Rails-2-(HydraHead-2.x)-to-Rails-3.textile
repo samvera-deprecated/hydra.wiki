@@ -44,6 +44,7 @@ Rails 3 enables engines to be gems, rather than plugins.  This is a much cleaner
 h2. Controllers
 
 * Removed Djatoka (JPEG 2000) support and the GetController.
+* CatalogController: filter out objects that you want to exclude from search results.  By default, this will filter out FileAssets: <pre>CatalogController.solr_search_params_logic << :exclude_unwanted_models</pre>
 
 h2. Views
 
