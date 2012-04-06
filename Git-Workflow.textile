@@ -86,3 +86,22 @@ Now delete the local & remote copies of the feature branch
 (master) git branch -d HYDRA-333
 (master) git push origin :HYDRA-333
 </pre>
+
+h2. Advanced usage: Running against the freshest version of the hydra-head code from Github
+
+*We don't recommend this for new users or for production applications*, but it is very useful during active development.
+
+If you are in a position where you want/need to run your application with the very latest hydra-head code from Github, this is easy to do.  Simply update the line in your Gemfile that lists hydra-head as a dependency and enter this instead:
+
+<pre>
+  gem "hydra-head", :git => "git://github.com/projecthydra/hydra-head.git"
+</pre> 
+
+After updating the Gemfile, re-run 'bundle install'.
+
+You can also do this with other gems.  For example, if you want to force your app to use the latest active-fedora code from the "HYDRA-721" branch on GitHub, you can put this in your Gemfile:
+
+<pre>
+gem "active-fedora", :git=>'git://github.com/mediashelf/active_fedora.git'
+</pre>
+  
