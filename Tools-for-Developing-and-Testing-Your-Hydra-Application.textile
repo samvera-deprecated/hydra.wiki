@@ -1,8 +1,8 @@
 h1. Tools to Help You Develop and Test your Application
 
-h2. The Hydra Jetty
+h2. Hydra-Jetty
 
-The Hydra project provides a copy of Jetty with Fedora and Solr pre-installed.  This is useful for running tests and for running your own code in your sandbox while you're actively working on your hydra head.
+The Hydra project provides a copy of Jetty (a java web server) with Fedora and Solr pre-installed.  This is useful for running tests and for running your own code in your sandbox while you're actively working on your hydra head.
 
 Most projects add hydra jetty to their code as a git submodule:
 
