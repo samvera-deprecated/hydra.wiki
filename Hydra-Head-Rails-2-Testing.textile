@@ -1,4 +1,5 @@
 h1. Testing the Rails 2 plugin version of Hydra-Head
+
 This document contains instructions for Hydra-Head committers to develop the Rails 2 version.  Note that the Rails 2 version is NOT being developed further. 
 
 h2. I. Install the Testing Rails Application 
