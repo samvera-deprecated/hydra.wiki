@@ -2,9 +2,9 @@ h1. Tools to Help You Develop and Test your Application
 
 h2. The Hydra Jetty
 
-The Hydra project provides a copy of Jetty with Fedora and Solr pre-installed.  This is useful for running tests against and for running your code against while you're actively working on your hydra head.
+The Hydra project provides a copy of Jetty with Fedora and Solr pre-installed.  This is useful for running tests and for running your own code in your sandbox while you're actively working on your hydra head.
 
-Most projects add hydra jetty to their code as a git submodule
+Most projects add hydra jetty to their code as a git submodule:
 
 <pre>
   git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
@@ -18,7 +18,7 @@ git submodule init
 git submodule update
 </pre>
 
-*Important*: To apply the your application's solrconfig.xml and schema.xml to the copy of solr in hydra-jetty, run this:
+*Important*: To apply your application's solrconfig.xml and schema.xml to the copy of Solr in hydra-jetty, run this:
 
 <pre>
   rake hydra:jetty:config
@@ -32,17 +32,10 @@ Now you're ready to start jetty.  We've written a useful gem that gives you rake
 
 Then run <pre>bundle install</pre>
 
-Now that you have jettywrapper installed, to start jetty use
+Jettywrapper is now installed, 
 
-<pre>
-  rake jetty:start
-</pre>
-
-To stop jetty
-
-<pre>
-  rake jetty:stop
-</pre>
+*To start jetty*: <pre>rake jetty:start</pre>
+*To stop jetty*: <pre>rake jetty:stop</pre>
 
 For more information about using jettywrapper, see http://hudson.projecthydra.org/job/jettywrapper/Documentation/
 
@@ -50,7 +43,7 @@ h2.  RSpec and Cucumber for Testing
 
 We STRONGLY recommend that you write tests for every local change you make.  This will allow you to ensure that upgrading the core code doesn't break any local changes you have made.
 
-(when should it be a feature rather than a spec)
+A common question:  when should it be a cucumber feature rather than a spec?
 very basic rule:  if it's testing something created with view, use a cucumber feature to test.  If it's not created by view code, use a spec to test. 
 
 h4. RSpec for Functional Tests
