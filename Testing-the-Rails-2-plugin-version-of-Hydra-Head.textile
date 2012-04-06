@@ -1,4 +1,4 @@
-h1. Testing the hydra-head Plugin
+h1. Testing the Rails 2 plugin version of Hydra-Head
 
 h2. I. Install the Testing Rails Application 
 
