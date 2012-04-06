@@ -1,4 +1,4 @@
-h1. Defining a Custom Hydra Model 
+h1. Models - Defining a Custom Hydra Model
 
 h2. General Introduction/Tutorial
 
@@ -61,3 +61,6 @@ You might want to override that method with model-specific behavior.  The most i
   include Hydra::ModelMethods
 </pre>
 
+h2. More Information
+
+Further questions?  Ask the "hydra-tech list":http://groups.google.com/group/hydra-tech or join the freenode #projecthydra IRC channel.
