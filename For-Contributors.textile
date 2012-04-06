@@ -49,7 +49,8 @@ rake hyhead:setup_test_app
 
 The specs, features and fixtures for testing the Hydra-Head gem are all contained within the test_support directory of the gem.  Once you have installed the test app and have Hydra-Jetty running, you will be able to run the specs/features from within that app via the provided rake tasks.
 
-To run both the specs and cucumber features (from within the test application)
+To run both the specs and cucumber features (from within the test application):
+
 <pre>
 rake hyhead:test
 </pre>
