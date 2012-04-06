@@ -19,7 +19,7 @@ h3. (2) call apply_depositor_metadata when you create assets
 
 In your controllers, whenever you create an asset, call apply_depositor_metadata to update the rightsMetadata and apply any other metadata about the depositor.
 
-*Important* You must make sure that your models support apply_depositor_metadata.  See "Defining a custom Hydra Model":https://github.com/projecthydra/hydra-head/wiki/How-to-Define-a-Hydra-Model for more information about doing this in your custom models.
+*Important:* You must make sure that your models support apply_depositor_metadata.  See "Defining a custom Hydra Model":https://github.com/projecthydra/hydra-head/wiki/How-to-Define-a-Hydra-Model for more information about doing this in your custom models.
 
 h2. More Information
 
