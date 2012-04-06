@@ -4,11 +4,6 @@ h1. Hydra Installation Prerequisites
 ** ruby 1.9.3 is required by hydra-head gem release 4.0
 ** ruby 1.8.7 is used by release 3.3 and below.  RVM (see below) expects ree 1.8.7 ("Ruby Enterprise Edition":http://www.rubyenterpriseedition.com/)
 * "rubygems":http://rubygems.org/pages/download
-* these ruby gems:
-** "rails":http://rubyonrails.org/  
-*** rails version 3.0.x (not 3.1) for hydra-head gem releases 3.0 - 4.0
-*** rails 2.3.11 is used by hydra-head release 2.x  
-**** "bundler":http://gembundler.com/ must be explicitly installed for rails 2.
 * "git":http://git-scm.com/
 * "java":http://www.java.com/en/    NOTE:  version 1.6 or higher
 * "sqlite3":http://www.sqlite.org/
@@ -22,3 +17,9 @@ h1. Hydra Installation Prerequisites
 <pre>
   rvm install ree-1.8.7
 </pre>
+
+* these ruby gems:
+** "rails":http://rubyonrails.org/  
+*** rails version 3.0.x (not 3.1) for hydra-head gem releases 3.0 - 4.0
+*** rails 2.3.11 is used by hydra-head release 2.x  
+**** "bundler":http://gembundler.com/ must be explicitly installed for rails 2.
