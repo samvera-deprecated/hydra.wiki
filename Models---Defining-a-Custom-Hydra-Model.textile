@@ -1,4 +1,4 @@
-h1. Defining a custom Hydra Model 
+h1. Defining a Custom Hydra Model 
 
 h2. General Introduction/Tutorial
 
