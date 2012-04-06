@@ -4,10 +4,10 @@ The surest and easiest path to upgrading a Hydra application from Rails 2 to Rai
 
 # Create a new Rails 3 project <pre>rails new my_new_project</pre>
 # Add the following to the Gemfile 
-<pre>
-gem 'blacklight'
-gem 'hydra-head'
-</pre>
+  <pre>
+    gem 'blacklight'
+    gem 'hydra-head'
+  </pre>
 # run <pre>bundle install</pre>
 # Copy your local code to the new app
 <pre>
