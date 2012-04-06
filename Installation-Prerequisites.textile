@@ -1,4 +1,4 @@
-h1. Hydra Installation Prerequisites
+h1. Installation Prerequisites for Hydra-Head
 
 * "ruby":http://www.ruby-lang.org/en/
 ** ruby 1.9.3 is required by hydra-head gem release 4.0
