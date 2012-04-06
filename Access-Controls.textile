@@ -2,6 +2,8 @@ h1. Access Controls in Hydra
 
 This document is incomplete; please contribute if you can.
 
+Developer questions can also be directed to the "hydra-tech list":http://groups.google.com/group/hydra-tech or the freenode #projecthydra IRC channel.
+
 h2. How Permissions are Expressed in Hydra rightsMetadata
 
 h2. How Permissions are Indexed into Solr Documents
