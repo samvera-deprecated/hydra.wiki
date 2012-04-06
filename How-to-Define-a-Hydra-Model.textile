@@ -50,7 +50,7 @@ If you are not adhering to the formal Hydra commonMetadata cModel and simply wan
   has_metadata :name => "rightsMetadata", :type => Hydra::RightsMetadata
 </pre>
 
-h3. (2) include Hydra::ModelMethods in your model or define custom apply_depositor_metadata method on yoru Model
+h3. (2) include Hydra::ModelMethods in your model or define custom apply_depositor_metadata method on your Model
 
 {Hydra::ModelMethods} will provide {Hydra::ModelMethods#apply_depositor_metadata} method within your Controllers.  
 
