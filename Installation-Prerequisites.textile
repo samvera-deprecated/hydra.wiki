@@ -12,6 +12,8 @@ h1. Hydra Installation Prerequisites
   <code>rvm install ruby-1.9.3</code>
 ** NOTE: OS X 10.7 users; XCode no longer has a real gcc, and ruby 1.8.7 needs the real deal.  If you are using homebrew, you can get gcc with this command
   <code>brew install https://raw.github.com/Homebrew/homebrew-dupes/master/apple-gcc42.rb</code>
+** After installing RVM, set it up to use ".rvmrc files":http://beginrescueend.com/workflow/rvmrc/ when they're available.  This will cause RVM to automatically switch Ruby versions and gemsets when you cd into different code bases.  Each component or Hydra Head uses its own gemset (i.e. hydra-head uses a gemset called hyhead,  hypatia uses a gemset called hypatia) so that you can use a different set of dependencies for each. 
+
 * "rubygems":http://rubygems.org/pages/download
 * these ruby gems:
 ** "rails":http://rubyonrails.org/  
