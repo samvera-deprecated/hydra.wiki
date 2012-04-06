@@ -1,4 +1,6 @@
-h1. Defining a custom Controller that Manipulates Hydra Assets
+h1. Controllers - How to Create a HydraHead Controller
+
+This document walks through how to define a custom controller that manipulates Hydra assets.
 
 h2. Depositor/Owner Permissions
 
@@ -18,3 +20,7 @@ h3. (2) call apply_depositor_metadata when you create assets
 In your controllers, whenever you create an asset, call apply_depositor_metadata to update the rightsMetadata and apply any other metadata about the depositor.
 
 *Important* You must make sure that your models support apply_depositor_metadata.  See "Defining a custom Hydra Model":https://github.com/projecthydra/hydra-head/wiki/How-to-Define-a-Hydra-Model for more information about doing this in your custom models.
+
+h2. More Information
+
+Further questions?  Ask the "hydra-tech list":http://groups.google.com/group/hydra-tech or join the freenode #projecthydra IRC channel.
