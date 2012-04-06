@@ -35,7 +35,7 @@ cp -r old_project/vendor/plugin/old_project_plugin/test/* my_new_project/test
 # Update your solrconfig.xml
 # Update your role_map_...yml files to use appropriate identifiers
 
-h1. "Gotcha" differences between Rails 3 and Rails 2 versions of the HydraHead code.
+h1. Significant Differences between Rails 3 and Rails 2 HydraHead
 
 h2. HydraHead is now a Gem
 
