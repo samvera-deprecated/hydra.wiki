@@ -2,46 +2,43 @@ h2. How to upgrade
 
 The surest and easiest path to upgrading a Hydra application from Rails 2 to Rails 3 is to start a new project from scratch.
 
-* Create a new Rails 3 project
-rails new my_new_project
-* Add the following to the Gemfile
+# Create a new Rails 3 project <pre>rails new my_new_project</pre>
+# Add the following to the Gemfile 
 <pre>
 gem 'blacklight'
 gem 'hydra-head'
 </pre>
-* run <pre>bundle install</pre>
-* Copy your local code to the new app
+# run <pre>bundle install</pre>
+# Copy your local code to the new app
 <pre>
 cp -r old_project/vendor/plugin/old_project_plugin/app/* my_new_project/app
 cp -r old_project/vendor/plugin/old_project_plugin/lib/* my_new_project/lib
 </pre>
-* Run the generators 
+# Run the generators 
 <pre>
 rails g blackight -devise
 rails g hydra:head -df
 </pre>
-* Run the database migrations
+# Run the database migrations
 <pre>
 rake db:migrate
 rake db:migrate RAILS_ENV=test
 </pre>
-* If you will be writing cucumber tests, run the cucumber generator
-<pre>
-rails g cucumber:install
-</pre>
+# If you will be writing cucumber tests, run the cucumber generator <pre>rails g cucumber:install</pre>
 Note that RSpec is registered with Rails 3 as the test framework, so whenever you generate application components like models, controllers, etc, RSpec specs are generated instead of Test::Unit tests.
-* Copy any tests (test, spec, feature, fixtures, etc) from the old_project_plugin directory to the new project 
+# Copy any tests (test, spec, feature, fixtures, etc) from the old_project_plugin directory to the new project 
 <pre>
 cp -r old_project/vendor/plugin/old_project_plugin/feature/* my_new_project/feature
 cp -r old_project/vendor/plugin/old_project_plugin/spec/* my_new_project/spec
 cp -r old_project/vendor/plugin/old_project_plugin/test/* my_new_project/test
 </pre>
-* Update your solrconfig.xml
-* Update your role_map_...yml files to use appropriate identifiers
+# Update your solrconfig.xml
+# Update your role_map_...yml files to use appropriate identifiers
 
 h1. "Gotcha" differences between Rails 3 and Rails 2 versions of the HydraHead code.
 
 h2. HydraHead is now a Gem
+
 Rails 3 enables engines to be gems, rather than plugins.  This is a much cleaner way to implement HydraHead, greatly simplifying installation and testing.  Blacklight, a dependency of HydraHead, has also become a gem in Rails 3.
 
 h2. Controllers
