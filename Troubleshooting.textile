@@ -1,5 +1,7 @@
 Also see [[How do I ...]]
 
+Developer questions can also be directed to the "hydra-tech list":http://groups.google.com/group/hydra-tech or the freenode #projecthydra IRC channel.
+
 h2. Solr Errors 
 
 h3. No searcher 'permissions' 
