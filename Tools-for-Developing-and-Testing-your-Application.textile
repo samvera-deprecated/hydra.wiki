@@ -1,4 +1,4 @@
-h1. Tools to Help You Develop and Test your Application
+h1. Tools for Developing and Testing your Application
 
 h2. Hydra-Jetty
 
