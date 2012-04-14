@@ -2,6 +2,8 @@ h3. Goal
 
 Restore a git submodule (such as hydra-jetty) to its pristine original state.  For example, this is a way to purge all of your local changes in the jetty directory, reverting it back to the original state.
 
+Note that hydra-jetty is used for testing, and can be used for development or even production.
+
 h4. Background
 
 The jetty directory is tracked as a git submodule that points to projecthydra/hydra-jetty (a separate github repository).  This means that every time you clone hydra-head and run git submodule update, you should get a fresh, empty copy of hydra-jetty.
