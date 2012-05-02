@@ -58,6 +58,16 @@ To set up all the files you need to use rspec to test your Rails application, si
 
 h4. Cucumber to Test User Experience 
 
-If you will be writing cucumber tests, make sure you have the cucumber gem installed (in your test group in your Gemfile, then bundle install), then run the cucumber generator.  This will create a directory called "features" and populate it with all the basic parts you need to run Cucumber tests on your Rails application.
+If you will be writing cucumber tests, make sure you have the cucumber gem installed (in your test group in your Gemfile, then bundle install).
+
+<pre>
+group :development, :test do 
+  gem 'rspec-rails', '>=2.9.0'
+  gem "jettywrapper"
+  gem "cucumber-rails"
+end
+</pre>
+
+Then run the cucumber generator.  This will create a directory called "features" and populate it with all the basic parts you need to run Cucumber tests on your Rails application.
 
 <pre>rails g cucumber:install</pre>
