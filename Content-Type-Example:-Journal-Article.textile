@@ -708,35 +708,10 @@ h3. The _index partial
 </dl>
 </pre>
 
-h2. Access Controls in your Edit Forms
 
-h3. Cucumber Test
+h2. Hydra Modeling Conventions
 
-h3. The Permissions Partial in hydra-head
-
-h3. Look at PermissionsController in hydra-head
-
-h2. Reference
-
-
-h3. Documentation & More Tutorials
-
-h4. API Docs
-
-ActiveFedora API Docs
-OM API Docs
-
-h4. Tutorials
-
-"ActiveFedora Console Tour":http://hudson.projecthydra.org/job/active_fedora/Documentation/file.CONSOLE_GETTING_STARTED.html
-"OM-based NokogiriDatastreams":http://hudson.projecthydra.org/job/active_fedora/Documentation/file.NOKOGIRI_DATASTREAMS.html
-"OM Documentation":http://hudson.projecthydra.org/job/om/Documentation/
-
-h3. Hydra Modeling Conventions
-
-
-h4. Reference info on the Hydra Wiki
-
+h4. Reference info on the Duraspace Hydra Wiki
 
 "Hydra objects, content models(cModels) and disseminators":https://wiki.duraspace.org/display/hydra/Hydra+objects%2C+content+models+%28cModels%29+and+disseminators
 
@@ -760,4 +735,6 @@ h5. Relationships
 
 "isPartOf":info:fedora/fedora-system:def/relations-external#isPartOf -- Hydra reserves this predicate for use in representing part-whole relationships between objects.  This occurs most often when representing which Primitives (ie. an uploaded PDF) are _part_ of a Higher Level object (ie. a MODS Article)
 
+h2. For Further Information
 
+See "Reference":https://github.com/projecthydra/hydra-head/wiki/Reference for more links.
