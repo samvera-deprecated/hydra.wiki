@@ -82,7 +82,7 @@ Otherwise, to learn how to actually create a Rails app using hydra-head, continu
 
 h2. Making local changes to your Hydra Application
 
-In order to make it easy to get any new functionality added to the hydra stack (see "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html), while retaining your Hydra application's localizations, your local hydra application code should be set up to override the upstream Hydra stack code. 
+In order to make it easy to get any new functionality added to the hydra stack while retaining your Hydra application's localizations, your local hydra application code should be set up to override the upstream Hydra stack code. 
 
 Luckily, rails engines has made this easy - the Hydra code is organized so your localizations are kept separate from the core hydra application code.
 
