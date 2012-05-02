@@ -2,18 +2,12 @@ h1. Getting Started Building Your Own Hydra Application
 
 h2. Before You Begin 
 
-*!!! This is a WORK IN PROGRESS !!!*
-
-This tutorial is a work in progress.  We are actively seeking feedback.  If you run into _anything_ that is incorrect or confusing, please email the "hydra-tech":http://groups.google.com/group/hydra-tech mailing list and let us know.
-
+This document is a work in progress.  We are actively seeking feedback.  If you run into _anything_ that is incorrect or confusing, please email the "hydra-tech":http://groups.google.com/group/hydra-tech mailing list and let us know.
 
 h2. What you will learn from this document
 
 # Set up a Hydra Head (a Rails app that uses the hydra-head plugin) and run it
 # Understand how Hydra fits into and uses Rails MVC (Model, View, Controller) structures
-# Define an ActiveFedora Model for JournalArticles
-# Define Controller & Views for Creating, Editing, Viewing and Deleting Journal Articles
-# Customize how JournalArticles appear in Blacklight search results
 
 h3. If you get stuck
 
