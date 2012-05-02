@@ -1,4 +1,4 @@
-h1. Adding a Content Type to Your Hydra Application:  Journal Article Example
+h2. Adding a Content Type to Your Hydra Application:  Journal Article Example
 
 h2. Hydra and Rails MVC (Model, View, Controller)
 
