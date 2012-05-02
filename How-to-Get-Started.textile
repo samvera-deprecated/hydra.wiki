@@ -105,20 +105,7 @@ h3. The Permissions Partial in hydra-head
 h3. Look at PermissionsController in hydra-head
 
 h2. Reference
-
-
-h3. Documentation & More Tutorials
-
-h4. API Docs
-
-"ActiveFedora API Docs":http://hudson.projecthydra.org/job/active_fedora/Documentation/
-"OM API Docs":http://hudson.projecthydra.org/job/om/Documentation/
-
-h4. Tutorials
-
-"ActiveFedora Console Tour":http://hudson.projecthydra.org/job/active_fedora/Documentation/file.CONSOLE_GETTING_STARTED.html
-"OM-based NokogiriDatastreams":http://hudson.projecthydra.org/job/active_fedora/Documentation/file.NOKOGIRI_DATASTREAMS.html
-"OM Documentation":http://hudson.projecthydra.org/job/om/Documentation/
+See "Reference":https://github.com/projecthydra/hydra-head/wiki/Reference for more links.
 
 h3. Hydra Modeling Conventions
 
