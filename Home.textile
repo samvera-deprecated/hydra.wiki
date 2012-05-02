@@ -28,11 +28,11 @@ Our FAQ page is called [[How do I ...]]
 
 When building a hydra-based application, you will enjoy knowing the info in these pages:
 
-* [[Defining a custom Controller that Manipulates Hydra Assets|How to create a hydra controller]]
-* [[Defining a custom Hydra Model|How to define a hydra model]]
-* [[Understanding Hydra Access Controls|Hydra Access Controls]]
-* [[Rake Tasks]]
-* [[Deployment Tips]]
+* "Defining a custom Controller that Manipulates Hydra Assets":https://github.com/projecthydra/hydra-head/wiki/Controllers---How-to-Create-a-Hydra-Controller
+* "Defining a custom Hydra Model":https://github.com/projecthydra/hydra-head/wiki/Models---Defining-a-Custom-Hydra-Model
+* "Understanding Hydra Access Controls":https://github.com/projecthydra/hydra-head/wiki/Access-Controls
+* "Rake Tasks":https://github.com/projecthydra/hydra-head/wiki/Rake-Tasks-in-Hydra-Head
+* "Deployment Tips":https://github.com/projecthydra/hydra-head/wiki/Deployment-tips
 
 h2. Reference for Hydra Contributors/Committers
 
