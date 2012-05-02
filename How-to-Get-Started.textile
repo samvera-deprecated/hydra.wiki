@@ -74,6 +74,12 @@ Now that you've set up an empty Hydra Head, you might want to walk through the [
 
 Otherwise, to learn how to actually create a Rails app using hydra-head, continue reading on this page.
 
+h2. Hydra and Rails MVC (Model, View, Controller)
+
+In an MVC framework, the Model defines the attributes and behaviors of your various objects, allowing you to persist those objects and retrieve them.  By default, Rails Models uses ActiveRecord to persist & retrieve objects using SQL databases.  With Hydra, we use ActiveFedora to connect with Fedora and Solr instead of a SQL database.  
+
+Controllers handle requests from clients (ie. HTTP requests from a web browser), loading the necessary information and rendering the appropriate responses (ie. HTML pages returned to the browser).  They use your Models to load the information and they use your Views to render the response.  In this way, Controllers are like connectors or coordinators -- they coordinate the flow of activity in your application when it receives requests.
+
 h2. Making local changes to your Hydra Application
 
 In order to make it easy to get any new functionality added to the hydra stack while retaining your Hydra application's localizations, your local hydra application code should be set up to override the upstream Hydra stack code. 
@@ -85,12 +91,6 @@ Moreover, to ensure your localizations won't be broken by upgrading the Hydra co
 h3. Initial Modifications to Your Own Hydra Application
 
 "YOUR Hydra Application - Initial Modifications":https://github.com/projecthydra/hydra-head/wiki/YOUR-Hydra-Application---Initial-Modifications explains how to make two basic changes to your hydra rails application and how to write the appropriate tests for them.  You should review the Initial App Mods document before continuing this tutorial.
-
-h2. Hydra and Rails MVC (Model, View, Controller)
-
-In an MVC framework, the Model defines the attributes and behaviors of your various objects, allowing you to persist those objects and retrieve them.  By default, Rails Models uses ActiveRecord to persist & retrieve objects using SQL databases.  With Hydra, we use ActiveFedora to connect with Fedora and Solr instead of a SQL database.  
-
-Controllers handle requests from clients (ie. HTTP requests from a web browser), loading the necessary information and rendering the appropriate responses (ie. HTML pages returned to the browser).  They use your Models to load the information and they use your Views to render the response.  In this way, Controllers are like connectors or coordinators -- they coordinate the flow of activity in your application when it receives requests.
 
 h2. Adding a new Content Type
 
