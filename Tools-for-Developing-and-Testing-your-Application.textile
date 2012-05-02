@@ -30,7 +30,7 @@ Now you're ready to start jetty.  We've written a useful gem that gives you rake
   gem "jettywrapper"
 </pre>
 
-Then run <pre>bundle install</pre>
+If you just added it, then run <pre>bundle install</pre>
 
 Jettywrapper is now installed, 
 
