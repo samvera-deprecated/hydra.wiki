@@ -72,6 +72,8 @@ This will print out a lot of information while the tests run.  If all the tests 
 
 h3. Exploring what comes out of the box
 
+2012-05-02:  this section needs revision.  If you have ideas, go for it!
+
 h4. (1) Create a User Account and Log into the Hydra Head  
 
 Blacklight & the hydra-head plugin provide a basic user authentication that is meant to be replaced by code that connects to your institutional authentication system like LDAP or Shibboleth.  While setting up this sample hydra-head, you need to create user accounts in that system.  To do this, run the application, visit http://localhost:3000 and click on "login" then click on "create an account" below the login form.  
