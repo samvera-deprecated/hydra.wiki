@@ -1,5 +1,22 @@
 h2. Adding a Content Type to Your Hydra Application:  Journal Article Example
 
+This document is a work in progress.  We are actively seeking feedback.  If you run into _anything_ that is incorrect or confusing, please email the "hydra-tech":http://groups.google.com/group/hydra-tech mailing list and let us know.
+
+h3. What you will learn from this document
+
+# Understand how Hydra fits into and uses Rails MVC (Model, View, Controller) structures
+# Define an ActiveFedora Model for JournalArticles
+# Define Controller & Views for Creating, Editing, Viewing and Deleting Journal Articles
+# Customize how JournalArticles appear in Blacklight search results
+
+h3. If you get stuck
+
+We maintain a reference copy of the Hydra Head that is described in this Tutorial.  It contains working versions of all the Models, Controllers, Views, and tests that you will be creating.  If you get stuck, take a look at those files for ideas.  We also maintain a Hudson build for this reference copy in order to ensure that all of the tests pass.
+
+The code: http://github.com/projecthydra/hydra-tutorial-application
+The Hudson Build: http://hudson.projecthydra.org/job/hydra-tutorial-app/
+
+
 h2. Hydra and Rails MVC (Model, View, Controller)
 
 In an MVC framework, the Model defines the attributes and behaviors of your various objects, allowing you to persist those objects and retrieve them.  By default, Rails Models uses ActiveRecord to persist & retrieve objects using SQL databases.  With Hydra, we use ActiveFedora to connect with Fedora and Solr instead of a SQL database.  
