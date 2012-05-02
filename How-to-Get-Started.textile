@@ -98,6 +98,10 @@ In an MVC framework, the Model defines the attributes and behaviors of your vari
 
 Controllers handle requests from clients (ie. HTTP requests from a web browser), loading the necessary information and rendering the appropriate responses (ie. HTML pages returned to the browser).  They use your Models to load the information and they use your Views to render the response.  In this way, Controllers are like connectors or coordinators -- they coordinate the flow of activity in your application when it receives requests.
 
+h2. Adding a new Content Type
+
+"Content Type Example: Journal Article":https://github.com/projecthydra/hydra-head/wiki/Content-Type-Example:-Journal-Article steps through adding the Journal Article content type to a Hydra Application, including all the parts needed in each of the MVC pieces.
+
 h2. The new Content Type: JournalArticle
 
 In this tutorial, we are creating a new JournalArticle content type.  This will allow us to create Journal Articles in a Fedora Repository, collect custom metadata for them, index them in solr, and display that custom metadata in the user interface.
