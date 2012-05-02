@@ -8,7 +8,7 @@ Most projects add hydra jetty to their code as a git submodule:
 
 <pre>
   git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
-  git commit -m"added jetty submodule"
+  git commit -m "added jetty submodule"
 </pre>
 
 Now that you've added the submodule to your git repository, whenever you grab a new working copy of the code, you can get hydra-jetty by running:
