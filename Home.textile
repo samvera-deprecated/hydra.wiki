@@ -38,5 +38,5 @@ h2. Reference for Hydra Contributors/Committers
 
 If you are making changes to the hydra-head code itself, you will want to read
 
-* [[Directions to Clone and Test the Rails 3 hydra-head Code|testing the plugin]]
+* "Directions to Clone and Test the Rails 3 hydra-head Code":https://github.com/projecthydra/hydra-head/wiki/For-Contributors
 * [[Git Workflow (with command line examples) for working on Hydra Projects|git workflow]]
