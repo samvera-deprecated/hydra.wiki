@@ -24,3 +24,7 @@ bq. Higher Level Objects represent higher-level, molecular objects that may have
 h5. Relationships
 
 "isPartOf":info:fedora/fedora-system:def/relations-external#isPartOf -- Hydra reserves this predicate for use in representing part-whole relationships between objects.  This occurs most often when representing which Primitives (ie. an uploaded PDF) are _part_ of a Higher Level object (ie. a MODS Article)
+
+h2. For Further Information
+
+See "Reference":https://github.com/projecthydra/hydra-head/wiki/Reference for more links.
