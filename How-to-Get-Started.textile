@@ -27,7 +27,7 @@ h2. Set up a new Hydra Head
 
 Make sure you have looked over the "prerequisites":https://github.com/projecthydra/hydra-head/wiki/Installation-Prerequisites .
 
-See the "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html for instructions on creating a new Hydra Head
+See the "README":https://github.com/projecthydra/hydra-head/blob/master/README.textile for instructions on creating a new Hydra Head.
 
 We will be using both RSpec and Cucumber in this Tutorial, so make sure to follow the instructions in the "Tools":https://github.com/projecthydra/hydra-head/wiki/Tools-for-Developing-and-Testing-your-Application under "RSpec and Cucumber for Testing".
 
