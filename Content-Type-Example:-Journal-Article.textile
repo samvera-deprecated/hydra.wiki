@@ -1,4 +1,8 @@
-h2. Adding a Content Type to Your Hydra Application:  Journal Article Example
+h1. Adding a Content Type to Your Hydra Application:  Journal Article Example
+
+h2. Before You Begin
+
+This document assumes you have read "How to Get Started":https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started
 
 This document is a work in progress.  We are actively seeking feedback.  If you run into _anything_ that is incorrect or confusing, please email the "hydra-tech":http://groups.google.com/group/hydra-tech mailing list and let us know.
 
