@@ -1,7 +1,8 @@
 h2. Hydra Modeling Conventions
 
-h4. Reference info on the Duraspace Hydra Wiki
+See the duraspace hydra wikis for information at the architecture level: "http://github.com/projecthydra/hydra-head/wiki":http://github.com/projecthydra/hydra-head/wiki
 
+h4. Reference info on the Duraspace Hydra Wiki
 
 "Hydra objects, content models(cModels) and disseminators":https://wiki.duraspace.org/display/hydra/Hydra+objects%2C+content+models+%28cModels%29+and+disseminators
 
