@@ -4,12 +4,12 @@ This document explains how to make two basic changes to your hydra rails applica
 
 h2. What you will learn from this document:
 
-# How to Write a Simple Spec (an RSpec test)
-# How to Change the Rails Application Name of Your Hydra Application
-# How to Write a Simple Cucumber Feature
 # How to Change the Home Page Text for Your Hydra Application
+# How to Change the Rails Application Name of Your Hydra Application
 # How to Change the Facets displayed for Limiting your Search
 # How to Override a Helper Method
+# How to Write a Simple Spec (an RSpec test)
+# How to Write a Simple Cucumber Feature
 
 h4. The Vanilla, Freshly Created Hydra Application
 
