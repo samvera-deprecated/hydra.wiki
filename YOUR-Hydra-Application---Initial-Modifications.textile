@@ -66,6 +66,7 @@ When you run this feature, the feature should run, but this test should fail (be
 Mine looked like this:
 
 <pre>
+$ rake cucumber:ok
 SOLRIZER: loading field name mappings from hydra-app/config/solr_mappings.yml
 resetting mappings for Solrizer::FieldMapper::Default
 /home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
@@ -130,7 +131,7 @@ end
 Now I get the following appropriate failure (as I still haven't changed any code):
 
 <pre>
-$cucumber ok
+$ rake cucumber ok
 SOLRIZER: loading field name mappings from /hydra-app/config/solr_mappings.yml
 resetting mappings for Solrizer::FieldMapper::Default
 /home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
@@ -197,7 +198,7 @@ h4. (4) Run the test - it should now pass
 Now when you run the feature, it should pass.  If it doesn't, iterate until it does.
 
 <pre>
-$cucumber ok
+$ rake cucumber:ok
 Using the default profile...
 Feature: Home page
   I want the home page to reflect localizations properly
@@ -260,6 +261,7 @@ Failed examples:
 
 rspec ./spec/helpers/application_helper_spec.rb:8 # ApplicationHelper overall UI methods should get the local application name
 </pre>
+
 h4. (3) Change the code
 
 We want to override the application name locally, keeping our local changes separate from upstream changes to the plugins' code.
