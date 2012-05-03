@@ -162,6 +162,18 @@ h4. (3) Change the code
 
 We want to override the text on the home page locally, keeping our local changes separate from upstream changes to the plugins' code.
 
+We can tell from our app's config/routes.rb file that the home page corresponds to catalog/_index.html.erb:
+
+<pre>
+MyHydraApp::Application.routes.draw do
+  Blacklight.add_routes(self)
+  HydraHead.add_routes(self)
+
+  root :to => "catalog#index"
+
+  devise_for :users
+</pre> 
+
 Since the home text is set in vendor/plugins/hydra-head/app/views/catalog/_home_text.html.erb, we will override that code by creating a local app/views/catalog/_home_text.html.erb file.  
 
 Our app/views/catalog/_home_text.html.erb might look like this
