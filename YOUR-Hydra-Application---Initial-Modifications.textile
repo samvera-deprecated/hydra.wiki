@@ -34,7 +34,7 @@ The two key points:
 
 h3. Easy Changes for Practice.
 
-h2. Changing the Home Text (also Demonstrates Writing a Feature and Overriding a View)
+h2. Changing the Home Text (also demonstrates Writing a Feature and Overriding a View)
 
 The home text is set in a view partial, so a cucumber feature is the most appropriate test (rather than an rspec test).
 
@@ -213,7 +213,7 @@ Feature: Home page
 </pre>
 
 
-h2. Changing Application Title (also Demonstrates Writing a Spec and Overriding a Helper Method)
+h2. Changing Application Title (also demonstrates Writing a Spec and Overriding a Helper Method)
 
 We want to change the application name (what displays as the html page's title).  This is set in a plugin's app/helper/application_helper.rb file.  Because it is set in a helper file, it is a good candidate for an rspec test (rather than a feature).
 
