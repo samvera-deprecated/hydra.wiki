@@ -110,7 +110,7 @@ Tasks: TOP => cucumber:ok
 
 If steps show as pending, you will need to define them.  If you are new to rails3, you might want to look at "http://aslakhellesoy.com/post/11055981222/the-training-wheels-came-off":http://aslakhellesoy.com/post/11055981222/the-training-wheels-came-off and/or "http://net.tutsplus.com/tutorials/ruby/ruby-for-newbies-testing-web-apps-with-capybara-and-cucumber/":http://net.tutsplus.com/tutorials/ruby/ruby-for-newbies-testing-web-apps-with-capybara-and-cucumber/
 
-Cucumber will load any files in the folder “features/step_definitions” for steps, so let’s create “my_steps.rb” file and add these two steps:
+Cucumber will load any files in the folder “features/step_definitions” for steps, so let’s create “my_steps.rb” file and add these steps:
 
 <pre>
 Given /^I am on the home page$/ do
@@ -124,6 +124,38 @@ end
 Then /^I should see "([^"]*)"$/ do |text|
   page.should have_content text
 end
+</pre>
+
+Now I get the following appropriate failure (as I still haven't changed any code):
+
+<pre>
+[ndushay@m2dl-sm-04-mbpt hydrus (working)]$ rake cucumber:ok
+SOLRIZER: loading field name mappings from /hydra-app/config/solr_mappings.yml
+resetting mappings for Solrizer::FieldMapper::Default
+/home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
+Using the default profile...
+Feature: Home page
+  I want the home page to reflect Hydrus localizations properly
+
+  Scenario: home page text           # features/home_page.feature:4
+    When I am on the home page       # features/step_definitions/basic_steps.rb:2
+    Then I should not see "override" # features/step_definitions/basic_steps.rb:6
+    And I should see "My String"        # features/step_definitions/basic_steps.rb:10
+      expected there to be content "My String" in "Ruby on Rails: Welcome aboard\n      <snip>  " (RSpec::Expectations::ExpectationNotMetError)
+      ./features/step_definitions/basic_steps.rb:11:in `/^I should see "([^"]*)"$/'
+      features/home_page.feature:7:in `And I should see "Hydrus"'
+
+Failing Scenarios:
+cucumber features/home_page.feature:4 # Scenario: home page text
+
+1 scenario (1 failed)
+3 steps (1 failed, 2 passed)
+0m0.199s
+rake aborted!
+Command failed with status (1): [/home/.rvm/rubies/ruby-1.9.3-p0/b...]
+
+Tasks: TOP => cucumber:ok
+(See full trace by running task with --trace)
 </pre>
 
 h4. (3) Change the code
