@@ -24,7 +24,7 @@ git submodule update
   rake hydra:jetty:config
 </pre>
 
-Now you're ready to start jetty.  We've written a useful gem that gives you rake tasks for starting and stopping jetty.  Make sure you have jettywrapper in your Gemfile, available for both development and test environments
+Now you're ready to start jetty.  We've written a useful gem that gives you rake tasks for starting and stopping jetty.  Make sure you have jettywrapper in your Gemfile, available for both development and test environments:
 
 <pre>
 group :development, :test do
@@ -32,11 +32,9 @@ group :development, :test do
 end
 </pre>
 
-Note that this 
-
 If you just added it, then run <pre>bundle install</pre>
 
-Jettywrapper is now installed, 
+Jettywrapper is now installed:
 
 *To start jetty*: <pre>rake jetty:start</pre>
 *To stop jetty*: <pre>rake jetty:stop</pre>
@@ -65,12 +63,14 @@ h4. Cucumber to Test User Experience
 If you will be writing cucumber tests, make sure you have the cucumber gem installed (in your test group in your Gemfile, then bundle install).
 
 <pre>
-group :development, :test do 
+group :test do 
   gem 'rspec-rails', '>=2.9.0'
-  gem "jettywrapper"
   gem "cucumber-rails"
+  gem "database_cleaner"
 end
 </pre>
+
+(The database_cleaner gem is used by cucumber-rails when a database is involved.)
 
 Then run the cucumber generator.  This will create a directory called "features" and populate it with all the basic parts you need to run Cucumber tests on your Rails application.
 
