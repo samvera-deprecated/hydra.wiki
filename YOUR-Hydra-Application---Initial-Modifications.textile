@@ -55,8 +55,6 @@ A test for checking the home text might be inserted like so:
       When I am on the home page
       Then I should not see "override"
       And I should see "My Local Hydra App"
-      And I should see "Isn't it great?"
-      And I should see "Search"
 </pre>
 
 h4. (2) Run the test - it should fail
@@ -66,7 +64,6 @@ When you run this feature, the feature should run, but this test should fail (be
 Mine looked like this:
 
 <pre>
-[hydra-app (working)]$ rake cucumber:ok
 SOLRIZER: loading field name mappings from hydra-app/config/solr_mappings.yml
 resetting mappings for Solrizer::FieldMapper::Default
 /home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
@@ -83,16 +80,10 @@ Feature: Home page
       features/home_page.feature:6:in `Then I should not see "override"'
     And I should see "My Local Hydra App"        # features/home_page.feature:7
       Undefined step: "I should see "My Local Hydra App"" (Cucumber::Undefined)
-      features/home_page.feature:7:in `And I should see "My String"'
-    And I should see "Isn't it great?"        # features/home_page.feature:8
-      Undefined step: "I should see "Isn't it great?"" (Cucumber::Undefined)
-      features/home_page.feature:8:in `And I should see "Isn't it great?"'
-    And I should see "Search"        # features/home_page.feature:9
-      Undefined step: "I should see "Search"" (Cucumber::Undefined)
-      features/home_page.feature:7:in `And I should see "Search"'
+      features/home_page.feature:7:in `And I should see "My Local Hydra App"'
 
 1 scenario (1 undefined)
-5 steps (5 undefined)
+3 steps (3 undefined)
 0m0.003s
 
 You can implement step definitions for undefined steps with these snippets:
@@ -137,7 +128,6 @@ end
 Now I get the following appropriate failure (as I still haven't changed any code):
 
 <pre>
-[ndushay@m2dl-sm-04-mbpt hydrus (working)]$ rake cucumber:ok
 SOLRIZER: loading field name mappings from /hydra-app/config/solr_mappings.yml
 resetting mappings for Solrizer::FieldMapper::Default
 /home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
@@ -149,8 +139,6 @@ Feature: Home page
     When I am on the home page       # features/step_definitions/basic_steps.rb:2
     Then I should not see "override" # features/step_definitions/basic_steps.rb:6
     And I should see "My Local Hydra App" # features/step_definitions/basic_steps.rb:10
-    And I should see "Isn't it great?" # features/step_definitions/basic_steps.rb:10
-    And I should see "Search" # features/step_definitions/basic_steps.rb:10
       expected there to be content "My Local Hydra App" in "Ruby on Rails: Welcome aboard\n      <snip>  " (RSpec::Expectations::ExpectationNotMetError)
       ./features/step_definitions/basic_steps.rb:11:in `/^I should see "([^"]*)"$/'
       features/home_page.feature:7:in `And I should see "My Local Hydra App"'
@@ -162,10 +150,6 @@ cucumber features/home_page.feature:4 # Scenario: home page text
 3 steps (1 failed, 2 passed)
 0m0.199s
 rake aborted!
-Command failed with status (1): [/home/.rvm/rubies/ruby-1.9.3-p0/b...]
-
-Tasks: TOP => cucumber:ok
-(See full trace by running task with --trace)
 </pre>
 
 h4. (3) Change the code
@@ -200,17 +184,8 @@ Since the home text is set in vendor/plugins/hydra-head/app/views/catalog/_home_
 Our app/views/catalog/_home_text.html.erb might look like this
 
 <pre>
-<div id="results">
-	
-	<%= render :partial=>'search_form' %>
-	
-	<div class="home_text">
-		<h1>Welcome to My Local Hydra App</h1>
-		<br/>
-		<p>This is my local Hydra application.  Isn't it great?
-		</p>
-	</div>
-
+<div class="home_text">
+  <h1>Welcome to My Local Hydra App</h1>
 </div>
 </pre>
 
@@ -227,11 +202,9 @@ Feature: Home page
     When I am on the home page       # features/step_definitions/basic_steps.rb:2
     Then I should not see "override" # features/step_definitions/basic_steps.rb:6
     And I should see "My Local Hydra App" # features/step_definitions/basic_steps.rb:10
-    And I should see "Isn't it great?" # features/step_definitions/basic_steps.rb:10
-    And I should see "Search" # features/step_definitions/basic_steps.rb:10
 
 1 scenario (1 passed)
-5 steps (5 passed)
+3 steps (3 passed)
 </pre>
 
 h2. Changing the Facets
