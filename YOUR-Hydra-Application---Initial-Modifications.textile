@@ -111,11 +111,16 @@ Tasks: TOP => cucumber:ok
 If steps show as pending, you will need to define them.  If you are new to rails3, you might want to look at "http://aslakhellesoy.com/post/11055981222/the-training-wheels-came-off":http://aslakhellesoy.com/post/11055981222/the-training-wheels-came-off and/or "http://net.tutsplus.com/tutorials/ruby/ruby-for-newbies-testing-web-apps-with-capybara-and-cucumber/":http://net.tutsplus.com/tutorials/ruby/ruby-for-newbies-testing-web-apps-with-capybara-and-cucumber/
 
 Cucumber will load any files in the folder “features/step_definitions” for steps, so let’s create “my_steps.rb” file and add these two steps:
-<pre>	
+
+<pre>
 Given /^I am on the home page$/ do
   visit "/"
 end
  
+Then /^I should not see "([^"]*)"$/ do |text|
+  page.should_not have_content text
+end
+
 Then /^I should see "([^"]*)"$/ do |text|
   page.should have_content text
 end
