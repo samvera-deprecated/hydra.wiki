@@ -11,6 +11,10 @@ h2. What you will learn from this document:
 # How to Change the Facets displayed for Limiting your Search
 # How to Override a Helper Method
 
+h2. The Vanilla, Freshly Created Hydra Application
+
+By following the instructions of the "README":https://github.com/projecthydra/hydra-head/blob/master/README.textile, "Getting Started":https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started and so on, you should have gotten to a running rails application, with the default rails home page.
+
 h2. Making local changes to your Hydra Application
 
 In order to make it easy to get any new functionality added to the hydra stack (see "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html), while retaining your Hydra application's localizations, your local hydra application code should be set up to override the upstream Hydra stack code. 
@@ -30,9 +34,7 @@ h3. Easy Changes for Practice.
 
 h3. Changing the Home Text (also Demonstrates Writing a Feature)
 
-The home text is set in the view partial (vendor/plugins/hydra-head/)app/views/catalog/_home_text.html.erb
-
-Because it is set in a view, a cucumber feature is the most appropriate test (rather than an rspec test).
+The home text is set in a view partial, so a cucumber feature is the most appropriate test (rather than an rspec test).
 
 h4. (1) Write the test.
 
@@ -79,12 +81,18 @@ Feature: Home page
     Then I should not see "override" # features/home_page.feature:6
       Undefined step: "I should not see "override"" (Cucumber::Undefined)
       features/home_page.feature:6:in `Then I should not see "override"'
-    And I should see "My String"        # features/home_page.feature:7
-      Undefined step: "I should see "My String"" (Cucumber::Undefined)
+    And I should see "My Local Hydra App"        # features/home_page.feature:7
+      Undefined step: "I should see "My Local Hydra App"" (Cucumber::Undefined)
       features/home_page.feature:7:in `And I should see "My String"'
+    And I should see "Isn't it great?"        # features/home_page.feature:8
+      Undefined step: "I should see "Isn't it great?"" (Cucumber::Undefined)
+      features/home_page.feature:8:in `And I should see "Isn't it great?"'
+    And I should see "Search"        # features/home_page.feature:9
+      Undefined step: "I should see "Search"" (Cucumber::Undefined)
+      features/home_page.feature:7:in `And I should see "Search"'
 
 1 scenario (1 undefined)
-3 steps (3 undefined)
+5 steps (5 undefined)
 0m0.003s
 
 You can implement step definitions for undefined steps with these snippets:
@@ -140,10 +148,12 @@ Feature: Home page
   Scenario: home page text           # features/home_page.feature:4
     When I am on the home page       # features/step_definitions/basic_steps.rb:2
     Then I should not see "override" # features/step_definitions/basic_steps.rb:6
-    And I should see "My String"        # features/step_definitions/basic_steps.rb:10
-      expected there to be content "My String" in "Ruby on Rails: Welcome aboard\n      <snip>  " (RSpec::Expectations::ExpectationNotMetError)
+    And I should see "My Local Hydra App" # features/step_definitions/basic_steps.rb:10
+    And I should see "Isn't it great?" # features/step_definitions/basic_steps.rb:10
+    And I should see "Search" # features/step_definitions/basic_steps.rb:10
+      expected there to be content "My Local Hydra App" in "Ruby on Rails: Welcome aboard\n      <snip>  " (RSpec::Expectations::ExpectationNotMetError)
       ./features/step_definitions/basic_steps.rb:11:in `/^I should see "([^"]*)"$/'
-      features/home_page.feature:7:in `And I should see "Hydrus"'
+      features/home_page.feature:7:in `And I should see "My Local Hydra App"'
 
 Failing Scenarios:
 cucumber features/home_page.feature:4 # Scenario: home page text
@@ -162,7 +172,13 @@ h4. (3) Change the code
 
 We want to override the text on the home page locally, keeping our local changes separate from upstream changes to the plugins' code.
 
-We can tell from our app's config/routes.rb file that the home page corresponds to catalog/_index.html.erb:
+The out-of-the-box default rails home page tells us what to do: 
+
+<pre>
+"Set up a default route and remove public/index.html
+</pre>
+
+We can tell from our app's config/routes.rb file that we already have a default route:
 
 <pre>
 MyHydraApp::Application.routes.draw do
@@ -174,6 +190,11 @@ MyHydraApp::Application.routes.draw do
   devise_for :users
 </pre> 
 
+Remove public/index.html from our app ... and we now see the default Blacklight home page.  The text of the Blacklight home page informs us that we need to create 
+
+app/views/catalog/_home_text.html.erb
+
+to override the text in the home page.  So create that page, 
 Since the home text is set in vendor/plugins/hydra-head/app/views/catalog/_home_text.html.erb, we will override that code by creating a local app/views/catalog/_home_text.html.erb file.  
 
 Our app/views/catalog/_home_text.html.erb might look like this
