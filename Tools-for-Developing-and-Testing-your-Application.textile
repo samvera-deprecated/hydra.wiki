@@ -24,11 +24,15 @@ git submodule update
   rake hydra:jetty:config
 </pre>
 
-Now you're ready to start jetty.  We've written a useful gem that gives you rake tasks for starting and stopping jetty.  Make sure you have jettywrapper in your Gemfile
+Now you're ready to start jetty.  We've written a useful gem that gives you rake tasks for starting and stopping jetty.  Make sure you have jettywrapper in your Gemfile, available for both development and test environments
 
 <pre>
+group :development, :test do
   gem "jettywrapper"
+end
 </pre>
+
+Note that this 
 
 If you just added it, then run <pre>bundle install</pre>
 
