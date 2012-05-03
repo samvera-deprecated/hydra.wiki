@@ -11,7 +11,7 @@ h2. What you will learn from this document:
 # How to Change the Facets displayed for Limiting your Search
 # How to Override a Helper Method
 
-h2. The Vanilla, Freshly Created Hydra Application
+h4. The Vanilla, Freshly Created Hydra Application
 
 By following the instructions of the "README":https://github.com/projecthydra/hydra-head/blob/master/README.textile, "Getting Started":https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started and so on, you should have gotten to a running rails application, with the default rails home page.
 
@@ -32,7 +32,7 @@ The two key points:
 
 h3. Easy Changes for Practice.
 
-h3. Changing the Home Text (also Demonstrates Writing a Feature)
+h2. Changing the Home Text (also Demonstrates Writing a Feature)
 
 The home text is set in a view partial, so a cucumber feature is the most appropriate test (rather than an rspec test).
 
@@ -72,7 +72,7 @@ resetting mappings for Solrizer::FieldMapper::Default
 /home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
 Using the default profile...
 Feature: Home page
-  I want the home page to reflect my localizations properly
+  I want the home page to reflect localizations properly
 
   Scenario: home page text           # features/home_page.feature:4
     When I am on the home page       # features/home_page.feature:5
@@ -143,7 +143,7 @@ resetting mappings for Solrizer::FieldMapper::Default
 /home/.rvm/rubies/ruby-1.9.3-p0/bin/ruby -S bundle exec cucumber  --profile default
 Using the default profile...
 Feature: Home page
-  I want the home page to reflect Hydrus localizations properly
+  I want the home page to reflect localizations properly
 
   Scenario: home page text           # features/home_page.feature:4
     When I am on the home page       # features/step_definitions/basic_steps.rb:2
@@ -218,7 +218,23 @@ h4. (4) Run the test - it should now pass
 
 Now when you run the feature, it should pass.  If it doesn't, iterate until it does.
 
-h3. Changing the Facets
+<pre>
+Using the default profile...
+Feature: Home page
+  I want the home page to reflect localizations properly
+
+  Scenario: home page text           # features/home_page.feature:4
+    When I am on the home page       # features/step_definitions/basic_steps.rb:2
+    Then I should not see "override" # features/step_definitions/basic_steps.rb:6
+    And I should see "My Local Hydra App" # features/step_definitions/basic_steps.rb:10
+    And I should see "Isn't it great?" # features/step_definitions/basic_steps.rb:10
+    And I should see "Search" # features/step_definitions/basic_steps.rb:10
+
+1 scenario (1 passed)
+5 steps (5 passed)
+</pre>
+
+h2. Changing the Facets
 
 h4. (1) Write the test.
 
