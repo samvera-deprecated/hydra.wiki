@@ -32,7 +32,7 @@ h2. rightsMetadata and Depositor/Owner Permissions
 
 Two steps are necessary in order to ensure that your controllers will be able to set the permissions on your Assets.  If you don't follow these steps, users will be able to create objects but won't be able to edit them.
 
-Before reading this, make sure to read the page on "Hydra Access Controls":https://github.com/projecthydra/hydra-head/wiki/Hydra-Access-Controls
+Before reading this, make sure to read the page on "Hydra Access Controls":https://github.com/projecthydra/hydra-head/wiki/Access-Controls
 
 h3. (1) make sure objects have a rightsMetadata datastream
 
