@@ -1,0 +1,13 @@
+h3.  a basic model that conforms to Hydra commonMetadata cModel and has basic MODS metadata
+(this used to be included in the code itself as app/models/common_metadata_asset.rb)
+
+<pre>
+class CommonMetadataAsset < ActiveFedora::Base
+  # declares a rightsMetadata datastream with type Hydra::Datastream::RightsMetadata
+  # basically, it is another expression of has_metadata :name => "rightsMetadata", :type => Hydra::Datastream::RightsMetadata
+  include Hydra::ModelMixins::CommonMetadata
+  
+  # adds helpful methods for basic hydra objects
+  include Hydra::ModelMethods
+end
+</pre>
