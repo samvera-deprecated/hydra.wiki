@@ -317,7 +317,15 @@ class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
 end # class
 </pre>
 
-Save that file and run the tests again.  They should pass.  You might get some extra information output onto the console while the tests run.
+Save that file and run the tests again.  They should pass - if not - you need to add a cmd in the config/application.rb to ensure that your new app/model/datastreams/journal_article_mods_datastream.rb is available.
+<pre>
+class Application < Rails::Application
+   ...
+   config.autoload_paths += Dir[Rails.root.join('app', 'models', '{**}')]
+   ...
+end 
+</pre>
+Good to go. You might get some extra information output onto the console while the tests run.
 
 <pre>
 rspec spec/datastreams/journal_article_mods_datastream_spec.rb
