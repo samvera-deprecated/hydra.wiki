@@ -489,7 +489,7 @@ Now that you've defined the Model, you need to define the Controller & Views for
 describe JournalArticlesController do
 
   describe "creating" do
-    it "should render the create page"
+    it "should render the create page" do
        get :new
        assigns[:journal_article].should be_kind_of JournalArticle
        renders.should == "new"
