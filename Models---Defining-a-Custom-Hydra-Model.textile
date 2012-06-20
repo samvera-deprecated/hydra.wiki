@@ -92,6 +92,34 @@ h3. Defining delegate terms
 
 The last step in creating your model will be to define delegate terms to each of the fields you want to use in your model.  Delegate terms allow your views and controllers to interact directly with the terms you've defined in OM.  You will need to have a delegate defined for every term you want to use in a view.  If you have terms in your OM definition that are not needed at the view level, then you won't need to create delegates for them, however, it is advisable to create delegates for any OM term that needs to be displayed or edited in any way.
 
+h2. Putting it all together
+
+Using these above examples and expanding upon the JournalArticle model that is used in the content type example, we can construct a more advanced Hydra model:
+
+<pre>
+class JournalArticle < ActiveFedora::Base
+  include Hydra::ModelMethods
+  include ActiveFedora::Relationships
+  
+  has_metadata :name => "descMetadata",   :type => JournalArticleModsDatastream
+  has_metadata :name => "rightsMetadata", :type => Hydra::RightsMetadata
+  has_metadata :name => "properties",     :type => MyApp::MyProperties
+
+  delegate :title,            :to=> :descMetadata, :unique=>"true"
+  delegate :abstract,         :to=> :descMetadata, :unique=>"true"
+  delegate :start_page,       :to=> :descMetadata
+  delegate :end_page,         :to=> :descMetadata
+  delegate :publication_date, :to=> :descMetadata
+  delegate :journal_title,    :to=> :descMetadata
+  delegate :journal_volume,   :to=> :descMetadata
+  delegate :journal_issue,    :to=> :descMetadata
+  delegate :depositor,        :to=> :properties
+
+
+
+end
+</pre>
+
 h2. Other Topics
 
 h3. OM
