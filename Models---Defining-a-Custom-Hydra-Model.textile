@@ -23,22 +23,13 @@ Additionally, you'll also need to know how to write rspec tests using fixtures, 
 # Define any default permissions if needed
 # Define delegate terms
 
-OM Topics:
-
-* namespaces
-* Indexing
-** index_as
-** suppressing fields
-** advanced indexing with custom solr schemas (:displayable and :searchable)
-* retrieving Terms & Values
-
 h2. rightsMetadata and Depositor/Owner Permissions
 
 Two steps are necessary in order to ensure that your controllers will be able to set the permissions on your Assets.  If you don't follow these steps, users will be able to create objects but won't be able to edit them.
 
 Before reading this, make sure to read the page on "Hydra Access Controls":https://github.com/projecthydra/hydra-head/wiki/Access-Controls
 
-h3. (1) make sure objects have a rightsMetadata datastream
+h3. Ensuring objects have a rightsMetadata datastream
 
 If you are adhering to the formal Hydra commonMetadata cModel, which says that you must have a descMetadata datastream and a rightsMetadata datastream, you can put this line in your model:
 
@@ -54,18 +45,18 @@ If you are not adhering to the formal Hydra commonMetadata cModel and simply wan
   has_metadata :name => "rightsMetadata", :type => Hydra::RightsMetadata
 </pre>
 
-h3. (2) include Hydra::ModelMethods in your model or define custom apply_depositor_metadata method on your Model
+h3. Using Hydra::ModelMethods
 
-{Hydra::ModelMethods} will provide {Hydra::ModelMethods#apply_depositor_metadata} method within your Controllers.  
+{Hydra::ModelMethods} will provide the {Hydra::ModelMethods#apply_depositor_metadata} method within your Controllers which in turn ensures that the user will have edit permissions on the objects he or she creates.  When the user logs into the Hydra application, their login (ie. archivist1@example.com) will added to the to the rightsMetadata datastream to grant them edit access.  
 
-You might want to override that method with model-specific behavior.  The most important behavior to retain is adding +depositor_id+ to the asset's individual edit permissions if the asset has a rightsMetadata datastream.
+You might want to override this with a method that is more specific to your model.  The most important behavior to retain is adding +depositor_id+ to the asset's individual edit permissions if the asset has a rightsMetadata datastream.
 
 <pre>
   # in your model
   include Hydra::ModelMethods
 </pre>
 
-h3. (3) applying other default permissions
+h3. Applying other default permissions
 
 Using Hydra's system of access controls, you can have newly created objects with a default set of group permissions.  If you are using apply_depositor_metadata correctly, the depositor will have access to the item, but what if you want to grant other people access to the object based on their group membership?
 
@@ -96,6 +87,20 @@ patron:
 </pre>
 
 The archivist1 and reviewer1 users will have edit access to all objects, by default, as well as donor1 who will have read access to all objects.  The patron1 user will not have any access unless it specifically granted via the Hydra web application.
+
+h3. Defining delegate terms
+
+The last step in creating your model will be to define delegate terms to each of the fields you want to use in your model.  Delegate terms allow your views and controllers to interact directly with the terms you've defined in OM.  You will need to have a delegate defined for every term you want to use in a view.  If you have terms in your OM definition that are not needed at the view level, then you won't need to create delegates for them, however, it is advisable to create delegates for any OM term that needs to be displayed or edited in any way.
+
+h2. Other Topics
+
+h3. OM
+* namespaces
+* Indexing
+** index_as
+** suppressing fields
+** advanced indexing with custom solr schemas (:displayable and :searchable)
+* retrieving Terms & Values
 
 h2. More Information
 
