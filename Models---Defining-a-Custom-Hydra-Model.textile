@@ -99,7 +99,12 @@ Using these above examples and expanding upon the JournalArticle model that is u
 <pre>
 class JournalArticle < ActiveFedora::Base
   include Hydra::ModelMethods
+  include Hydra::ModelMixins::CommonMetadata
   include ActiveFedora::Relationships
+
+  after_create :apply_default_permissions
+
+  has_relationship "objects", :is_part_of, :inbound => true
   
   has_metadata :name => "descMetadata",   :type => JournalArticleModsDatastream
   has_metadata :name => "rightsMetadata", :type => Hydra::RightsMetadata
@@ -115,7 +120,17 @@ class JournalArticle < ActiveFedora::Base
   delegate :journal_issue,    :to=> :descMetadata
   delegate :depositor,        :to=> :properties
 
-
+  def apply_depositor_metadata(depositor_id)
+    self.depositor = depositor_id
+    super
+  end
+  
+  def apply_default_permissions
+    self.datastreams["rightsMetadata"].update_permissions( "group"=>{"archivist"=>"edit"} )
+    self.datastreams["rightsMetadata"].update_permissions( "group"=>{"reviewer"=>"edit"} )
+    self.datastreams["rightsMetadata"].update_permissions( "group"=>{"donor"=>"read"} )
+    self.save
+  end
 
 end
 </pre>
