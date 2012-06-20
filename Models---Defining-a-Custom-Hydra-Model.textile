@@ -107,7 +107,6 @@ class JournalArticle < ActiveFedora::Base
   has_relationship "objects", :is_part_of, :inbound => true
   
   has_metadata :name => "descMetadata",   :type => JournalArticleModsDatastream
-  has_metadata :name => "rightsMetadata", :type => Hydra::RightsMetadata
   has_metadata :name => "properties",     :type => MyApp::MyProperties
 
   delegate :title,            :to=> :descMetadata, :unique=>"true"
@@ -134,6 +133,8 @@ class JournalArticle < ActiveFedora::Base
 
 end
 </pre>
+
+Here's what's going.  The first three include statements add in some basic functions for our method.  THe 
 
 h2. Other Topics
 
