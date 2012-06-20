@@ -6,6 +6,10 @@ The "Getting Started Building Your Own Hydra Application":https://github.com/pro
 
 h2. Steps to Defining Your Model
 
+These steps assume you have gone through the basic Hydra app setup and familiar with its general workings.  In order to create a custom model, you'll need to know how to create your OM terminology if you have a specific XML schema you want to use, or work with an existing OM terminology if one of the ones included with Hydra is sufficient.
+
+Additionally, you'll also need to know how to write rspec tests using fixtures, and have a working knowledge of the Fedora object relationship model.  For help with rspec tests, it's best to use the examples found in Hydra-Head as examples.  You can copy those into your own application ands modify them to test your particular model.  For more information about Fedora, see: "https://wiki.duraspace.org/display/FEDORA/Home"
+
 # Pick xml schema(s)
 # Create "fixture" XML
 # Define or reuse OM Terminologies & Datastream Classes for your XML
@@ -14,10 +18,10 @@ h2. Steps to Defining Your Model
 # Write rspec tests for your Model 
 # Decide what relationships your Model will have & which predicates to use
 # Add relationship methods to your Model
-
-Set up rightsMetadata and Depositor/Owner Permissions 
-# make sure objects have a rightsMetadata datastream
-# include Hydra::ModelMethods in your model
+# Define a rightsMetadata datastream for your objects
+# Setup depositor/owner permissions (include Hydra::ModelMethods in your model)
+# Define any default permissions if needed
+# Define delegate terms
 
 OM Topics:
 
@@ -60,6 +64,38 @@ You might want to override that method with model-specific behavior.  The most i
   # in your model
   include Hydra::ModelMethods
 </pre>
+
+h3. (3) applying other default permissions
+
+Using Hydra's system of access controls, you can have newly created objects with a default set of group permissions.  If you are using apply_depositor_metadata correctly, the depositor will have access to the item, but what if you want to grant other people access to the object based on their group membership?
+
+In that case, you can use the after_create hook in your model to run a method that applies some default permissions to your objects when they are created.  Either in the model code itself or in a separate file that you can include later, create a method called apply_default_permissions:
+
+<pre>
+  def apply_default_permissions
+    self.datastreams["rightsMetadata"].update_permissions( "group"=>{"archivist"=>"edit"} )
+    self.datastreams["rightsMetadata"].update_permissions( "group"=>{"reviewer"=>"edit"} )
+    self.datastreams["rightsMetadata"].update_permissions( "group"=>{"donor"=>"read"} )
+    self.save
+  end
+</pre>
+
+This method will grant edit privileges to the archivist and reviewer groups, while anyone in the donor group will have read access.  These groups and their members are define in the config/role_mapper_*.yml files.  There will be one role mapper file for each of the Rails environments: development, test and production.  For example, if your role_mapper_production.yml file contains:
+
+<pre>
+archivist:
+  - archivist1@example.com
+donor:
+  - donor1@example.com
+reviewer:
+  - reviewer1@example.com
+researcher:
+  - researcher1@example.com
+patron:
+  - patron1@example.com
+</pre>
+
+The archivist1 and reviewer1 users will have edit access to all objects, by default, as well as donor1 who will have read access to all objects.  The patron1 user will not have any access unless it specifically granted via the Hydra web application.
 
 h2. More Information
 
