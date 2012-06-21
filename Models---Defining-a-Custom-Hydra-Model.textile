@@ -6,32 +6,34 @@ The "Getting Started Building Your Own Hydra Application":https://github.com/pro
 
 h2. Steps to Defining Your Model
 
-These steps assume you have gone through the basic Hydra app setup and familiar with its general workings.  In order to create a custom model, you'll need to know how to create your OM terminology if you have a specific XML schema you want to use, or work with an existing OM terminology if one of the ones included with Hydra is sufficient.
+These steps assume you have gone through the basic Hydra app setup and are familiar with its general workings.  In order to create a custom model, you'll need to know how to create your OM terminology if you have a specific XML schema you want to use, or work with an existing OM terminology if one of the ones included with Hydra is sufficient.
 
-Additionally, you'll also need to know how to write rspec tests using fixtures, and have a working knowledge of the Fedora object relationship model.  For help with rspec tests, it's best to use the examples found in Hydra-Head as examples.  You can copy those into your own application ands modify them to test your particular model.  For more information about Fedora, see: "https://wiki.duraspace.org/display/FEDORA/Home"
+Additionally, you'll also need to know how to write rspec tests using fixtures, and have a working knowledge of the Fedora object relationship model.  For help with rspec tests, it's best use the code found in Hydra-Head as examples.  You can copy the tests for Hydra's models into your own application and modify them to test your particular model.  For more information about Fedora, see: "Fedora Wiki":https://wiki.duraspace.org/display/FEDORA/Home
 
-# Pick xml schema(s)
-# Create "fixture" XML
-# Define or reuse OM Terminologies & Datastream Classes for your XML
-# Write rspec tests for your Datastream classes
-# Define the Model
-# Write rspec tests for your Model 
-# Decide what relationships your Model will have & which predicates to use
-# Add relationship methods to your Model
+Here is a basic overview of the steps involved:
+
+# Pick your xml schema(s)
+# Create "fixtures" in XML for your schema(s)
+# Define or reuse OM terminologies & datastream classes for your XML
+# Write rspec tests for your catastream classes
+# Define the model
+# Write rspec tests for your model 
+# Decide what relationships your model will have & which predicates to use
+# Add relationship methods to your model
 # Define a rightsMetadata datastream for your objects
-# Setup depositor/owner permissions (include Hydra::ModelMethods in your model)
-# Define any default permissions if needed
+# Setup depositor/owner permissions
+# Define additional default permissions if needed
 # Define delegate terms
 
 h2. rightsMetadata and Depositor/Owner Permissions
 
-Two steps are necessary in order to ensure that your controllers will be able to set the permissions on your Assets.  If you don't follow these steps, users will be able to create objects but won't be able to edit them.
+Two steps are necessary in order to ensure that your controllers will be able to set the correct permissions on your assets.  If you don't follow these steps, users will be able to create objects but won't be able to edit them.
 
 Before reading this, make sure to read the page on "Hydra Access Controls":https://github.com/projecthydra/hydra-head/wiki/Access-Controls
 
 h3. Ensuring objects have a rightsMetadata datastream
 
-If you are adhering to the formal Hydra commonMetadata cModel, which says that you must have a descMetadata datastream and a rightsMetadata datastream, you can put this line in your model:
+If you are adhering to the formal Hydra commonMetadata cModel which says that you must have a descMetadata datastream and a rightsMetadata datastream, you can put this line in your model:
 
 <pre>
   # This model adheres to the formal Hydra commonMetadata cModel, meaning that it has a descMetadata datastream and a rightsMetadata datastream
@@ -47,10 +49,11 @@ If you are not adhering to the formal Hydra commonMetadata cModel and simply wan
 
 h3. Using Hydra::ModelMethods
 
-{Hydra::ModelMethods} will provide the {Hydra::ModelMethods#apply_depositor_metadata} method within your Controllers which in turn ensures that the user will have edit permissions on the objects he or she creates.  When the user logs into the Hydra application, their login (ie. archivist1@example.com) will added to the to the rightsMetadata datastream to grant them edit access.  
+{Hydra::ModelMethods} will provide the {Hydra::ModelMethods#apply_depositor_metadata} method to your models.  This ensures that any controller operating on your models can grant a user edit permissions on the objects he or she creates.  When the user logs into the Hydra application, their login (ie. archivist1@example.com) will be added to the to the rightsMetadata datastream, giving them edit access.  
 
-You might want to override this with a method that is more specific to your model.  The most important behavior to retain is adding +depositor_id+ to the asset's individual edit permissions if the asset has a rightsMetadata datastream.
+You might want to override this with a method that including additional tasks more specific to your model.  If you decide to do this, the most important behavior to retain is adding +depositor_id+ to the asset's individual edit permissions if the asset has a rightsMetadata datastream.
 
+To add the method to your model, simply add this code to your model:
 <pre>
   # in your model
   include Hydra::ModelMethods
