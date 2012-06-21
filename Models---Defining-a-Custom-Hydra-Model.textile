@@ -61,7 +61,7 @@ To add the method to your model, simply add this code to your model:
 
 h3. Applying other default permissions
 
-Using Hydra's system of access controls, you can have newly created objects with a default set of group permissions.  If you are using apply_depositor_metadata correctly, the depositor will have access to the item, but what if you want to grant other people access to the object based on their group membership?
+Using Hydra's system of access controls, you can give newly created objects a default set of group permissions.  If you are using apply_depositor_metadata correctly, the depositor will have access to the item, but what if you want to grant other people access to the object based on their group membership?
 
 In that case, you can use the after_create hook in your model to run a method that applies some default permissions to your objects when they are created.  Either in the model code itself or in a separate file that you can include later, create a method called apply_default_permissions:
 
@@ -74,7 +74,7 @@ In that case, you can use the after_create hook in your model to run a method th
   end
 </pre>
 
-This method will grant edit privileges to the archivist and reviewer groups, while anyone in the donor group will have read access.  These groups and their members are define in the config/role_mapper_*.yml files.  There will be one role mapper file for each of the Rails environments: development, test and production.  For example, if your role_mapper_production.yml file contains:
+This method will grant edit privileges to the archivist and reviewer groups, while anyone in the donor group will have read access.  These groups and their members are defined in the config/role_mapper_*.yml files.  There will be one role mapper file for each of the Rails environments: development, test and production.  For example, if your role_mapper_production.yml file contains:
 
 <pre>
 archivist:
@@ -93,11 +93,11 @@ The archivist1 and reviewer1 users will have edit access to all objects, by defa
 
 h3. Defining delegate terms
 
-The last step in creating your model will be to define delegate terms to each of the fields you want to use in your model.  Delegate terms allow your views and controllers to interact directly with the terms you've defined in OM.  You will need to have a delegate defined for every term you want to use in a view.  If you have terms in your OM definition that are not needed at the view level, then you won't need to create delegates for them, however, it is advisable to create delegates for any OM term that needs to be displayed or edited in any way.
+The last step in creating your model will be to define delegate terms to each of the fields you want to use in your model.  Delegate terms allow your views and controllers to interact directly with the terms you've defined in OM.  You will need to have a delegate defined for every term you want to use in a view.  If you have terms in your OM definition that are not needed at the view level, then you won't need to create delegates for them; however, it is advisable to create delegates for any OM term that needs to be displayed or edited in any way.
 
 h2. Putting it all together
 
-Using these above examples and expanding upon the JournalArticle model that is used in the content type example, we can construct a more advanced Hydra model:
+Using these above examples and expanding upon the JournalArticle model that is used in the "content type example"https://github.com/projecthydra/hydra-head/wiki/Content-Type-Example:-Journal-Article, we can construct a more advanced Hydra model:
 
 <pre>
 class JournalArticle < ActiveFedora::Base
