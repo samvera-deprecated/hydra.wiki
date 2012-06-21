@@ -55,7 +55,6 @@ You might want to override this with a method that including additional tasks mo
 
 To add the method to your model, simply add this code to your model:
 <pre>
-  # in your model
   include Hydra::ModelMethods
 </pre>
 
@@ -97,7 +96,7 @@ The last step in creating your model will be to define delegate terms to each of
 
 h2. Putting it all together
 
-Using these above examples and expanding upon the JournalArticle model that is used in the "content type example"https://github.com/projecthydra/hydra-head/wiki/Content-Type-Example:-Journal-Article, we can construct a more advanced Hydra model:
+Using these above examples and expanding upon the JournalArticle model that is used in the "content type example":https://github.com/projecthydra/hydra-head/wiki/Content-Type-Example:-Journal-Article, we can construct a more advanced Hydra model:
 
 <pre>
 class JournalArticle < ActiveFedora::Base
