@@ -333,24 +333,15 @@ Now run the test and watch it fail
 
 h4. (3) Change the code
 
-Modify blacklight_config.rb to use the facets you want.
+Modify app/controllers/catalog_controller.rb to use the facets you want.
 
-In config/initializers/blacklight_config.rb, find the section that begins "config[:facet] =" (around line 45) and replace it with this:
+find the section that begins "config.add_facet_field" (around line 42) and replace it with this:
 
 <pre>
-  config[:facet] = {
-    :field_names => (facet_fields = [
-      "has_model_s",
-      "subject_topic_facet",
-      "journal_title_info_main_title_facet",
-      "conference_facet"
-    ]),
-    :labels => {
-      "has_model_s" => "Fedora Model",
-      "subject_topic_facet" => "Topic",
-      "journal_title_info_main_title_facet" => "Journal",
-      "conference_facet" => "Conference"
-    },
+    config.add_facet_field 'has_model_s', :label => 'Fedora Model' 
+    config.add_facet_field 'subject_topic_facet', :label => 'Topic', :limit => 20 
+    config.add_facet_field 'journal_title_info_main_title_facet', :label => 'Journal', :limit => true 
+    config.add_facet_field 'conference_facet', :label => 'Conference', :limit=>true 
 </pre>
 
 h4. (4) Run the test - it should now pass
@@ -362,6 +353,5 @@ Now run the test and watch it pass!
 </pre>
 
 To see the changes for yourself, restart the application.
-
 
 
