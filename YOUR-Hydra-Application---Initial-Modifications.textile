@@ -305,7 +305,7 @@ h4. (1) Write the test.
 
 Write the cucumber tests for the facets you want
 
-Create a file in your features directory called homepage_facets.feature and put the following feature description in it.  Note that this cucumber test is assuming you have imported the Hydra sample/fixture objects.
+Create a file in your features directory called homepage_facets.feature and put the following feature description in it.  Note that this cucumber test is assuming you have imported the Hydra sample/fixture objects. See: "Out of the Box Tour":https://github.com/projecthydra/hydra-head/wiki/Out-of-the-Box-Tour
 
 <pre>
   Feature: Homepage Facets
