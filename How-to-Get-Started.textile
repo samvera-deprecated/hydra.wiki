@@ -50,6 +50,17 @@ You may already have installed jetty as a submodule per the Hydra-Jetty section 
   rake jetty:start
 </pre>  
 
+Note: If you are using a pre-5.0 version of hydra-head or a pre-existing code base, your solr_conf and fedora configs will be incompatible with the copies of Fedora and Solr in the latest version of hydra-jetty.  To fix this, you can either update your solr_conf and fedora configs (grab them from the master branch of hydra-head) or pin your submodule to the 4.x branch of hydra-jetty.
+
+<pre>
+  # !!! Don't do this if you don't need to !!!
+  cd jetty
+  git checkout 4.x
+  cd ..
+  git add jetty
+  git commit -m"pinning hydra-jetty to 4.x branch"
+</pre> 
+
 This will start up a pre-configured jetty instance running Fedora and Solr on port 8983.
 
 Ensure Solr is running.  You should see a Solr admin page here: "http://localhost:8983/solr/development/admin/":http://localhost:8983/solr/development/admin/ .  You should be able to click on the Statistics link (or go to "http://localhost:8983/solr/development/admin/stats.jsp":http://localhost:8983/solr/development/admin/stats.jsp) and there should be more than 0 documents in the index if you loaded any fixtures.  Or look for documents in http://localhost:8983/solr/development/select?q={!defType=dismax}*:* if you have any fixtures loaded.
