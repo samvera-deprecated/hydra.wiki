@@ -9,7 +9,7 @@ h3. For the Impatient
 # Install bundler gem <pre>gem install bundler</pre>
 # Get the project dependencies <pre>bundle install</pre>
 # Grab the jetty submodule <pre>git submodule init; git submodule update</pre>
-# Run the tests <pre>rake hyhead:ci</pre> 
+# Run the tests <pre>rake ci</pre> 
 This rake task:
 ## creates the test app in tmp/test_app
 ## spins up jetty (in jettywrapper)
