@@ -6,15 +6,14 @@ Further questions? Ask the hydra-tech list or join the freenode #projecthydra IR
 
 h2. API Docs
 
-"ActiveFedora API Docs":http://hudson.projecthydra.org/job/active_fedora/Documentation/
-"OM API Docs":http://hudson.projecthydra.org/job/om/Documentation/
-"Solrizer-Fedora API Docs":http://hudson.projecthydra.org/job/solrizer-fedora/Documentation/
-"Solrizer API Docs":http://hudson.projecthydra.org/job/solrizer/Documentation/
+"ActiveFedora API Docs":http://rdoc.info/github/projecthydra/active_fedora
+"OM API Docs":http://rdoc.info/github/projecthydra/om
+"Solrizer-Fedora API Docs":http://rdoc.info/github/projecthydra/solrizer-fedora
+"Solrizer API Docs":http://rdoc.info/github/projecthydra/solrizer
 
 h2. Tutorials
 
 "ActiveFedora Console Tour":https://github.com/projecthydra/active_fedora/wiki/Getting-Started%3A-Console-Tour
 "OM-based NokogiriDatastreams":https://github.com/projecthydra/active_fedora/wiki/Nokogiri-Datastreams
 "Hydra-Head wiki pages":https://github.com/projecthydra/hydra-head/wiki/_pages
-
 
