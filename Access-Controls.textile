@@ -12,6 +12,13 @@ h3. Custom Models & RightsMetadata
 
 If you are using your own custom models, you need to make sure to use the hydra rightsMetadata datastream (see xxx models for examples).  The information you put into the rightsMetadata datastream will be indexed and used to enforce access permissions.
 
+<pre>
+class MyModel < ActiveFedora::Base
+  has_metadata :name => "rightsMetadata", :type => Hydra::Datastream::RightsMetadata
+  # to use Hydra methods to manage rightsMetadata:
+  include Hydra::ModelMixins::RightsMetadata
+end
+</pre>
 
 h3. Solr Index Sanity Check
 
