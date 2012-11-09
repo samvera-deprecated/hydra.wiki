@@ -4,6 +4,8 @@ This document is incomplete; please contribute if you can.
 
 Developer questions can also be directed to the "hydra-tech list":http://groups.google.com/group/hydra-tech or the freenode #projecthydra IRC channel.
 
+See also "hydra-access-controls":https://github.com/projecthydra/hydra-access-controls.
+
 h2. Some old page content (from Duraspace wiki) 
 
 (this section needs to be vetted / revised / expanded!  (2012-04-13) )
@@ -22,7 +24,7 @@ end
 
 h3. Using Admin Policy Objects (APOs)
 
-See https://wiki.duraspace.org/display/hydra/Hydra+objects%2C+content+models+%28cModels%29+and+disseminators for more information.  You can create APOs with the Hydra::AdminPolicy class or your own subclass.  To allow your custom model to be governed by an APO, add this to your class:
+See the "Hydra project wiki":https://wiki.duraspace.org/display/hydra/Hydra+objects%2C+content+models+%28cModels%29+and+disseminators for more information.  You can create APOs with the Hydra::AdminPolicy class or your own subclass.  To allow your custom model to be governed by an APO, add this to your class:
 
 <pre>
 class MyModel < ActiveFedora::Base
