@@ -9,4 +9,4 @@ When you run the hydra generator (e.g. rails generatate hydra:head) the followin
       create  solr_conf/solr.xml
 ```
 
-These files are the configurations for fedora and solr.  You should check these into your SCM.  If you need to change the configuration you should edit them in this directory and then copy them into your solr/fedora deployment.  If you are using hydra-jetty you can just call 'rake jetty:config' to copy them into place.
+These files are the configurations for fedora and solr.  You should check these into your SCM.  If you need to change the configuration you should edit them in this directory and then copy them into your solr/fedora deployment.  If you are using hydra-jetty you can just call '<pre>rake jetty:config</pre>' to copy them into place.
