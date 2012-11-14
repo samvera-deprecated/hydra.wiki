@@ -16,6 +16,7 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 - [[Rake Tasks in Hydra Head]]
 - [[Understanding Hydra Access Controls|Access Controls]]
 - [[File Uploads]]
+- [[Configuring Solr and Fedora]]
 - [Deployment Hardware](https://wiki.duraspace.org/display/hydra/Deployment+Hardware+Information)
 
 ### Reference for Hydra Contributors/Committers
