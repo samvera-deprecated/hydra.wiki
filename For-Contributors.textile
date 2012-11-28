@@ -11,10 +11,10 @@ h3. For the Impatient
 # Grab the jetty submodule <pre>git submodule init; git submodule update</pre>
 # Run the tests <pre>rake ci</pre> 
 This rake task:
-## creates the test app in tmp/test_app
+## creates the test apps in hydra-core/spec/internal and hydra-file-access/spec/internal
 ## spins up jetty (in jettywrapper)
 ## imports fixtures
-## runs rspec & cucumber tests
+## runs rspec
 ## kills jetty (in jettywrapper)
 
 h3. More Detailed Instructions & Notes
@@ -41,43 +41,24 @@ h4.  Testing the gem
 
 The gem must be tested within the context of a Rails 3 application.  
 
-A rake task is provided for setting up a rails 3 test app in the tmp/test_app directory.  To generate the app, run:
+A rake task is provided for setting up a rails 3 test app in the hydra-core/spec/internal and hydra-file-access/spec/internal directories.  To generate the app, run:
 
 <pre>
-rake hyhead:setup_test_app
+rake generate
 </pre>
 
-The specs, features and fixtures for testing the Hydra-Head gem are all contained within the test_support directory of the gem.  Once you have installed the test app and have Hydra-Jetty running, you will be able to run the specs/features from within that app via the provided rake tasks.
+The specs fixtures for testing the Hydra-Head gem are all contained within the spec/support directories of the gems.  Once you have installed the test app and have Hydra-Jetty running, you will be able to run the specs for each gem via the provided rake tasks.
 
-To run both the specs and cucumber features (from within the test application):
-
-<pre>
-rake hyhead:test
-</pre>
-
-In order to run a single spec or cucumber feature, use the following from the command line:
+In order to run a single spec use the following from the command line:
 
 <pre>
-export RAILS_ROOT="tmp/test_app"
-rspec test_support/spec/controllers/catalog_controller_spec.rb  # path to the spec file you wish to run
-cucumber test_support/features/mods_asset_show.feature          # path to the feature file you wish to run
+export RAILS_ROOT="spec/internal"
+rspec spec/controllers/catalog_controller_spec.rb  # path to the spec file you wish to run
 </pre>
 
 
 h1. Especially for Hydra-Head Gem Developers
 
-h2. Note about vendor/cache directory
-
-In order to more quickly install the required gems, the gems have been cached and are stored in the vendor/cache directory.  This was done to reduce the time bundler took to install all the gems and their dependencies.  To get all the requisite gems, simply run:
-
-<pre>
-bundle install --local
-</pre>
-
-The cached gems also provide a quick means for generating a gemset for the test_app.  
-
-When developing the hydra-head gem, be sure to commit any changes to the vendor/cache directory when you update or install a new gem.
-
 h2. Note about Solr and Fedora config files
 
-When you change the Solr and Fedora config files, you must update them in the generator templates directory (lib/generators/hydra-head) as well as root of the hydra_head code.
+When you change the Solr and Fedora config files, you must update them in the generator templates directory (hydra-core/lib/generators/hydra-head) as well as root of the hydra_head code.
