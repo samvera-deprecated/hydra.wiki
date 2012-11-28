@@ -55,10 +55,3 @@ In order to run a single spec use the following from the command line:
 export RAILS_ROOT="spec/internal"
 rspec spec/controllers/catalog_controller_spec.rb  # path to the spec file you wish to run
 </pre>
-
-
-h1. Especially for Hydra-Head Gem Developers
-
-h2. Note about Solr and Fedora config files
-
-When you change the Solr and Fedora config files, you must update them in the generator templates directory (hydra-core/lib/generators/hydra-head) as well as root of the hydra_head code.
