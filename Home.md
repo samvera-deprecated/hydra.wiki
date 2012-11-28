@@ -12,7 +12,7 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 
 ## Documentation
 
-- [API Documentation](http://ci.projectblacklight.org/jenkins/job/hydra-head/RB_VERSION=1.9.3/Documentation/)
+- [API Documentation](http://rdoc.info/github/projecthydra/hydra-head/)
 - [[Rake Tasks in Hydra Head]]
 - [[Filtering Search Results With Hydra Access Controls]]
 - [[Understanding Hydra Access Controls|Access Controls]]
