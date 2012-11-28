@@ -14,6 +14,7 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 
 - [API Documentation](http://ci.projectblacklight.org/jenkins/job/hydra-head/RB_VERSION=1.9.3/Documentation/)
 - [[Rake Tasks in Hydra Head]]
+- [[Filtering Search Results With Hydra Access Controls]]
 - [[Understanding Hydra Access Controls|Access Controls]]
 - [[File Uploads]]
 - [[Configuring Solr and Fedora]]
