@@ -2,7 +2,8 @@
 The solr schema as found in schema.xml uses a convention with dynamic field names to expose the Solr properties of the field.  The following abbreviations are concatenated into the suffix:
 
 * Solr field type abbreviations
-  * t for text
+  * t for text (language independent)
+  * te for English text
   * s for string
   * i for integer
   * dt for date
