@@ -4,13 +4,13 @@ More important:
 
 * remove User.send(:include, Hydra::GenericUserAttributes) from config/initializers/hydra_config.rb
 
-* replace any instance of "include Hydra::Catalog" with "include Hydra::Controller::ControllerBehavior"
+* replace any instance of ```include Hydra::Catalog``` with ```include Hydra::Controller::ControllerBehavior```
 
-* IMPORTANT - Do NOT create update() methods in the catalog controller.  Blacklight uses Catalog#update method to store pagination information into the session.  Thus hydra is no longer enforcing any access controls on Catalog#update.
+* IMPORTANT - Do NOT create ```update()``` methods in the catalog controller.  Blacklight uses ```Catalog#update``` method to store pagination information into the session.  Thus hydra is no longer enforcing any access controls on ```Catalog#update```.
 
 * Methods in Ability class have ceased passing around user and session in the method signature (they're now relying on instance variables). If you've overridden any of these methods, you may receive an error like: `ArgumentError: wrong number of arguments (0 for 2)`  You ought to be able to just remove these parameters from the signature.
 
-* If you have a line like this in your catalog controller: "CatalogController.solr_search_params_logic << :add_access_controls_to_solr_params", change it to "CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]" otherwise your controller permissions may bleed over into other blacklight queries. 
+* If you have a line like this in your catalog controller: ```CatalogController.solr_search_params_logic << :add_access_controls_to_solr_params```, change it to ```CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]``` otherwise your controller permissions may bleed over into other blacklight queries. 
 
 
 Less important: 
@@ -21,8 +21,8 @@ Less important:
 
 * Hydra::Controller no longer includes Hydra::Controller::RepositoryControllerBehavior by default as all it's methods are deprecated.  If you still require RepositoryControllerBehavior, include it manually on your controller.
 
-* the hydra-file-access gem is not required by default.  If you need those behaviors, add "gem 'hydra-file-access'" to your Gemfile.
+* the hydra-file-access gem is not required by default.  If you need those behaviors, add ```gem 'hydra-file-access'``` to your Gemfile.
 
-* get_file_asset_count(solr_doc) has been replaced by fedora_doc.file_asset_count (or just fedora_doc.parts.length if you prefer)
+* ```get_file_asset_count(solr_doc)``` has been replaced by ```fedora_doc.file_asset_count``` (or just ```fedora_doc.parts.length``` if you prefer)
 
 * Hydra::AssetsControllerHelper moved to hydra-file-access. Do not use this unless you are certain you need it.
