@@ -1,6 +1,10 @@
 More important:
 
+* Hydra-head drops support for ruby 1.8.  We support versions 1.9.3+ and the upcoming 2.0.0 release 
+
 * The generated configs are for Solr 4.0 (upgraded from 1.4).  It ought to work with other versions of solr if you provide your own configs.
+
+* Be aware that solrizer 2.0.0 now only indexes those fields you explicitly tell it to index.  If you were expecting automatic indexing, adjust your OM terminologies to set: ```index_as: [:searchable]```
 
 * remove User.send(:include, Hydra::GenericUserAttributes) from config/initializers/hydra_config.rb
 
