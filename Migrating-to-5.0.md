@@ -6,7 +6,7 @@ More important:
 
 * Be aware that solrizer 2.0.0 now only indexes those fields you explicitly tell it to index.  If you were expecting automatic indexing, adjust your OM terminologies to set: ```index_as: [:searchable]```
 
-* remove User.send(:include, Hydra::GenericUserAttributes) from config/initializers/hydra_config.rb
+* remove ```User.send(:include, Hydra::GenericUserAttributes)``` from config/initializers/hydra_config.rb
 
 * replace any instance of ```include Hydra::Catalog``` with ```include Hydra::Controller::ControllerBehavior```
 
