@@ -2,7 +2,9 @@ More important:
 
 * IMPORTANT - Be aware that solrizer 2.0.0 now only indexes those fields you explicitly tell it to index.  If you were expecting automatic indexing, adjust your OM terminologies to set: ```index_as: [:searchable]```
 
-* IMPORTANT - Do NOT create ```update()``` methods in the catalog controller.  Blacklight uses ```Catalog#update``` method to store pagination information into the session.  Thus hydra is no longer enforcing any access controls on ```Catalog#update```.* Hydra-head drops support for ruby 1.8.  We support versions 1.9.3+ and the upcoming 2.0.0 release 
+* IMPORTANT - Do NOT create ```update()``` methods in the catalog controller.  Blacklight uses ```Catalog#update``` method to store pagination information into the session.  Thus hydra is no longer enforcing any access controls on ```Catalog#update```.
+
+* Hydra-head drops support for ruby 1.8.  We support versions 1.9.3+ and the upcoming 2.0.0 release 
 
 * The generated configs are for Solr 4.0 (upgraded from 1.4).  It ought to work with other versions of solr if you provide your own configs.
 
