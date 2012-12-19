@@ -1,16 +1,14 @@
 More important:
 
-* Hydra-head drops support for ruby 1.8.  We support versions 1.9.3+ and the upcoming 2.0.0 release 
+* IMPORTANT - Be aware that solrizer 2.0.0 now only indexes those fields you explicitly tell it to index.  If you were expecting automatic indexing, adjust your OM terminologies to set: ```index_as: [:searchable]```
+
+* IMPORTANT - Do NOT create ```update()``` methods in the catalog controller.  Blacklight uses ```Catalog#update``` method to store pagination information into the session.  Thus hydra is no longer enforcing any access controls on ```Catalog#update```.* Hydra-head drops support for ruby 1.8.  We support versions 1.9.3+ and the upcoming 2.0.0 release 
 
 * The generated configs are for Solr 4.0 (upgraded from 1.4).  It ought to work with other versions of solr if you provide your own configs.
-
-* Be aware that solrizer 2.0.0 now only indexes those fields you explicitly tell it to index.  If you were expecting automatic indexing, adjust your OM terminologies to set: ```index_as: [:searchable]```
 
 * remove ```User.send(:include, Hydra::GenericUserAttributes)``` from config/initializers/hydra_config.rb
 
 * replace any instance of ```include Hydra::Catalog``` with ```include Hydra::Controller::ControllerBehavior```
-
-* IMPORTANT - Do NOT create ```update()``` methods in the catalog controller.  Blacklight uses ```Catalog#update``` method to store pagination information into the session.  Thus hydra is no longer enforcing any access controls on ```Catalog#update```.
 
 * Methods in Ability class have ceased passing around user and session in the method signature (they're now relying on instance variables). If you've overridden any of these methods, you may receive an error like: `ArgumentError: wrong number of arguments (0 for 2)`  You ought to be able to just remove these parameters from the signature.
 
