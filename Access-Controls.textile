@@ -68,13 +68,13 @@ This check ensures that the rightsMetadata from your objects is being indexed co
 Refresh the Fixture objects
 
 <pre>
-rake hydra:default_fixtures:load
+rake hydra:default_fixtures:refresh
 </pre>
 
 ... or load them if you haven't loaded them yet
 
 <pre>
-rake hydra:default_fixtures:refresh
+rake hydra:default_fixtures:load
 </pre>
 
 Now examine the xml returned from this url:
