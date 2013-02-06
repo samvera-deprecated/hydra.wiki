@@ -52,6 +52,5 @@ The specs fixtures for testing the Hydra-Head gem are all contained within the s
 In order to run a single spec use the following from the command line:
 
 <pre>
-export RAILS_ROOT="spec/internal"
-rspec spec/controllers/catalog_controller_spec.rb  # path to the spec file you wish to run
+rake spec SPEC=spec/controllers/catalog_controller_spec.rb  # path to the spec file you wish to run
 </pre>
