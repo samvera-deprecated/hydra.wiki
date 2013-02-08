@@ -40,7 +40,7 @@ git commit -m "Initial rails application"
 In order to use blacklight and hydra-head, you need an installation of Solr.  Additionally, hydra-head requires a copy of the Fedora repository.  We have created a package called hydra-jetty, which provides both of these within a Jetty Java application server.  You can install this package by running:
 
 ```
-git submodule add git://github.com/projecthydra/hydra-jetty.git
+git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
 ```
 
 This can be very slow (over 100Mb of download). So if you've got the hydra-jetty distribution already on a disk, you can instead type something like the following.  You'll have to put in the absolute path to hydra-jetty on your own machine.
