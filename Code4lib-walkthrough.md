@@ -51,7 +51,7 @@ git submodule add /Users/justin/hydra-jetty jetty
 
 This will take a few moments.  When it's done you'll see the directory named ```jetty``` has been created.  We will ```cd jetty``` and then type ```git checkout new-solr-schema``` if it worked you should see:
 
-```
+```text
 Branch new-solr-schema set up to track remote branch new-solr-schema from origin.
 Switched to a new branch 'new-solr-schema'
 ```
@@ -60,7 +60,7 @@ Then we'll ```cd ..``` back into the project directory.
 
 We should tell git to ignore any files added into the jetty directory. We do that by editing ```.gitmodules``` and adding the line ```  ignore = dirty```.  It should look like this:
 
-```
+```text
 [submodule "jetty"]
     path = jetty
     url = /Users/justin/workspace/hydra-jetty
