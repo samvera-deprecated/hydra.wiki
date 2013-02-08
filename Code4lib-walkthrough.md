@@ -58,6 +58,23 @@ Switched to a new branch 'new-solr-schema'
 
 Then we'll ```cd ..``` back into the project directory.
 
+# Start jetty
+
+On the command line type ```rake jetty:start``` You should see output like this:
+```
+Initializing jettywrapper
+Starting jetty with these values: 
+jetty_home: /Users/justin/hydra-demo/jetty
+solr_home: /Users/justin/hydra-demo/jetty/solr
+jetty_command: java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -jar start.jar
+Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
+Wrote pid file to /Users/justin/hydra-demo/tmp/pids/_Users_justin_hydra-demo_jetty.pid with value 8315
+Waited 5 seconds for jetty to start, but it is not yet listening on port 8983. Continuing anyway.
+jetty started at PID 8315
+```
+
+hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
+
 # Add the hydra dependencies
 
 Open up ```Gemfile``` in your editor.   We're going to add the following lines:
@@ -114,6 +131,21 @@ This code tells blacklight to enforce access controls on the search and result v
 
 Then, save the file.
 
+# Build Book model
 
+```
+rails generate active_fedora:model book
+```
 
+# Build simple datastream
+# In Rails Console Show that Book.create(:title=>”whatever”) is loadable (Book.find(‘my:pid’).title => ‘whatever’)
+# Build page model
 
+```
+rails generate active_fedora:model book
+```
+
+# Associate book and page model.
+# Show what to_solr produces on a model
+# See what that looks like in the solr console
+# Start webbrick
