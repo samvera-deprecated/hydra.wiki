@@ -87,7 +87,9 @@ Hydra is built on top of Blacklight, so it's important that we first run the Bla
 
 We do this by typing ```rails generate blacklight --devise```.  The ```--devise``` flag tells the generator to install the 'devise' gem, which takes care of authentication.
 
-The blacklight generator has created a few database tables that store users, saved searches and bookmarks. Additionally, it's installed the devise gem and the bootstrap gem.  It's created an important file in our application ```app/controllers/catalog_controller.rb```.  This is the primary place where you configure the blacklight search.
+The blacklight generator has created a few database migrations that store users, saved searches and bookmarks. Additionally, it's installed the devise gem and the bootstrap gem.  It's created an important file in our application ```app/controllers/catalog_controller.rb```.  This is the primary place where you configure the blacklight search.
+
+At this point we should run the migrations, so that the database tables are built.  To do this enter the following command: ```rake db:migrate```
 
 # Run the Hydra-Head generator
 
@@ -235,6 +237,45 @@ Now we'll call the ```update_index``` method, which republishes the Solr documen
 b.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>25}} 
 ```
+
+If you refresh the document result from solr you should see that these fields have been added to the solr_document:
+
+```xml
+<arr name="fields_title_tesim">
+  <str>Anna Karenina</str>
+</arr>
+<arr name="fields_0_title_tesim">
+  <str>Anna Karenina</str>
+</arr>
+<arr name="fields_author_tesim">
+  <str>Tolstoy, Leo</str>
+</arr>
+<arr name="fields_0_author_tesim">
+  <str>Tolstoy, Leo</str>
+</arr>
+<arr name="title_tesim">
+  <str>Anna Karenina</str>
+</arr>
+<arr name="author_tesim">
+  <str>Tolstoy, Leo</str>
+</arr>
+```
+
+Now that we've got our model working, it's a great time to commit to git:
+
+```
+git add .
+git commit -m "Created a book model and a datastream"
+```
+
+# Start application, search for results.
+
+Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing ```rails server```.  Then you can see the application running at [[http://localhost:3000/]]
+
+If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.  Open a new terminal (so we can keep the server running) and type
+```rm public/index.html```, then reload the page at [[http://localhost:3000/]].
+
+
 
 # In Rails Console Show that Book.create(:title=>”whatever”) is loadable (Book.find(‘my:pid’).title => ‘whatever’)
 # Build page model
