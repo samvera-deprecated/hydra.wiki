@@ -140,7 +140,7 @@ jetty started at PID 8315
 hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
 
 # Examine the catalog
-If you open catalog_controller.rb and look at lines 11-13 you should see this:
+If you open ```app/controllers/catalog_controller.rb``` and look at lines 11-13 you should see this:
 ```ruby
   # These before_filters apply the hydra access controls
   before_filter :enforce_show_permissions, :only=>:show
