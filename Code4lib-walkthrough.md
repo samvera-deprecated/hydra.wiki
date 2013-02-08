@@ -272,8 +272,8 @@ git commit -m "Created a book model and a datastream"
 
 Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing ```rails server```.  Then you can see the application running at [[http://localhost:3000/]]
 
-If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.  Open a new terminal (so we can keep the server running) and type
-```rm public/index.html```, then reload the page at [[http://localhost:3000/]].
+If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.  Open a new terminal (so we can keep the server running) and type ```rm public/index.html```
+, then reload the page at [[http://localhost:3000/]].
 
 
 
