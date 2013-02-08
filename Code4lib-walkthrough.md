@@ -62,7 +62,7 @@ Then we'll ```cd ..``` back into the project directory.
 
 Open up ```Gemfile``` in your editor.   We're going to add the following lines:
 
-```
+```ruby
 gem 'blacklight'
 gem 'hydra-head', '6.0.0.pre7'
 gem 'jettywrapper'
@@ -96,7 +96,7 @@ git commit -m "Ran blacklight and hydra-head generators"
 
 # Examine the catalog
 If you open catalog_controller.rb and look at lines 11-13 you should see this:
-```
+```ruby
   # These before_filters apply the hydra access controls
   before_filter :enforce_show_permissions, :only=>:show
   # This applies appropriate access controls to all solr queries
@@ -105,7 +105,7 @@ If you open catalog_controller.rb and look at lines 11-13 you should see this:
 
 This code tells blacklight to enforce access controls on the search and result view pages.  For the time being we will turn this off by commenting out lines 12 and 14 so that it looks like this:
 
-```
+```ruby
   # These before_filters apply the hydra access controls
   #before_filter :enforce_show_permissions, :only=>:show
   # This applies appropriate access controls to all solr queries
