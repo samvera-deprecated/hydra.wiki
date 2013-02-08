@@ -310,19 +310,26 @@ end
 
 Then we'll build a Page model that uses the datastream. Open ```app/models/page.rb``` and paste this in:
 
-```
+```ruby
 class Page < ActiveFedora::Base
   has_metadata 'descMetadata', type: Datastream::PageMetadata
 
+  belongs_to :book, :property=> :is_part_of
+
   delegate :number, to: 'descMetadata'
   delegate :text, to: 'descMetadata'
-
 end
 ```
 
+This is very similar to how our Book class looks, with the exception of the line ```belongs_to :book```.  This establishes a relationship between the book and page model just the same as you would do with ActiveRecord.  Let's edit the Book class and add the other half of the relationship:
+
+```ruby
+  # within app/models/book.rb
+  has_many :pages, :property=> :is_part_of
+```
+
+Save that file and then reopen the rails console. Now we ought to be able to create some associations.
+
+```ruby
 
 ```
-rails generate active_fedora:model page
-```
-
-# Associate book and page model.
