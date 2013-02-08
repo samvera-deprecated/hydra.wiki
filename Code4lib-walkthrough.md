@@ -27,6 +27,13 @@ Then you should see something like this:
 Initialized empty Git repository in /Users/justin/hydra-demo/.git/
 ```
 
+Next, we'll add all the files rails created into the repository.  This way we can jump back to this state later if the need arises.
+
+```
+git add .
+git commit -m "Initial rails application"
+```
+
 
 # Install hydra-jetty
 
@@ -35,6 +42,21 @@ In order to use blacklight and hydra-head, you need an installation of Solr.  Ad
 ```
 git submodule add git://github.com/projecthydra/hydra-jetty.git
 ```
+
+This can be very slow (over 100Mb of download). So if you've got the hydra-jetty distribution already on a disk, you can instead type something like the following.  You'll have to put in the absolute path to hydra-jetty on your own machine.
+
+```
+git submodule add /Users/justin/hydra-jetty jetty
+```
+
+This will take a few moments.  When it's done you'll see the directory named ```jetty``` has been created.  We will ```cd jetty``` and then type ```git checkout new-solr-schema``` if it worked you should see:
+
+```
+Branch new-solr-schema set up to track remote branch new-solr-schema from origin.
+Switched to a new branch 'new-solr-schema'
+```
+
+Then we'll ```cd ..``` back into the project directory.
 
 # Add the hydra dependencies
 
@@ -60,7 +82,38 @@ The blacklight generator has created a few database tables that store users, sav
 
 # Run the Hydra-Head generator
 
-```rails generate hydra:head -f```
+```
+rails generate hydra:head -f
+```
+
+This overwrites the ```app/controller/catalog_controller.rb``` from blacklight, with one that is appropriate for the solr schema that we are using.  
+
+At this point it's a good idea to commit the changes:
+```
+git add .
+git commit -m "Ran blacklight and hydra-head generators"
+```
+
+# Examine the catalog
+If you open catalog_controller.rb and look at lines 11-13 you should see this:
+```
+  # These before_filters apply the hydra access controls
+  before_filter :enforce_show_permissions, :only=>:show
+  # This applies appropriate access controls to all solr queries
+  CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]
+```
+
+This code tells blacklight to enforce access controls on the search and result view pages.  For the time being we will turn this off by commenting out lines 12 and 14 so that it looks like this:
+
+```
+  # These before_filters apply the hydra access controls
+  #before_filter :enforce_show_permissions, :only=>:show
+  # This applies appropriate access controls to all solr queries
+  #CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]
+```
+
+Then, save the file.
+
 
 
 
