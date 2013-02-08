@@ -290,6 +290,37 @@ Save the file, and refresh your web browser. You should now see a result for "An
 
 # Build page model
 
+Next we're going to add a Page model.  We'll start by creating another simple metadata datastream.  This time open ```app/models/datastream/page_metadata.rb``` and add this content:
+```ruby
+class Datastream::PageMetadata < ActiveFedora::OmDatastream
+
+  set_terminology do |t|
+    t.root(path: "fields")
+    t.number index_as: :searchable_storable
+    t.text index_as: :searchable_storable
+
+  end
+
+  def self.xml_template
+    Nokogiri::XML.parse("<fields/>")
+  end
+end
+
+```
+
+Then we'll build a Page model that uses the datastream. Open ```app/models/page.rb``` and paste this in:
+
+```
+class Page < ActiveFedora::Base
+  has_metadata 'descMetadata', type: Datastream::PageMetadata
+
+  delegate :number, to: 'descMetadata'
+  delegate :text, to: 'descMetadata'
+
+end
+```
+
+
 ```
 rails generate active_fedora:model page
 ```
