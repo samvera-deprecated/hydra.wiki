@@ -285,8 +285,9 @@ If it worked you should see a page with the text: "Welcome aboard. You’re ridi
     }
 ```
 
+Save the file, and refresh your web browser. You should now see a result for "Anna Karenina" when you search for "Anna"
 
-# In Rails Console Show that Book.create(:title=>”whatever”) is loadable (Book.find(‘my:pid’).title => ‘whatever’)
+
 # Build page model
 
 ```
@@ -294,6 +295,3 @@ rails generate active_fedora:model page
 ```
 
 # Associate book and page model.
-# Show what to_solr produces on a model
-# See what that looks like in the solr console
-# Start webbrick
