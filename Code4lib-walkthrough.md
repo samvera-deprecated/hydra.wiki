@@ -321,7 +321,7 @@ class Page < ActiveFedora::Base
 end
 ```
 
-This is very similar to how our Book class looks, with the exception of the line ```belongs_to :book```.  This establishes a relationship between the book and page model just the same as you would do with ActiveRecord.  Let's edit the Book class and add the other half of the relationship:
+This is very similar to how our Book class looks, with the exception of the line ```belongs_to :book```.  This establishes a relationship between the book and page model nearly the same as you would do with ActiveRecord.  In ActiveFedora, we have to add the :property attribute as well.  Relationships are stored as RDF within the RELS-EXT datastream.  The :property is actually an RDF predicate. Let's edit the Book class and add the other half of the relationship:
 
 ```ruby
   # within app/models/book.rb
