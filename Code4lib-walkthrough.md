@@ -1,7 +1,7 @@
 # System Requirements
-Ruby 1.9.3
-Rails 3.2.x
-Java runtime >= 6.0 
++ Ruby 1.9.3
++ Rails  ~>3.2.9
++ Java runtime >= 6.0 
 
 # Generate a rails application
 Once you have installed the rails gem, begin by generating a new rails application
