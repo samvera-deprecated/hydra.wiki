@@ -331,5 +331,16 @@ This is very similar to how our Book class looks, with the exception of the line
 Save that file and then reopen the rails console. Now we ought to be able to create some associations.
 
 ```ruby
+b = Book.find("changeme:1")
+ => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+p = Page.new(number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.")
+ => #<Page pid:"", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]> 
+p.book = b
+ => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+p.save
+ => true 
+b.pages
+ => [#<Page pid:"changeme:3", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]>] 
+
 
 ```
