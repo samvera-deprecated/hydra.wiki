@@ -152,7 +152,7 @@ This code tells blacklight to enforce access controls on the search and result v
 
 Then, save the file.
 
-# Build Book modelding 
+# Build Book modeling 
 In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention stanfor 'descriptive metadata'.
 
 First we'll create a Ruby class that represents this desriptive metadata.  Make a new directory for our datastreams by typing in ```mkdir app/models/datastream```.   Now we'll create a file called ```app/models/datastream/book_metadata.rb```
@@ -273,8 +273,15 @@ git commit -m "Created a book model and a datastream"
 Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing ```rails server```.  Then you can see the application running at [[http://localhost:3000/]]
 
 If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.  Open a new terminal (so we can keep the server running) and type ```rm public/index.html```
-, then reload the page at [[http://localhost:3000/]].
+, then reload the page at [[http://localhost:3000/]].  You should see something that looks like a default blacklight install.  If you search for 'Anna' however, you don't see any results.  This is because we haven't told solr which fields we want to search in.  Let's fix that by setting the default 'qf' solr parameter.  Open ```app/controllers/catalog_controller.rb``` and set the ```default_solr_params``` section (around line 18) to this:
 
+```
+    config.default_solr_params = { 
+      :qf => 'title_tesim author_tesim',
+      :qt => 'search',
+      :rows => 10 
+    }
+```
 
 
 # In Rails Console Show that Book.create(:title=>”whatever”) is loadable (Book.find(‘my:pid’).title => ‘whatever’)
