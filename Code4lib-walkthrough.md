@@ -58,6 +58,14 @@ Switched to a new branch 'new-solr-schema'
 
 Then we'll ```cd ..``` back into the project directory.
 
+We should tell git to ignore any files added into the jetty directory. We do that by editing ```.gitmodules``` and adding the line ```  ignore = dirty```.  It should look like this:
+
+```
+[submodule "jetty"]
+    path = jetty
+    url = /Users/justin/workspace/hydra-jetty
+    ignore = dirty
+```
 
 # Add the hydra dependencies
 
