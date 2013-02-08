@@ -58,32 +58,6 @@ Switched to a new branch 'new-solr-schema'
 
 Then we'll ```cd ..``` back into the project directory.
 
-# Start jetty
-
-One of the many files blacklight generated is config/jetty.yml.  This file configures how jettywrapper starts up jetty.  The defaults blacklight provided are not suitable for hydra-head, so lets replace the contents of ```config/jetty.yml``` with the following:
-```yaml
-default:
-  startup_wait: 45
-  jetty_port: 8983
-  java_opts:
-  - "-Xmx256m" 
-  - "-XX:MaxPermSize=128m"
-```
-
-Save that file.  Then on the command line, at the project root, type ```rake jetty:start``` You should see output like this:
-```
-Initializing jettywrapper
-Starting jetty with these values: 
-jetty_home: /Users/justin/hydra-demo/jetty
-solr_home: /Users/justin/hydra-demo/jetty/solr
-jetty_command: java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -jar start.jar
-Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
-Wrote pid file to /Users/justin/hydra-demo/tmp/pids/_Users_justin_hydra-demo_jetty.pid with value 8315
-Waited 5 seconds for jetty to start, but it is not yet listening on port 8983. Continuing anyway.
-jetty started at PID 8315
-```
-
-hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
 
 # Add the hydra dependencies
 
@@ -120,6 +94,33 @@ At this point it's a good idea to commit the changes:
 git add .
 git commit -m "Ran blacklight and hydra-head generators"
 ```
+
+# Start jetty
+
+One of the many files blacklight generated is config/jetty.yml.  This file configures how jettywrapper starts up jetty.  The defaults blacklight provided are not suitable for hydra-head, so lets replace the contents of ```config/jetty.yml``` with the following:
+```yaml
+default:
+  startup_wait: 45
+  jetty_port: 8983
+  java_opts:
+  - "-Xmx256m" 
+  - "-XX:MaxPermSize=128m"
+```
+
+Save that file.  Then on the command line, at the project root, type ```rake jetty:start``` You should see output like this:
+```
+Initializing jettywrapper
+Starting jetty with these values: 
+jetty_home: /Users/justin/hydra-demo/jetty
+solr_home: /Users/justin/hydra-demo/jetty/solr
+jetty_command: java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -jar start.jar
+Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
+Wrote pid file to /Users/justin/hydra-demo/tmp/pids/_Users_justin_hydra-demo_jetty.pid with value 8315
+Waited 5 seconds for jetty to start, but it is not yet listening on port 8983. Continuing anyway.
+jetty started at PID 8315
+```
+
+hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
 
 # Examine the catalog
 If you open catalog_controller.rb and look at lines 11-13 you should see this:
