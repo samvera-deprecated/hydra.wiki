@@ -1,7 +1,7 @@
 # Generate a rails application
 Once you have installed the rails gem, begin by generating a new rails application
 ```
-rails generate hydra-demo
+rails new hydra-demo
 ```
 
 This generates the file structure for an empty rails application. And it runs 'bundler' which loads in all of the external dependencies for rails.
