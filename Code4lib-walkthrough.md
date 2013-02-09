@@ -162,7 +162,7 @@ __There is a [bug](https://github.com/projecthydra/hydra-head/issues/37) in the 
 Then, save the file.
 
 # Build a Book model 
-In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention stanfor 'descriptive metadata'.
+In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
 
 First we'll create a Ruby class that represents this desriptive metadata.  Make a new directory for our datastreams by typing in ```mkdir app/models/datastream```.   Now we'll create a file called ```app/models/datastream/book_metadata.rb```
 
