@@ -345,9 +345,29 @@ p.save
  => true 
 b.pages
  => [#<Page pid:"changeme:3", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]>] 
+```
 
+# Adding Content Datastreams
+
+So far, we've only added datastreams that bear metadata.  Let's add a datastream that has some content to it.  For example, this could be a content datastream in our book model that is an image of the book's cover, or a datastream added to the page model that is an image or pdf of that actual page.
+
+In this case, we'll add a file datastream where we can store a pdf of a page.
+
+In our page model, we'll add the following line underneath our descMetadata datastream:
 
 ```
-add file datastream:
 has_file_datastream :name => "pageContent", :type=>ActiveFedora::Datastream
-page.datastreams["pageContent"].content = File.new("/Users/adamw/Desktop/page1.pdf")
+```
+
+Now we have a datastream called "pageContent" that can hold any kind of file we wish to add to it.  To add the file to one of our page objects, open up the console again:
+
+```ruby
+ > p = Page.find("changeme:2")
+ => #<Page pid:"changeme:2", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]> 
+ > p.datastreams.keys
+ => ["DC", "RELS-EXT", "descMetadata", "pageContent"] 
+ > p.datastreams["pageContent"].content = File.new("/Users/adamw/Desktop/page1.pdf")
+ => #<File:/Users/adamw/Desktop/page1.pdf> 
+ > p.save
+ => true
+```
