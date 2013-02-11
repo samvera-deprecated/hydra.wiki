@@ -114,17 +114,7 @@ git commit -m "Ran blacklight and hydra-head generators"
 
 # Start jetty
 
-One of the many files blacklight generated is config/jetty.yml.  This file configures how jettywrapper starts up jetty.  The defaults blacklight provided are not suitable for hydra-head, so lets replace the contents of ```config/jetty.yml``` with the following:
-```yaml
-default:
-  startup_wait: 45
-  jetty_port: 8983
-  java_opts:
-  - "-Xmx256m" 
-  - "-XX:MaxPermSize=128m"
-```
-
-Save that file.  Then on the command line, at the project root, type ```rake jetty:start``` You should see output like this:
+At the project root, type ```rake jetty:start``` You should see output like this:
 ```
 Initializing jettywrapper
 Starting jetty with these values: 
