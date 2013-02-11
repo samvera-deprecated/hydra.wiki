@@ -371,3 +371,5 @@ Now we have a datastream called "pageContent" that can hold any kind of file we 
  > p.save
  => true
 ```
+
+Now if you go to [[http://localhost:8983/fedora/objects/changeme:2/datastreams]], you'll see the pageContent datastream in Fedora.  Following the links to it will allow us to view or download the file we've added.
