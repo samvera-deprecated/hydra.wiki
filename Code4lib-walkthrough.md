@@ -348,3 +348,6 @@ b.pages
 
 
 ```
+add file datastream:
+has_file_datastream :name => "pageContent", :type=>ActiveFedora::Datastream
+page.datastreams["pageContent"].content = File.new("/Users/adamw/Desktop/page1.pdf")
