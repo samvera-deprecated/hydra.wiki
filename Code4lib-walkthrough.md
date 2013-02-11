@@ -156,9 +156,6 @@ This code tells blacklight to enforce access controls on the search and result v
   # This applies appropriate access controls to all solr queries
   #CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]
 ```
-
-__There is a [bug](https://github.com/projecthydra/hydra-head/issues/37) in the default catalog_controller in 6.0.0.pre7__ so we need to replace every instance of ```title_tsim``` with ```title_tesim```, likewise replace all instances of ```author_tsim``` with ```author_tesim```
-
 Then, save the file.
 
 # Build a Book model 
