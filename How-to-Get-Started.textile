@@ -63,7 +63,7 @@ Note: If you are using a pre-5.0 version of hydra-head or a pre-existing code ba
 
 This will start up a pre-configured jetty instance running Fedora and Solr on port 8983.
 
-Ensure Solr is running.  You should see a Solr admin page here: "http://localhost:8983/solr/development/admin/":http://localhost:8983/solr/development/admin/ .  You should be able to click on the Statistics link (or go to "http://localhost:8983/solr/development/admin/stats.jsp":http://localhost:8983/solr/development/admin/stats.jsp) and there should be more than 0 documents in the index if you loaded any fixtures.  Or look for documents in http://localhost:8983/solr/development/select?q={!defType=dismax}*:* if you have any fixtures loaded.
+Ensure Solr is running.  You should see a Solr admin page here: "http://localhost:8983/solr/development/admin/":http://localhost:8983/solr/development/admin/ .  You should be able to click on the Statistics link (or go to "http://localhost:8983/solr/development/admin/stats.jsp":http://localhost:8983/solr/development/admin/stats.jsp) and there should be more than 0 documents in the index if you loaded any fixtures.  Or look for documents in http://localhost:8983/solr/development/select?q={!defType=dismax}*:* if you have any fixtures loaded. (If the solr links does not work, try "http://localhost:8983/solr/":http://localhost:8983/solr/)
 
 Ensure Fedora is running.  You should see the Fedora Repository Information View here: "http://127.0.0.1:8983/fedora/describe":http://127.0.0.1:8983/fedora/describe should show the Fedora Repository Information View.  The following query should return objects:  "http://localhost:8983/fedora/objects?pid=true&title=true&terms=&query=":http://localhost:8983/fedora/objects?pid=true&title=true&terms=&query=
 
