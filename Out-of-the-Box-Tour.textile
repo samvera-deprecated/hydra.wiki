@@ -1,3 +1,5 @@
+h2. __!!! THIS TUTORIAL IS OUT OF DATE. FOR A MORE UP TO DATE TUTORIAL, SEE "Code4Lib Walkthrough":https://github.com/projecthydra/hydra-head/wiki/Code4lib-walkthrough !!!__
+
 This page simply tours through what comes out of the box with hydra-head and lets you run the hydra-head tests within your app in case you want to confirm that everything was installed properly.  
 
 To learn how to actually create a Rails app using hydra-head, see [[How-to-Get-Started]]
