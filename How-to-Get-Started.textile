@@ -79,11 +79,9 @@ On some systems, the http://localhost:3000 address will be broken because WEBric
 
 If Rails still does not seem to be working properly, consult the output on the command line to see if there are any errors.
 
-h2. Tour: Out of the Box
+h2. Tutorial: Code4Lib Walkthrough
 
-Now that you've set up an empty Hydra Head, you might want to walk through the [[Out of the Box Tour]].  That page simply tours through what comes out of the box with hydra-head and lets you run the hydra-head tests within your app in case you want to confirm that everything was installed properly.   
-
-Otherwise, to learn how to actually create a Rails app using hydra-head, continue reading on this page.
+The [[Code4Lib walkthrough]] is a tutorial originally presented at Code4Lib 3012 in Chicago. In addition to walking through the initial hydra head setup, it shows how to create a couple of simple models with a 1-to-many relationship between them, and how to create datastream objects for them. Very helpful for beginners.
 
 h2. Hydra and Rails MVC (Model, View, Controller)
 
