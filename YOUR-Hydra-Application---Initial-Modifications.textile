@@ -183,7 +183,7 @@ Remove public/index.html from our app ... and we now see the default Blacklight 
 app/views/catalog/_home_text.html.erb
 
 to override the text in the home page.  So create that page, 
-Since the home text is set in vendor/plugins/hydra-head/app/views/catalog/_home_text.html.erb, we will override that code by creating a local app/views/catalog/_home_text.html.erb file.  
+Since the home text is set in @vendor/plugins/hydra-head/app/views/catalog/_home_text.html.erb@, we will override that code by creating a local @app/views/catalog/_home_text.html.erb@ file.  
 
 Our app/views/catalog/_home_text.html.erb might look like this
 
