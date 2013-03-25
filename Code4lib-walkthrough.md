@@ -80,7 +80,7 @@ Open up ```Gemfile``` in your editor.   We're going to add the following lines:
 
 ```ruby
 gem 'blacklight'
-gem 'hydra-head', '6.0.0.pre8'
+gem 'hydra-head', '6.0.0.rc4'
 gem 'jettywrapper'
 ```
 
