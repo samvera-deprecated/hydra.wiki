@@ -1,5 +1,4 @@
-h1. DEPRECATED.  This tutorial is only known to work with Hydra-Head 4. If you want to take over maintenance of this page, please do so.
-
+*This tutorial is only known to work with Hydra-Head 4. If you want to take over maintenance of this page, please do so.*
 
 h1. Adding a Content Type to Your Hydra Application:  Journal Article Example
 
@@ -271,6 +270,8 @@ Here's how we define the datastream class for the descMetadata.  Notice that we 
 # a Fedora Datastream object containing Mods XML for the descMetadata 
 # datastream in the Journal Article hydra content type, defined using 
 # ActiveFedora and OM.
+
+require 'hydra-mods'
 
 class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
 
