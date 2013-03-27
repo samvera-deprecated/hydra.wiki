@@ -1,3 +1,6 @@
+h1.DEPRECATED.  This tutorial is only known to work with Hydra-Head 4. If you want to take over maintenance of this page, please do so.
+
+
 h1. Adding a Content Type to Your Hydra Application:  Journal Article Example
 
 h2. Before You Begin
