@@ -3,7 +3,7 @@
   in your OmDatastream or RDFDatastreams. 
 
   You need to put in place the new schema.xml and solrconfig.xml.  Then restart solr and reindex using:
-  'ActiveFedora::Base.reindex_everything'
+  ```ActiveFedora::Base.reindex_everything ```
 
   You're going to want to search your project to make sure you don't have any fields coded like: *_t or *_s 
   These field names have changed to *_tesim and *_ssim respectively.  
@@ -20,10 +20,11 @@
 * Added a Hydra::Controllers::DownloadBehavior which allows you to easily create 
   a controller to serve the content of datastreams.  
 
+```
   class DownloadsController < ApplicationController
     include Hydra::Controller::DownloadBehavior
   end
-
+```
   then in config/routes.rb add ```resources :downloads```
 
   then you can do a GET /downloads/{pid}?datastream_id=thumbnail  to get the thumbnail datastream
@@ -33,10 +34,10 @@
   can_download? method.
   
   This example allows anyone to download a 'thumbnail' datastream:
-
+```
   def can_download?
     datastream.dsid == 'thumbnail'
-  end 
-
+  end
+```
 * The default control group changed from Inline (X) to Managed (M).  If you want to retain the current configuration add: ```:control_group=>'X'``` to any ```has_metadata``` declarations.
 
