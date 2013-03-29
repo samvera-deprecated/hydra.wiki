@@ -21,15 +21,15 @@ All of our code is hosted on Github in the [projecthydra](https://github.com/pro
 * Each of the gems in the hydra framework has its own wiki associated its individual code repository
 * API documentation (class and method level documentation) is currently published for each build on the Hydra Continuous Integration Server.
 * Some particular documents of interest (these may migrate to the github wikis for these github repositories)
-** A Hydra Head interactive tutoral lives [here](https://github.com/projecthydra/hydra-head/wiki/Code4lib-walkthrough)
-** [How to Get Started building your Hydra Head](https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started)
-** [Steps to Defining a new Model for your Hydra Applications](https://wiki.duraspace.org/display/hydra/Steps+to+Defining+a+new+Model+for+your+Hydra+Applications)
-** [ActiveFedora Console Tour] (https://github.com/projecthydra/active_fedora/wiki/Getting-Started:-Console-Tour)
-** [OM documentation](https://github.com/projecthydra/om/blob/master/README.textile)
-** Ways to Contribute Code
-** Recommended Code Commenting Practices: think about using [YARD](http://rubydoc.info/docs/yard/file/docs/GettingStarted.md), at least provide comments that can illuminate [RDoc](http://rdoc.rubyforge.org) generated documentation
-** Hydra's Bundled Jetty https://github.com/projecthydra/hydra-jetty
-** [OM Terminologies in the Wild](https://wiki.duraspace.org/display/hydra/OM+Terminologies+in+the+Wild)
+    * A Hydra Head interactive tutoral lives [here](https://github.com/projecthydra/hydra-head/wiki/Code4lib-walkthrough)
+    * [How to Get Started building your Hydra Head](https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started)
+    * [Steps to Defining a new Model for your Hydra Applications](https://wiki.duraspace.org/display/hydra/Steps+to+Defining+a+new+Model+for+your+Hydra+Applications)
+    * [ActiveFedora Console Tour] (https://github.com/projecthydra/active_fedora/wiki/Getting-Started:-Console-Tour)
+    * [OM documentation](https://github.com/projecthydra/om/blob/master/README.textile)
+    * Ways to Contribute Code
+    * Recommended Code Commenting Practices: think about using [YARD](http://rubydoc.info/docs/yard/file/docs/GettingStarted.md), at least provide comments that can illuminate [RDoc](http://rdoc.rubyforge.org) generated documentation
+    * Hydra's Bundled Jetty https://github.com/projecthydra/hydra-jetty
+    * [OM Terminologies in the Wild](https://wiki.duraspace.org/display/hydra/OM+Terminologies+in+the+Wild)
 
 ## What Developer Skills are Needed?
 The curriculum for Data Curation Experts's annual HydraCamp reflects the skills that a Hydra development team should ideally have. They should be able to:
