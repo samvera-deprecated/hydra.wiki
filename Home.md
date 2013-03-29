@@ -1,3 +1,3 @@
 Welcome to the projecthydra wiki!
 
-For Developers
+Information for [Developers](https://github.com/projecthydra/projecthydra/wiki/For-Developers)
