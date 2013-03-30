@@ -19,7 +19,7 @@ All of our code is hosted on Github in the [projecthydra](https://github.com/pro
 ### For Developers:
 * Code is hosted on Github: https://github.com/projecthydra
 * Each of the gems in the hydra framework has its own wiki associated its individual code repository
-* [Contributing code](https://github.com/projecthydra/projecthydra/blob/master/CONTRIBUTING.md) 
+* [Contributing code](https://github.com/projecthydra/hydra/blob/master/CONTRIBUTING.md) 
 * API documentation (class and method level documentation) is currently published for each build on the Hydra Continuous Integration Server.
 * Some particular documents of interest (these may migrate to the github wikis for these github repositories)
     * A Hydra Head interactive tutoral lives [here](https://github.com/projecthydra/hydra-head/wiki/Code4lib-walkthrough)
