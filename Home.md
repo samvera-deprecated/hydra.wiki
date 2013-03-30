@@ -1,3 +1,3 @@
 The projecthydra gem is a container gem which locks major version dependencies for a complete hydra stack.  Requiring this gem or including it in your Gemfile will load or install a coherent set of hydra gems developed and tested for interoperability.  Developers requiring the most current functionality may choose to omit this gem and build their gem dependencies manually.
 
-This gem also serves as the main entry point for [developer documentation](https://github.com/projecthydra/projecthydra/wiki/For-Developers)
+This gem also serves as the main entry point for [developer documentation](https://github.com/projecthydra/hydra/wiki/For-Developers)
