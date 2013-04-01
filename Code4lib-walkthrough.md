@@ -1,4 +1,5 @@
- 
+This tutorial is know to work with hydra-head version 6.0.0.rc4.  Please update this wiki to reflect any other version that have been tested.
+
 # System Requirements
 Your system should have the following installed before beginning the walkthrough
 + Ruby 1.9.3
