@@ -8,6 +8,11 @@
   You're going to want to search your project to make sure you don't have any fields coded like: *_t or *_s 
   These field names have changed to *_tesim and *_ssim respectively.  
 
+  If you want to lookup the name of a field, you can pass a type to the solr_name method (by default it assumes text):
+
+  >> ActiveFedora::SolrService.solr_name('foo', :stored_sortable, :type=>:date)
+  => "foo_dtsi"
+
   Finally change your config/initializer/hydra_config.rb to look something like this:
   https://github.com/projecthydra/hydra-head/blob/master/hydra-core/lib/generators/hydra/templates/config/initializers/hydra_config.rb
 
@@ -40,4 +45,3 @@
   end
 ```
 * The default control group changed from Inline (X) to Managed (M).  If you want to retain the current configuration add: ```:control_group=>'X'``` to any ```has_metadata``` declarations.
-
