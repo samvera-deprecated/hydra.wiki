@@ -11,11 +11,7 @@ h2. What you will learn from this document
 
 h3. If you get stuck
 
-We maintain a reference copy of the Hydra Head that is described in this Tutorial.  It contains working versions of all the Models, Controllers, Views, and tests that you will be creating.  If you get stuck, take a look at those files for ideas.  We also maintain a Hudson build for this reference copy in order to ensure that all of the tests pass.
-
-The code: http://github.com/projecthydra/hydra-tutorial-application
-The Hudson Build: http://hudson.projecthydra.org/job/hydra-tutorial-app/
-
+Try asking questions on the "hydra-tech":http://groups.google.com/group/hydra-tech mailing list, or in the #projecthydra IRC channel on Freenode.
 
 h2. Set up a new Hydra Head
 
