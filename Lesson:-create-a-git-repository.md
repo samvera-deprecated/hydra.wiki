@@ -29,4 +29,4 @@ git commit -m "Initial rails application"
 ```
 
 # Next Step
-Go on to [[Lesson: Create a git Repository]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Install hydra-jetty]] or return to the [[Dive into Hydra]] page.
