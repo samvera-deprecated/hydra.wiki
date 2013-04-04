@@ -8,16 +8,17 @@ _Please update this wiki to reflect any other versions that have been tested._
 # Steps
 
 
-```
-rails generate hydra:head -f
+```bash
+$> rails generate hydra:head -f
 ```
 
-This overwrites the ```app/controller/catalog_controller.rb``` from blacklight, with one that is appropriate for the solr schema that we are using.  
+This overwrites the `app/controller/catalog_controller.rb` from blacklight, with one that is appropriate for the solr schema that we are using.  
 
 At this point it's a good idea to commit the changes:
-```
-git add .
-git commit -m "Ran blacklight and hydra-head generators"
+
+```bash
+$> git add .
+$> git commit -m "Ran blacklight and hydra-head generators"
 ```
 
 # Next Step
