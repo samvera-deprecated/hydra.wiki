@@ -5,6 +5,7 @@ Note: This lesson is basically equivalent to the [Getting Started](http://curric
 
 # Goals
 * Create your new Ruby on Rails 
+
 This Rails app will become your sample Hydra Head
 
 # Steps
