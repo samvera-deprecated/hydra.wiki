@@ -11,9 +11,10 @@ At the project root, type
 
 ```bash
 $> rake jetty:start
-``` 
+```
 
 You should see output like this:
+
 ```
 Initializing jettywrapper
 Starting jetty with these values: 
