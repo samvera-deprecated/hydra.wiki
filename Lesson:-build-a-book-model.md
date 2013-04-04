@@ -1,0 +1,125 @@
+This lesson is known to work with hydra-head version 6.0.0.rc4.   
+_Please update this wiki to reflect any other versions that have been tested._
+
+# Goals
+
+# Explanation
+In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
+
+# Steps
+
+First we'll create a Ruby class that represents this desriptive metadata.  Make a new directory for our datastreams by typing in ```mkdir app/models/datastream```.   Now we'll create a file called ```app/models/datastream/book_metadata.rb```
+
+Paste the following code into that file:
+
+```
+class Datastream::BookMetadata < ActiveFedora::OmDatastream
+
+  set_terminology do |t|
+    t.root(path: "fields")
+    t.title
+    t.author
+  end
+
+  def self.xml_template
+    Nokogiri::XML.parse("<fields/>")
+  end
+end
+```
+
+This class extends from OmDatastream. OM is a gem that allows us to describe the format of an xml file and access properties. We are using OM by calling the ```set_terminology``` method.  The xml_template method tells OM how to create a new xml document for this class. 
+
+Let's take a look at how this class works.  We'll start the rails console by typing ```rails console```.  You should see ```Loading development environment (Rails 3.2.11)```.  Now you're in a REPL. Let's create a new BookMetadata instance. I've shown the expected output after each command:
+
+```
+d = Datastream::BookMetadata.new
+ => #<Datastream::BookMetadata @pid="" @dsid="" @controlGroup="X" changed="false" @mimeType="text/xml" > 
+d.title = "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know."
+ => "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know." 
+d.author = "Horn, Zoia"
+ => "Horn, Zoia" 
+d.to_xml
+ => "<fields>\n  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>\n  <author>Horn, Zoia</author>\n</fields>"
+```
+
+Now let's, create a model that uses this datastream.  Create a new file at ```app/models/book.rb``` we'll paste in this code:
+
+```ruby
+class Book < ActiveFedora::Base
+  has_metadata 'descMetadata', type: Datastream::BookMetadata
+
+  delegate :title, to: 'descMetadata'
+  delegate :author, to: 'descMetadata'
+
+end
+```
+
+We've defined our Book model to use the Datastream::BookMetadata for it's datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'
+
+Now we'll open the ```rails console``` again and see how to work with our book.
+
+```
+b = Book.create(title: 'Anna Karenina', author: 'Tolstoy, Leo')
+ => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+```
+
+We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1', if we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see what it looks like in fedora.  Note especially that the xml datastream has been ingested [[http://localhost:8983/fedora/objects/changeme:1/datastreams/descMetadata/content]]
+
+Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  However at this point, the title and author have not been stored in solr.  We should modify our BookMetadata datastream to provide those instructions.
+
+Reopen ```app/models/datastream/book_metadata.rb``` and change the terminology section to look like this:
+
+```ruby
+  set_terminology do |t|
+    t.root(path: "fields")
+    t.title(index_as: :stored_searchable)
+    t.author(index_as: :stored_searchable)
+  end
+```
+
+Now, restart the rails console and we can load the object we previously created:
+
+```
+b = Book.find('changeme:1')
+ => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+```
+
+Now we'll call the ```update_index``` method, which republishes the Solr document using the changes we've made.
+
+```
+b.update_index
+ => {"responseHeader"=>{"status"=>0, "QTime"=>25}} 
+```
+
+If you refresh the document result from solr you should see that these fields have been added to the solr_document:
+
+```xml
+<arr name="fields_title_tesim">
+  <str>Anna Karenina</str>
+</arr>
+<arr name="fields_0_title_tesim">
+  <str>Anna Karenina</str>
+</arr>
+<arr name="fields_author_tesim">
+  <str>Tolstoy, Leo</str>
+</arr>
+<arr name="fields_0_author_tesim">
+  <str>Tolstoy, Leo</str>
+</arr>
+<arr name="title_tesim">
+  <str>Anna Karenina</str>
+</arr>
+<arr name="author_tesim">
+  <str>Tolstoy, Leo</str>
+</arr>
+```
+
+Now that we've got our model working, it's a great time to commit to git:
+
+```
+git add .
+git commit -m "Created a book model and a datastream"
+```
+
+# Next Step
+Go on to [[Lesson: Start Application & Search for Results]] or return to the [[Dive into Hydra]] page.
