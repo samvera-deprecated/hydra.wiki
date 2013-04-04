@@ -8,6 +8,13 @@ Your system should have the following installed before beginning the walkthrough
 + Java runtime >= 6.0 
 
 # Goal
+* Create a Hydra Head
+* Define Models for Books and Pages
+* Start & Stop the Application
+* Use Git to Track Code Changes
+
+# Explanation
+
 # Steps/Lessons
 1. [[Lesson: Generate a Rails Application]]
 1. [[Lesson: Create a git Repository]]
@@ -21,5 +28,3 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Start Application & Search for Results]]
 1. [[Lesson: Build Page Model]]
 1. [[Lesson: Adding Content Datastreams]]
-
-# Explanation
