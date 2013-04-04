@@ -9,14 +9,14 @@ In order to use blacklight and hydra-head, you need an installation of Solr.  Ad
 # Steps
 Install the hydra-jetty package by running:
 
-```
-git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
+```bash
+$> git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
 ```
 
 This can be very slow (over 100Mb of download). So if you've got the hydra-jetty distribution already on a disk, you can instead type something like the following.  You'll have to put in the absolute path to hydra-jetty on your own machine.
 
-```
-git submodule add /Users/justin/hydra-jetty jetty
+```bash
+$> git submodule add /Users/justin/hydra-jetty jetty
 ```
 
 This will take a few moments.  When it's done you'll see the directory named ```jetty``` has been created.  We will ```cd jetty``` and then type ```git checkout new-solr-schema``` if it worked you should see:
