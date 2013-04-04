@@ -1,5 +1,11 @@
-# Version Compatibility
+This tutorial is known to work with hydra-head _version 6.0.0.rc4_.   
+Please update this wiki to reflect any other versions that have been tested.
+
 # System Requirements
+Your system should have the following installed before beginning the walkthrough
++ Ruby 1.9.3
++ Rails  ~>3.2.9
++ Java runtime >= 6.0 
 
 # Goal
 # Steps/Lessons
