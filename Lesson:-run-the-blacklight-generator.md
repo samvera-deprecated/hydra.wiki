@@ -17,4 +17,4 @@ The blacklight generator has created a few database migrations that store users,
 At this point we should run the migrations, so that the database tables are built.  To do this enter the following command: ```rake db:migrate```
 
 # Next Step
-Go on to [[Lesson: Start Jetty]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Run the Hydra-Head generator]] or return to the [[Dive into Hydra]] page.
