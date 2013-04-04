@@ -13,7 +13,7 @@ In this case, we'll add a file datastream where we can store a pdf of a page.
 
 In our page model, we'll add the following line underneath our descMetadata datastream:
 
-```
+```ruby
 has_file_datastream :name => "pageContent", :type=>ActiveFedora::Datastream
 ```
 
