@@ -4,7 +4,8 @@ Please update this wiki to reflect any other versions that have been tested.
 Note: This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
 
 # Goals
-* Create your new Ruby on Rails application that will become your sample Hydra Head
+* Create your new Ruby on Rails 
+This Rails app will become your sample Hydra Head
 
 # Steps
 Once you have installed the rails gem, begin by generating a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo
