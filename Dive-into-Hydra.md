@@ -9,8 +9,10 @@ Your system should have the following installed before beginning the walkthrough
 
 # Goal
 * Create a Hydra Head
-* Define Models for Books and Pages
+* Run Fedora and Solr underneath the Hydra Head
 * Start & Stop the Application
+* Start & Stop Fedora and Solr
+* Define Models for Content to put into your Hydra Head (in this case Books and Pages)
 * Use Git to Track Code Changes
 
 # Explanation
