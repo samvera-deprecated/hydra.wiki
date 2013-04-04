@@ -10,15 +10,16 @@ This Rails app will become your sample Hydra Head
 
 # Steps
 Once you have installed the rails gem, begin by generating a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo
-```
-rails new hydra-demo
+
+```bash
+$> rails new hydra-demo
 ```
 
 This generates the file structure for an empty rails application. And it runs 'bundler' which loads in all of the external dependencies for rails.
 
 Enter the directory for the new rails app: ```cd hydra-demo```, then you should see a file structure like this:
 
-```
+```bash
 $> ls
 Gemfile		Rakefile	config.ru	lib		script		vendor
 Gemfile.lock	app		db		log		test
