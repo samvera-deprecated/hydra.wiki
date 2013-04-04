@@ -1,6 +1,5 @@
 This lesson is known to work with hydra-head version 6.0.0.rc4.   
-Please update this wiki to reflect any other versions that have been tested.
-Note: This lesson is basically equivalent to the []() step in the RailsBridge Curriculum.
+_Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
 * Install a copy of hydra-jetty, which includes pre-configured copies of Fedora and Solr
