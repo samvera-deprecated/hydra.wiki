@@ -10,11 +10,21 @@ Hydra is built on top of Blacklight, so it's important that we first run the Bla
 
 # Steps
 
-We do this by typing ```rails generate blacklight --devise```.  The ```--devise``` flag tells the generator to install the 'devise' gem, which takes care of authentication.
+We do this by typing 
 
-The blacklight generator has created a few database migrations that store users, saved searches and bookmarks. Additionally, it's installed the devise gem and the bootstrap gem.  It's created an important file in our application ```app/controllers/catalog_controller.rb```.  This is the primary place where you configure the blacklight search.
+```bash
+$> rails generate blacklight --devise
+```
 
-At this point we should run the migrations, so that the database tables are built.  To do this enter the following command: ```rake db:migrate```
+The `--devise` flag tells the generator to install the [devise](https://github.com/plataformatec/devise) gem, which takes care of authentication.
+
+The blacklight generator has created a few database migrations that store users, saved searches and bookmarks. Additionally, it's installed the devise gem and the bootstrap gem.  It's created an important file in our application `app/controllers/catalog_controller.rb`.  This is the primary place where you configure the blacklight search.
+
+At this point we should run the migrations, so that the database tables are built.  To do this enter the following command: 
+
+```bash
+$> rake db:migrate
+```
 
 # Next Step
 Go on to [[Lesson: Run the Hydra-Head generator]] or return to the [[Dive into Hydra]] page.
