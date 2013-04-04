@@ -11,8 +11,9 @@ In order to track the changes you make to your code, to share your changes with 
 # Steps
 
 Now, let's turn this directory into a git repository.  Type the following:
-```
-git init .
+
+```bash
+$> git init .
 ```
 
 Then you should see something like this:
@@ -23,9 +24,9 @@ Initialized empty Git repository in /Users/justin/hydra-demo/.git/
 
 Next, we'll add all the files rails created into the repository.  This way we can jump back to this state later if the need arises.
 
-```
-git add .
-git commit -m "Initial rails application"
+```bash
+$> git add .
+$> git commit -m "Initial rails application"
 ```
 
 # Next Step
