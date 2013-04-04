@@ -25,4 +25,4 @@ Now we save the file and install the dependencies by running ```bundle install``
 # Explanation
 
 # Next Step
-Go on to [[Lesson: Create a git Repository]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Run the Blacklight generator]] or return to the [[Dive into Hydra]] page.
