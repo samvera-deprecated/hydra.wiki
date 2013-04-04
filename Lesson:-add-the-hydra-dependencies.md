@@ -1,0 +1,28 @@
+This lesson is known to work with hydra-head version 6.0.0.rc4.   
+_Please update this wiki to reflect any other versions that have been tested._
+
+# Goals
+* Add the Hydra dependencies to your application
+
+# Explanation 
+
+In order to take advantage of the Hydra code and features in your application, you need to tell the application where to find that code and which versions of that code to use.  Rails uses a tool called bundler to track dependencies.  Bundler looks in the file called Gemfile to know what you want installed.
+
+# Steps
+
+Open up ```Gemfile``` in your editor.   We're going to add the following lines:
+
+```ruby
+gem 'blacklight'
+gem 'hydra-head', '6.0.0.rc4'
+gem 'jettywrapper'
+```
+
+This declares our application to have a dependency on ```blacklight``` and on the 6.0.0.pre7 version of hydra-head.
+
+Now we save the file and install the dependencies by running ```bundle install```
+
+# Explanation
+
+# Next Step
+Go on to [[Lesson: Create a git Repository]] or return to the [[Dive into Hydra]] page.
