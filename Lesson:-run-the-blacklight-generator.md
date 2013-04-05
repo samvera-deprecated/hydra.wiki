@@ -15,7 +15,7 @@ Hydra builds on and extends the features provided by Blacklight, so it's importa
 **Note:** You must have completed the steps in [[Lesson: Add the Hydra Dependencies]] in order for the following steps to work.
 
 
-## Step 1: Run the code generator provided by the Blacklight gem.  
+### Step 1: Run the code generator provided by the Blacklight gem.  
 
 We do this by typing 
 
@@ -27,7 +27,7 @@ The `--devise` flag tells the generator to install the [devise](https://github.c
 
 The blacklight generator has created a few database migrations that store users, saved searches and bookmarks. Additionally, it's installed the devise gem and the bootstrap gem.  It's created an important file in our application `app/controllers/catalog_controller.rb`.  This is the primary place where you configure the blacklight search.
 
-## Step 2: Run the generated database migrations
+### Step 2: Run the generated database migrations
 
 At this point we should run the migrations, so that the database tables are built.  To do this enter the following command: 
 
