@@ -12,7 +12,7 @@ Hydra builds on and extends the features provided by Blacklight, so it's importa
 
 # Steps
 
-**Note:** You must have completed the steps in [Lesson: Add the Hydra Dependencies] in order for the following steps to work.
+**Note:** You must have completed the steps in [[Lesson: Add the Hydra Dependencies]] in order for the following steps to work.
 
 Run the code generator provided by the Blacklight gem.  We do this by typing 
 
