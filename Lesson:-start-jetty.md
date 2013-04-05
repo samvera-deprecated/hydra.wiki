@@ -5,6 +5,9 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Start and Stop Jetty (which contains Fedora and Solr)
 
 # Explanation
+Fedora and Solr are both Java web applications that need to run in a servlet container like Tomcat or Jetty.  We installed hydra-jetty in the [[Lesson: Install hydra-jetty]].  Now whenever you need Fedora and Solr running, just start or stop that copy of hydra-jetty.
+
+**Tip:** Sometimes people are confused about whether they need to restart jetty when they restart their Rails application.  In most cases it is fine to leave jetty running when you start, stop, and restart the Rails application.  The only exception is when you make changes to Solr's configuration or Fedora's configuration -- these would be changes to files inside of your copy of hydra-jetty (ie. jetty/solr/config), not changes to files in your Rails application's Ruby code.  In those cases, where you have made changes to Solr or Fedora's configuration, you need to restart Jetty in order for those changes to take effect.  The most common change that requires restarting jetty is when you modify the solrconfig.xml or schema.xml in your solr config directory.
 
 # Steps
 
