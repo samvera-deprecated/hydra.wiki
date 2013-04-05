@@ -29,5 +29,5 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Turn Off Access Controls]]
 1. [[Lesson: Build a Book Model]]
 1. [[Lesson: Start Application & Search for Results]]
-1. [[Lesson: Build Page Model]]
+1. [[Lesson: Define Relationships Between Objects]]
 1. [[Lesson: Adding Content Datastreams]]
