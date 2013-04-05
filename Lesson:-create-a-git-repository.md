@@ -4,7 +4,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 Note: This lesson is basically equivalent to the [Create A New Git Repo](http://curriculum.railsbridge.org/curriculum/create_a_new_git_repo) step in the RailsBridge Curriculum.
 
 # Goals
-* Create a local git repository
+* Create a local git repository that will track all changes to this application's code
 
 In order to track the changes you make to your code, to share your changes with others, and to pull other people's changes into your code, you need some form of Version Control.  All of the Hydra projects use Git for version control and share their work on Github.
 
