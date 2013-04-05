@@ -2,8 +2,8 @@ This lesson is known to work with hydra-head version 6.0.0.rc4.
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
-* Add the Hydra dependencies to your application
-* Use bundler to install and track dependencies
+* Add the Hydra software to your application's list of dependencies
+* Use bundler to install dependencies
 
 # Explanation 
 
