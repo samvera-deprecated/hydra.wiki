@@ -2,6 +2,15 @@ This lesson is known to work with hydra-head version 6.0.0.rc4.
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
+* Define a simple OM Terminology for Book Metadata that we will track as XML Datastreams
+* Create Datastream objects that use your OM Terminology
+* Define an ActiveFedora Model for Book objects 
+* Declare a Datastream called descMetadata on your Book model and make it use your Book Metadata Terminology
+* Delegate methods from Book objects to their descMetadata Datastream
+* Create Book objects that use your Book Model
+* See how an object has been indexed into Solr
+* Use OM to Manage how your Metadata is indexed in Solr
+* Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
 
 # Explanation
 In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
