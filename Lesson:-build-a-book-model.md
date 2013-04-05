@@ -8,6 +8,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Declare a Datastream called descMetadata on your Book model and make it use your Book Metadata Terminology
 * Delegate methods from Book objects to their descMetadata Datastream
 * Create Book objects that use your Book Model
+* See how & where objects and metadata are stored in Fedora
 * See how an object has been indexed into Solr
 * Use OM to Manage how your Metadata is indexed in Solr
 * Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
