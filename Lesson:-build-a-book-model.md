@@ -74,7 +74,7 @@ d.to_xml
  => "<fields>\n  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>\n  <author>Horn, Zoia</author>\n</fields>"
 ```
 
-### Step 4: Define an Book Model
+### Step 4: Define a Book Model
 
 Now let's, create a model that uses this datastream.  Create a new file at `app/models/book.rb`. We'll paste in this code:
 
@@ -107,6 +107,7 @@ If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see wh
 
 Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  However at this point, the title and author have not been stored in solr.  We should modify our BookMetadata datastream to provide those instructions.
 
+### Step 7: Change how your Book metadata are indexed into Solr
 
 Reopen `app/models/datastream/book_metadata.rb` and change the terminology section to look like this:
 
@@ -117,6 +118,10 @@ Reopen `app/models/datastream/book_metadata.rb` and change the terminology secti
     t.author(index_as: :stored_searchable)
   end
 ```
+
+### Step 8: Re-index an object in Solr
+
+**Note:** Because we have made changes to our Ruby code that we want to use, we need to restart the Rails console so that it will reload all of the code, including our latest changes.
 
 Now, restart the rails console and we can load the object we previously created:
 
@@ -154,6 +159,8 @@ If you refresh the document result from solr you should see that these fields ha
   <str>Tolstoy, Leo</str>
 </arr>
 ```
+
+### Step 9: Commit your changes
 
 Now that we've got our model working, it's a great time to commit to git:
 
