@@ -8,6 +8,9 @@ _Please update this wiki to reflect any other versions that have been tested._
 One of the main features that Hydra adds to Blacklight is the ability to control who has access to which information in search results.  That topic gets a little bit complicated.  For the purpose of this Tutorial we want to stay focused on showing you how to set up an app, define models and create objects based on those models, so in order to keep things simple we will make this Hydra Head behave like an open access repository where everyone can see everything.  In another tutorial we will show how to assert access controls on objects and enforce those access controls in a Hydra Head.
 
 # Steps
+
+### Step 1: Comment out the lines that enforce access controls in Blacklight's CatalogController
+
 If you open ```app/controllers/catalog_controller.rb``` and look at lines 11-13 you should see this:
 ```ruby
   # These before_filters apply the hydra access controls
@@ -24,6 +27,9 @@ This code tells blacklight to enforce access controls on the search and result v
   # This applies appropriate access controls to all solr queries
   #CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]
 ```
+
+### Step 2: Save the file
+
 Then, save the file.
 
 
