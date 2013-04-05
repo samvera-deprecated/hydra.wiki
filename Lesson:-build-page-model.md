@@ -2,7 +2,7 @@ This lesson is known to work with hydra-head version 6.0.0.rc4.
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
-* Set up relationships between different Models
+* Set up relationships between different models
 
 # Explanation
 Now that we have created a model for Books, we will create a separate model for Pages and set a relationship between the two models indicating that any Book can have many Pages.
