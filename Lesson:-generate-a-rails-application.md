@@ -1,12 +1,14 @@
 This lesson is known to work with hydra-head version 6.0.0.rc4.   
 _Please update this wiki to reflect any other versions that have been tested._
 
-Note: This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
-
 # Goals
-* Create your new Ruby on Rails 
+* Create your new Ruby on Rails Application
 
-This Rails app will become your sample Hydra Head
+# Explanation
+
+**Note:** This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
+
+The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
 # Steps
 Once you have installed the rails gem, begin by generating a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo
