@@ -7,7 +7,7 @@ Your system should have the following installed before beginning the walkthrough
 + Rails  ~>3.2.9
 + Java runtime >= 6.0 
 
-# Goal
+# Goals
 * Create a Hydra Head
 * Run Fedora and Solr underneath the Hydra Head
 * Start & Stop the Application
@@ -17,8 +17,6 @@ Your system should have the following installed before beginning the walkthrough
 * See where content is persisted in Fedora and indexed in Solr
 * Modify how metadata is indexed in Solr
 * Use Git to Track Code Changes
-
-# Explanation
 
 # Steps/Lessons
 1. [[Lesson: Generate a Rails Application]]
