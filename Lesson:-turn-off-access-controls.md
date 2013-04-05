@@ -2,10 +2,10 @@ This lesson is known to work with hydra-head version 6.0.0.rc4.
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
-* Turn off "Show" permissions enforcement in Catalog Controller (for now)
+* *(for now)* Turn off access controls for Blacklight-based searches and "show" views 
 
 # Explanation
-One of the main features that Hydra adds to Blacklight is the ability to control who has access to which information in search results.  For the purpose of this Tutorial, we will make our Hydra Head behave like an open access repository where everyone can see everything.  In another tutorial we will show how to assert access controls on objects and enforce those access controls in a Hydra Head.
+One of the main features that Hydra adds to Blacklight is the ability to control who has access to which information in search results.  That topic gets a little bit complicated.  For the purpose of this Tutorial we want to stay focused on showing you how to set up an app, define models and create objects based on those models, so in order to keep things simple we will make this Hydra Head behave like an open access repository where everyone can see everything.  In another tutorial we will show how to assert access controls on objects and enforce those access controls in a Hydra Head.
 
 # Steps
 If you open ```app/controllers/catalog_controller.rb``` and look at lines 11-13 you should see this:
