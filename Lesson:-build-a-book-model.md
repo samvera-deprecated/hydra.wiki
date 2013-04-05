@@ -3,20 +3,25 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
 * Define a simple OM Terminology for Book Metadata that we will track as XML Datastreams
+* Start the Rails console and run code interactively in the console
 * Create Datastream objects that use your OM Terminology
 * Define an ActiveFedora Model for Book objects 
 * Declare a Datastream called descMetadata on your Book model and make it use your Book Metadata Terminology
 * Delegate methods from Book objects to their descMetadata Datastream
 * Create Book objects that use your Book Model
-* See how & where objects and metadata are stored in Fedora
 * See how an object has been indexed into Solr
+* See how & where objects and metadata are stored in Fedora
 * Use OM to Manage how your Metadata is indexed in Solr
 * Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
 
 # Explanation
 In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
 
+Once you've created an object and saved it in Fedora, you also want to be able to search for it in Solr.  ActiveFedora and OM make it easy to get your metadata into Solr and manage if/when/how your metadata is indexed. 
+
 # Steps
+
+### Step 1: Create an OM Terminology for Book Metadata
 
 First we'll create a Ruby class that represents this desriptive metadata.  Make a new directory for our datastreams by typing in 
 ```bash
@@ -44,13 +49,19 @@ end
 
 This class extends from OmDatastream. OM is a gem that allows us to describe the format of an xml file and access properties. We are using OM by calling the `set_terminology` method.  The xml_template method tells OM how to create a new xml document for this class. 
 
+### Step 2: Start the Rails console
+
 Let's take a look at how this class works.  We'll start the rails console by typing 
 
 ```bash
 $> rails console
 ```
 
-You should see `Loading development environment (Rails 3.2.11)`.  Now you're in a REPL. Let's create a new BookMetadata instance. I've shown the expected output after each command:
+You should see `Loading development environment (Rails 3.2.11)`.  Now you're in a "[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)", or *interactive ruby console* that has all of your Rails application's code and configuration loaded. 
+
+### Step 3: In the console, create Datastream objects that use your OM Terminology
+
+Let's create a new BookMetadata instance. I've shown the expected output after each command:
 
 ```text
 d = Datastream::BookMetadata.new
@@ -62,6 +73,8 @@ d.author = "Horn, Zoia"
 d.to_xml
  => "<fields>\n  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>\n  <author>Horn, Zoia</author>\n</fields>"
 ```
+
+### Step 4: Define an Book Model
 
 Now let's, create a model that uses this datastream.  Create a new file at `app/models/book.rb`. We'll paste in this code:
 
@@ -77,6 +90,8 @@ end
 
 We've defined our Book model to use the Datastream::BookMetadata for it's datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'
 
+### Step 5: In the console, create Datastream objects that use your OM Terminology
+
 Now we'll open the `rails console` again and see how to work with our book.
 
 ```text
@@ -84,9 +99,14 @@ b = Book.create(title: 'Anna Karenina', author: 'Tolstoy, Leo')
  => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
 ```
 
-We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1', if we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see what it looks like in fedora.  Note especially that the xml datastream has been ingested [[http://localhost:8983/fedora/objects/changeme:1/datastreams/descMetadata/content]]
+We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1'
+
+### Step 6: See what your Book objects look like in Fedora and Solr
+
+If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see what it looks like in fedora.  Note especially that the xml datastream has been ingested [[http://localhost:8983/fedora/objects/changeme:1/datastreams/descMetadata/content]]
 
 Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  However at this point, the title and author have not been stored in solr.  We should modify our BookMetadata datastream to provide those instructions.
+
 
 Reopen `app/models/datastream/book_metadata.rb` and change the terminology section to look like this:
 
