@@ -25,7 +25,7 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Run the Blacklight generator]]
 1. [[Lesson: Run the Hydra-Head generator]]
 1. [[Lesson: Start Jetty]]
-1. [[Lesson: Examine the Catalog Controller]]
+1. [[Lesson: Turn Off Access Controls]]
 1. [[Lesson: Build a Book Model]]
 1. [[Lesson: Start Application & Search for Results]]
 1. [[Lesson: Build Page Model]]
