@@ -4,6 +4,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 # Goals
 * Install a copy of hydra-jetty, which includes pre-configured copies of Fedora and Solr
 
+# Explanation
 In order to use blacklight and hydra-head, you need an installation of Solr.  Additionally, hydra-head requires a copy of the Fedora repository.  We have created a package called hydra-jetty, which provides both of these within a Jetty Java application server.
 
 # Steps
