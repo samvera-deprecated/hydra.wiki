@@ -3,6 +3,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
 * Add the Hydra dependencies to your application
+* Use bundler to install and track dependencies
 
 # Explanation 
 
@@ -21,8 +22,6 @@ gem 'jettywrapper'
 This declares our application to have a dependency on ```blacklight``` and on the 6.0.0.pre7 version of hydra-head.
 
 Now we save the file and install the dependencies by running ```bundle install```
-
-# Explanation
 
 # Next Step
 Go on to [[Lesson: Run the Blacklight generator]] or return to the [[Dive into Hydra]] page.
