@@ -8,35 +8,47 @@ _Please update this wiki to reflect any other versions that have been tested._
 In order to use blacklight and hydra-head, you need an installation of Solr.  Additionally, hydra-head requires a copy of the Fedora repository.  We have created a package called hydra-jetty, which provides both of these within a Jetty Java application server.
 
 # Steps
-Install the hydra-jetty package by running:
+
+
+### Step 1: Install the hydra-jetty package 
+
+Use the hydra:jetty generator to install the hydra-jetty package by running:
 
 ```bash
-$> git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
+$> rails g hydra:jetty
 ```
 
-This can be very slow (over 100Mb of download). So if you've got the hydra-jetty distribution already on a disk, you can instead type something like the following.  You'll have to put in the absolute path to hydra-jetty on your own machine.
+This generator is provided by the jettywrapper gem.
 
-```bash
-$> git submodule add /Users/justin/hydra-jetty jetty
-```
+This can be very slow (over 100Mb of download).  When it's done you'll see the directory named ```jetty``` has been created. If you run '''git status''' you will see 
 
-This will take a few moments.  When it's done you'll see the directory named ```jetty``` has been created.  We will ```cd jetty``` and then type ```git checkout new-solr-schema``` if it worked you should see:
+'''
+# On branch master
+# Untracked files:
+#   (use "git add <file>..." to include in what will be committed)
+#
+#	jetty/
+'''
+
+### Step 2: Make git ignore the jetty directory
+
+We want git to ignore the jetty directory for the same reasons that we don't check our development databases into git -- because it's big and bulky and you don't actually need other developers to have exact copies of your jetty as long as they have all the other code. 
+
+We do that by editing ```.gitignore``` and adding the something like this:
 
 ```text
-Branch new-solr-schema set up to track remote branch new-solr-schema from origin.
-Switched to a new branch 'new-solr-schema'
+# Ignore jetty directory
+/jetty
+
 ```
 
-Then we'll ```cd ..``` back into the project directory.
+Now commit this change
 
-We should tell git to ignore any files added into the jetty directory. We do that by editing ```.gitmodules``` and adding the line ```  ignore = dirty```.  It should look like this:
+'''
+git add .gitignore
+git commit -m"ignoring jetty directory"
+'''
 
-```text
-[submodule "jetty"]
-    path = jetty
-    url = /Users/justin/workspace/hydra-jetty
-    ignore = dirty
-```
 
 # Next Step
 Go on to [[Lesson: Add the Hydra Dependencies]] or return to the [[Dive into Hydra]] page.

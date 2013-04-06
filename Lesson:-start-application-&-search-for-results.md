@@ -32,26 +32,11 @@ $> rm public/index.html
 ```
 Then reload the page at [[http://localhost:3000/]].  
 
-### Step 4: Tell Blacklight what fields to use in queries
+### Step 4: Run a Search
 
-Now that you've removed the default "Welcome" page and reloaded the page in your browser, you should see something that looks like a default Blacklight install.  If you search for 'Anna' however, you don't see any results, even though we created a Book called "Anna Karenina" and indexed it in Solr in the last lesson.  The reason why we're not getting any hits is because we haven't told Blacklight which fields to search in.  Let's fix that by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 18) to this:
+Now that you've removed the default "Welcome" page and reloaded the page in your browser, you should see something that looks like a default Blacklight install.  If you enter a search query you don't see any results because we haven't created any objects yet -- your Solr index is empty.
 
-```ruby
-    config.default_solr_params = { 
-      :qf => 'title_tesim author_tesim',
-      :qt => 'search',
-      :rows => 10 
-    }
-```
-
-Save the file, and refresh your web browser. You should now see a result for "Anna Karenina" when you search for "Anna"
-
-**Tip:** When you make changes like this, you *don't* need to restart the Rails server.  This is because in development mode (which is the default environment for the Rails server), the Rails server reloads any files in app/models, app/controllers, app/views, etc. for every request it receives from a browser.  This makes the server slower, but it makes life much smoother when you're actively developing and making changes.
-
-### Step 5: Stop the Rails server
-
-Whenever you want to stop or restart the Rails server, simply enter ''Ctrl-C'' in the terminal window where the server is running.  This will shutdown the server.
-
+In the next step we will create a Book object that will then show up in your search results.
 
 # Next Step
-Go on to [[Lesson: Define Relationships Between Objects]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Build a Book Model]] or return to the [[Dive into Hydra]] page.

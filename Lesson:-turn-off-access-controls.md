@@ -34,4 +34,4 @@ Then, save the file.
 
 
 # Next Step
-Go on to [[Lesson: Build a Book Model]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.

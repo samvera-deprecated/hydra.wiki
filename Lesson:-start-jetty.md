@@ -34,14 +34,47 @@ jetty started at PID 8315
 
 hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
 
-### Step 2: Stop Jetty
+If Fedora, Solr, or jetty itself are not starting, you'll want to look at the jettywrapper log to diagnose.
+
+### Step 2: Look at the jettywrapper log
+
+The jetty:start rake task runs jetty as a background job, so jetty's logs won't appear in your terminal.  Instead they're written to the file '''jetty/jettywrapper.log'''.  If you look at the output from running the jetty:start task, you'll see that one line gives you the full path to the file, for example:
+
+'''
+Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
+'''
+
+You can open this log file with any text editor or log reader.
+
+'''bash
+vi jetty/jettywrapper.log
+'''
+
+### Step 3: Monitor the jettywrapper log
+
+
+**Tip:** if jetty is taking a long time to start, you can watch its output using the tail command with the path to your jettywrapper.log.  For example:
+
+'''bash
+tail -f jetty/jettywrapper.log
+'''
+
+As Jetty, Fedora, and Solr start you will see more info being written to the log file. When jetty is ready, it will write one final line to the log and then wait for requests to come in from a browser.  The line will look like
+
+'''
+2013-04-06 11:59:59.473:INFO::Started SocketConnector@0.0.0.0:8983
+'''
+
+At that point you will be able to open jetty at [[http://localhost:8983]] or, as the line in the log implies, [[http://0.0.0.0:8983]]
+
+### Step 4: Stop Jetty
 You might have guessed this one.  In order to stop jetty, at the project root, type
 
 ```bash
 $> rake jetty:stop
 ```
 
-### Step 3: Start Jetty again
+### Step 5: Start Jetty again
 Before proceeding to the next step, make sure jetty is running.  If you're not sure whether it's running, go to http://localhost:8983.  If jetty is running a page will load.  If jetty is not running no page will load.
 
 If it's not running, just use the jetty:start rake task again.
