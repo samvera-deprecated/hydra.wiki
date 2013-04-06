@@ -3,7 +3,8 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
 * Start and Stop a local "development" copy of the application
-* Tell Blacklight which fields to use in searches
+* Remove the default Welcome page provided by Rails
+* Run a Search in Blacklight through your browser
 
 # Steps
 
