@@ -22,13 +22,13 @@ This generator is provided by the jettywrapper gem.
 
 This can be very slow (over 100Mb of download).  When it's done you'll see the directory named ```jetty``` has been created. If you run '''git status''' you will see 
 
-'''
+```text
 # On branch master
 # Untracked files:
 #   (use "git add <file>..." to include in what will be committed)
 #
 #	jetty/
-'''
+```
 
 ### Step 2: Make git ignore the jetty directory
 
