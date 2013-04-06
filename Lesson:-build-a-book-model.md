@@ -125,9 +125,27 @@ If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see wh
 
 Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  However at this point, the title and author have not been stored in solr.  We should modify our BookMetadata datastream to provide those instructions.
 
-### Step 7: Change how your Book metadata are indexed into Solr
+### Step 7: See how your Book metadata are indexed into Solr
 
-Reopen `app/models/datastream/book_metadata.rb` and change the terminology section to look like this:
+
+The to_solr method is what generates the solr document for your objects and their datastreams.  To see the full solr document for the book we created, call
+
+```text
+b.to_solr
+```
+
+To see just the part of the solr document that comes from the descMetadata datastream (which has our book title and author), call
+
+```text
+b.descMetadata.to_solr
+ => {} 
+```
+
+As you can see, the descMetadata datastream is returning an empty Hash, meaning that it isn't indexing the author and title values.
+
+### Step 8: Change how your Book metadata are indexed into Solr
+
+To make the BookMetadata Terminology index the author and title fields, you need to reopen `app/models/datastream/book_metadata.rb` and change the terminology section to look like this:
 
 ```ruby
   set_terminology do |t|
@@ -137,8 +155,6 @@ Reopen `app/models/datastream/book_metadata.rb` and change the terminology secti
   end
 ```
 
-### Step 8: Re-index an object in Solr
-
 **Note:** Because we have made changes to our Ruby code that we want to use, we need to restart the Rails console so that it will reload all of the code, including our latest changes.
 
 Now, **restart the rails console** and we can load the object we previously created:
@@ -147,6 +163,17 @@ Now, **restart the rails console** and we can load the object we previously crea
 b = Book.find('changeme:1')
  => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
 ```
+
+Check and see that to_solr includes the title and author fields.
+
+```text
+b.descMetadata.to_solr
+ => {"fields_title_tesim"=>["Anna Karenina"], "fields_0_title_tesim"=>["Anna Karenina"], "fields_author_tesim"=>["Tolstoy, Leo"], "fields_0_author_tesim"=>["Tolstoy, Leo"], "title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]} 
+```
+These field names probably look a little strange, but for now just focus on the fact that calling to_solr on the datastream returns a solr document with fields named "title_tesim" and "author_tesim" that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in the next Lesson.
+
+
+### Step 9: Re-index an object in Solr
 
 Now we'll call the ```update_index``` method, which republishes the Solr document using the changes we've made.
 
@@ -178,7 +205,7 @@ If you refresh the document result from solr you should see that these fields ha
 </arr>
 ```
 
-### Step 9: Commit your changes
+### Step 10: Commit your changes
 
 Now that we've got our model working, it's a great time to commit to git:
 
