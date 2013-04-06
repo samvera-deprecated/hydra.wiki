@@ -141,7 +141,7 @@ Reopen `app/models/datastream/book_metadata.rb` and change the terminology secti
 
 **Note:** Because we have made changes to our Ruby code that we want to use, we need to restart the Rails console so that it will reload all of the code, including our latest changes.
 
-Now, restart the rails console and we can load the object we previously created:
+Now, **restart the rails console** and we can load the object we previously created:
 
 ```text
 b = Book.find('changeme:1')
