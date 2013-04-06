@@ -1,4 +1,4 @@
-This lesson is known to work with hydra-head version 6.0.0.rc4.   
+This lesson is known to work with hydra-head version 6.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
@@ -15,11 +15,11 @@ Open up ```Gemfile``` in your editor.   We're going to add the following lines:
 
 ```ruby
 gem 'blacklight'
-gem 'hydra-head', '6.0.0.rc4'
+gem 'hydra-head', '6.0.0'
 gem 'jettywrapper'
 ```
 
-This declares our application to have a dependency on ```blacklight``` and on the 6.0.0.pre7 version of hydra-head.
+This declares our application to have a dependency on ```blacklight``` and on the 6.0.0 release version of hydra-head.
 
 **LINUX ONLY** find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :ruby``` and uncomment that line.  This allows your system to identify the appropriate java runtime.
 
