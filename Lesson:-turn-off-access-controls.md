@@ -11,7 +11,7 @@ One of the main features that Hydra adds to Blacklight is the ability to control
 
 ### Step 1: Comment out the lines that enforce access controls in Blacklight's CatalogController
 
-If you open ```app/controllers/catalog_controller.rb``` and look at lines 11-13 you should see this:
+If you open ```app/controllers/catalog_controller.rb``` and look at the code near lines 8-12 you should see this:
 ```ruby
   # These before_filters apply the hydra access controls
   before_filter :enforce_show_permissions, :only=>:show
@@ -19,7 +19,7 @@ If you open ```app/controllers/catalog_controller.rb``` and look at lines 11-13 
   CatalogController.solr_search_params_logic += [:add_access_controls_to_solr_params]
 ```
 
-This code tells blacklight to enforce access controls on the search and result view pages.  For the time being we will turn this off by commenting out lines 12 and 14 so that it looks like this:
+This code tells blacklight to enforce access controls on the search and result view pages.  For the time being we will turn this off by commenting out two lines so that it looks like this:
 
 ```ruby
   # These before_filters apply the hydra access controls
