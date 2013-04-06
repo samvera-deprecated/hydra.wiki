@@ -170,7 +170,7 @@ Check and see that to_solr includes the title and author fields.
 b.descMetadata.to_solr
  => {"fields_title_tesim"=>["Anna Karenina"], "fields_0_title_tesim"=>["Anna Karenina"], "fields_author_tesim"=>["Tolstoy, Leo"], "fields_0_author_tesim"=>["Tolstoy, Leo"], "title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]} 
 ```
-These field names probably look a little strange, but for now just focus on the fact that calling to_solr on the datastream returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in the next Lesson.
+These field names probably look a little strange, but for now just focus on the fact that calling to_solr on the datastream returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
 
 ### Step 9: Re-index an object in Solr
