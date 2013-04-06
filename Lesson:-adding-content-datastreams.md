@@ -1,4 +1,4 @@
-This lesson is known to work with hydra-head version 6.0.0.rc4.   
+This lesson is known to work with hydra-head version 6.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
@@ -15,7 +15,7 @@ In this case, we'll add a file datastream where we can store a pdf of a page.
 
 ### Step 1: Add a "pageContent" file datastream to the Page model
 
-In our Page model, we'll add the following line underneath our descMetadata datastream:
+In our Page model ```app/models/page.rb```, we'll add the following line underneath our descMetadata datastream:
 
 ```ruby
 has_file_datastream :name => "pageContent", :type=>ActiveFedora::Datastream
