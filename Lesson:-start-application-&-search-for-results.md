@@ -54,4 +54,4 @@ Whenever you want to stop or restart the Rails server, simply enter ''Ctrl-C'' i
 
 
 # Next Step
-Go on to [[Lesson: Build Page Model]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Define Relationships Between Objects]] or return to the [[Dive into Hydra]] page.
