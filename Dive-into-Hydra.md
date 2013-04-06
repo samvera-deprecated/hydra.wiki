@@ -1,5 +1,5 @@
 This tutorial is known to work with hydra-head _version 6.0.0_.   
-Please update this wiki to reflect any other versions that have been tested.
+_Please update this wiki to reflect any other versions that have been tested._
 
 # System Requirements
 Your system should have the following installed before beginning the walkthrough
