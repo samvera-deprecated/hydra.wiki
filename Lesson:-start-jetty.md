@@ -20,7 +20,7 @@ $> rake jetty:start
 
 You should see output like this:
 
-```
+```text
 Initializing jettywrapper
 Starting jetty with these values: 
 jetty_home: /Users/justin/hydra-demo/jetty
@@ -38,32 +38,32 @@ If Fedora, Solr, or jetty itself are not starting, you'll want to look at the je
 
 ### Step 2: Look at the jettywrapper log
 
-The jetty:start rake task runs jetty as a background job, so jetty's logs won't appear in your terminal.  Instead they're written to the file '''jetty/jettywrapper.log'''.  If you look at the output from running the jetty:start task, you'll see that one line gives you the full path to the file, for example:
+The jetty:start rake task runs jetty as a background job, so jetty's logs won't appear in your terminal.  Instead they're written to the file ```jetty/jettywrapper.log```.  If you look at the output from running the jetty:start task, you'll see that one line gives you the full path to the file, for example:
 
-'''
+```text
 Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
-'''
+```
 
 You can open this log file with any text editor or log reader.
 
-'''bash
-vi jetty/jettywrapper.log
-'''
+```bash
+$> vi jetty/jettywrapper.log
+```
 
 ### Step 3: Monitor the jettywrapper log
 
 
 **Tip:** if jetty is taking a long time to start, you can watch its output using the tail command with the path to your jettywrapper.log.  For example:
 
-'''bash
-tail -f jetty/jettywrapper.log
-'''
+```bash
+$> tail -f jetty/jettywrapper.log
+```
 
 As Jetty, Fedora, and Solr start you will see more info being written to the log file. When jetty is ready, it will write one final line to the log and then wait for requests to come in from a browser.  The line will look like
 
-'''
+```text
 2013-04-06 11:59:59.473:INFO::Started SocketConnector@0.0.0.0:8983
-'''
+```
 
 At that point you will be able to open jetty at [[http://localhost:8983]] or, as the line in the log implies, [[http://0.0.0.0:8983]]
 
