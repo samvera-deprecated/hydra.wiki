@@ -102,7 +102,22 @@ b = Book.create(title: 'Anna Karenina', author: 'Tolstoy, Leo')
  => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
 ```
 
-We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1'
+We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1'.  The because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
+
+
+```text
+b.descMetadata
+ => #<Datastream::BookMetadata @pid="changeme:1" @dsid="descMetadata" @controlGroup="M" changed="false" @mimeType="text/xml" > 
+b.title
+ => ["Anna Karenina"] 
+b.author
+ => ["Tolstoy, Leo"] 
+b.descMetadata.title
+ => ["Anna Karenina"] 
+b.descMetadata.author
+ => ["Tolstoy, Leo"] 
+```
+
 
 ### Step 6: See what your Book objects look like in Fedora and Solr
 
