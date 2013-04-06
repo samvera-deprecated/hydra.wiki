@@ -84,4 +84,4 @@ $> rake jetty:start
 ```
 
 # Next Step
-Go on to [[Lesson: Turn Off Access Controls]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Start the Application & Search for Results]] or return to the [[Dive into Hydra]] page.
