@@ -1,4 +1,4 @@
-This tutorial is known to work with hydra-head _version 6.0.0.rc4_.   
+This tutorial is known to work with hydra-head _version 6.0.0.   
 Please update this wiki to reflect any other versions that have been tested.
 
 # System Requirements
