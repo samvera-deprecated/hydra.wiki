@@ -34,4 +34,4 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Adding Content Datastreams]]
 
 ## Bonus
-1. [[Lesson: Set up your Hydra Head to use RSpec]]
+1. [[Lesson: Set up your Rails Application to use RSpec]
