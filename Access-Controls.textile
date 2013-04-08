@@ -98,9 +98,7 @@ h2. How you can use Alternative Field Names in Solr to Enforce Permissions
 
 h3. The Access Controls Evaluation helpers
 
-In your controllers and views you can test whether the current user has read or edit permissions on the current document by calling {reader?} or {editor?}
-
-To test another type of permission, you can use {test_permission?}
+In your controllers and views you can test whether the current user has read or edit permissions on the current document by calling ```can? :edit, @document``` or ```can? :read, @pid``` 
 
 h2. Assigning "Public" permissions
 
