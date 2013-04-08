@@ -1,13 +1,15 @@
-
 # Goals
 
+* Set up a Rails application to use RSpec
+
 # Explanation
+We strongly recommend building a habit of using Test Driven Development.  Most people using Hydra use RSpec for Test Driven Development.  Also, RSpec tests are required with any contributions to any of the core Hydra gems.  Here's how to set up your Rails application to use RSpec for testing.
 
 # Steps
 
 ### Step 1: Install the rspec and rspec-rails gems
 
-In your Gemfile
+In your Gemfile add these lines
 ```ruby
 group :development, :test do
   gem "rspec"
