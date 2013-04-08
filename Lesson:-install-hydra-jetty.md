@@ -44,10 +44,10 @@ We do that by editing ```.gitignore``` and adding the something like this:
 
 Now commit this change
 
-'''
+```
 git add .gitignore
 git commit -m"ignoring jetty directory"
-'''
+```
 
 
 # Next Step
