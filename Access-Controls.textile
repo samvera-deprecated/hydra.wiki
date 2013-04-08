@@ -1,14 +1,10 @@
 h1. Access Controls in Hydra
 
-This document is incomplete; please contribute if you can.
+This document is incomplete; please contribute if you can. (Tested with hydra-head 6.0.0 on 2013-04-08 by @jcoyne)
 
 Developer questions can also be directed to the "hydra-tech list":http://groups.google.com/group/hydra-tech or the freenode #projecthydra IRC channel.
 
 See also "hydra-access-controls README":https://github.com/projecthydra/hydra-head/tree/master/hydra-access-controls.
-
-h2. Some old page content (from Duraspace wiki) 
-
-(this section needs to be vetted / revised / expanded!  (2012-04-13) )
 
 h3. Custom Models & RightsMetadata
 
