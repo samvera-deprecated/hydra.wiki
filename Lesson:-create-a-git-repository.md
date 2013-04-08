@@ -32,4 +32,4 @@ $> git commit -m "Initial rails application"
 ```
 
 # Next Step
-Go on to [[Lesson: Install hydra-jetty]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Add the Hydra Dependencies]] or return to the [[Dive into Hydra]] page.
