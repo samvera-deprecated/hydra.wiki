@@ -33,5 +33,5 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Define Relationships Between Objects]]
 1. [[Lesson: Adding Content Datastreams]]
 
-Bonus
+## Bonus
 1. [[Lesson: Set up your Hydra Head to use RSpec]]
