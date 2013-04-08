@@ -51,4 +51,4 @@ git commit -m"ignoring jetty directory"
 
 
 # Next Step
-Go on to [[Lesson: Add the Hydra Dependencies]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Start Jetty]] or return to the [[Dive into Hydra]] page.
