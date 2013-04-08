@@ -25,4 +25,4 @@ $> git commit -m "Ran blacklight and hydra-head generators"
 ```
 
 # Next Step
-Go on to [[Lesson: Start Jetty]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Install hydra-jetty]] or return to the [[Dive into Hydra]] page.
