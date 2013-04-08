@@ -21,8 +21,6 @@ gem 'jettywrapper'
 
 This declares our application to have a dependency on the 6.0.0 release version of hydra and it tells your application to explicitly require blacklight (which otherwise is automatically installed by hydra)
 
-**LINUX ONLY** find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :ruby``` and uncomment that line.  This allows your system to identify the appropriate java runtime.
-
 Now we save the file and install the dependencies by running ```bundle install```
 
 # Next Step
