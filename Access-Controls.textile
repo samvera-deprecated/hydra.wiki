@@ -12,7 +12,7 @@ If you are using your own custom models, you need to make sure to use the hydra 
 
 <pre>
 class MyModel < ActiveFedora::Base
-  has_metadata :name => "rightsMetadata", :type => Hydra::Datastream::RightsMetadata
+  has_metadata "rightsMetadata", type: Hydra::Datastream::RightsMetadata
   # to use Hydra methods to manage rightsMetadata:
   include Hydra::ModelMixins::RightsMetadata
 end
@@ -63,12 +63,13 @@ This check ensures that the rightsMetadata from your objects is being indexed co
 
 start the rails console:  ```rails console``` and enter this:
 ```
-class Article < ActiveFedora::Base
+class MyModel < ActiveFedora::Base
+  has_metadata "rightsMetadata", type: Hydra::Datastream::RightsMetadata
+  # to use Hydra methods to manage rightsMetadata:
   include Hydra::ModelMixins::RightsMetadata
-  has_metadata 'rightsMetadata', :type => Hydra::Datastream::RightsMetadata
 end
 
-a = Article.new(pid: 'test:1')
+a = MyModel.new(pid: 'test:1')
 a.read_groups = ['public']
 a.save!
 
