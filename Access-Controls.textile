@@ -72,6 +72,7 @@ end
 a = MyModel.new(pid: 'test:1')
 a.read_groups = ['public']
 a.save!
+```
 
 Now examine the xml returned from this url:
 
