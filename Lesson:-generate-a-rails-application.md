@@ -32,7 +32,7 @@ README.rdoc	config		doc		public		tmp
 
 **LINUX ONLY** find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :ruby``` and uncomment that line.  This allows your system to identify the appropriate javascript runtime.
 
-Now we save the Gemfile and install the dependencies by running ```bundle install```
+Now save the Gemfile and run ```bundle install```. bundler will update your dependencies to reflect the change in your Gemfile.
 
 # Next Step
 Go on to [[Lesson: Create a git Repository]] or return to the [[Dive into Hydra]] page.
