@@ -34,7 +34,7 @@ h4. Modifying solr field names for enforcement
 Hydra uses its own set of default solr field names to track rights-related metadata in solr.  If you want to use your own field names, you can change them in your Hydra config.  You will also have to modify the permissions response handler in your solrconfig.xml to return those fields.
 
 # config/initializers/hydra_config.rb
-```
+```ruby
   Hydra.configure(:shared) do |config|
     # ... other stuff ...
     indexer = Solrizer::Descriptor.new(:string, :stored, :indexed, :multivalued)
@@ -62,7 +62,7 @@ h3. Solr Index Sanity Check
 This check ensures that the rightsMetadata from your objects is being indexed correctly.
 
 start the rails console:  ```rails console``` and enter this:
-```
+```ruby
 class MyModel < ActiveFedora::Base
   has_metadata "rightsMetadata", type: Hydra::Datastream::RightsMetadata
   # to use Hydra methods to manage rightsMetadata:
