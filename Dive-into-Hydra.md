@@ -32,3 +32,6 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Make Blacklight Return Search Results]]
 1. [[Lesson: Define Relationships Between Objects]]
 1. [[Lesson: Adding Content Datastreams]]
+
+Bonus
+1. [[Lesson: Set up your Hydra Head to use RSpec]]
