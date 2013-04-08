@@ -102,7 +102,7 @@ b = Book.create(title: 'Anna Karenina', author: 'Tolstoy, Leo')
  => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
 ```
 
-We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1'.  The because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
+We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1'.  Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
 
 
 ```text
