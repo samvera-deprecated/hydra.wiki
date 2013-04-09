@@ -210,6 +210,10 @@ If you refresh the document result from solr you should see that these fields ha
 </arr>
 ```
 
+#### Why doesn't the Book show up in Blacklight?
+
+Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in the next 2 lessons.
+
 ### Step 10: Commit your changes
 
 Now that we've got our model working, it's a great time to commit to git:
