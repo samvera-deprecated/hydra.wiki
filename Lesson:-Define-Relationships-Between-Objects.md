@@ -79,8 +79,16 @@ b.pages
 
 **Note:** If you don't know what RDF is and don't care to know, you can skip this step.
 
-```
+Let's look at the RDF that active-fedora uses to represent these relationships.  This metadata is written into the RELS-EXT datastream of your objects.  To see that content, either output it on the command line like this:
+
+```text
 puts p.datastreams["RELS-EXT"].to_rels_ext
+```
+Alternatively, look at the datastream in your browser at [http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content](http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content)  *You might need to change the pid if your page's pid isn't changeme:2
+
+Either way, you should see RDF that looks like this:
+
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="info:fedora/fedora-system:def/model#" xmlns:ns1="info:fedora/fedora-system:def/relations-external#">
   <rdf:Description rdf:about="info:fedora/changeme:2">
@@ -88,10 +96,7 @@ puts p.datastreams["RELS-EXT"].to_rels_ext
     <ns1:isPartOf rdf:resource="info:fedora/changeme:1"/>
   </rdf:Description>
 </rdf:RDF>
- => nil 
 ```
-
-Alternatively, look at the datastream in your browser at http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content  (you might need to change the pid if your page's pid isn't changeme:2)
 
 As you can see, it is creating rdf assertions of `info:fedora/fedora-system:def/relations-external#isPartOf` `info:fedora/changeme:1` and `info:fedora/fedora-system:def/model#hasModel` `info:fedora/afmodel:Page`.  
 
