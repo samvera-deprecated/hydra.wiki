@@ -75,5 +75,37 @@ b.pages
  => [#<Page pid:"changeme:3", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]>] 
 ```
 
+### Step 5: Look at the RDF (if you want to)
+
+**Note:** If you don't know what RDF is and don't care to know, you can skip this step.
+
+```
+puts p.datastreams["RELS-EXT"].to_rels_ext
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="info:fedora/fedora-system:def/model#" xmlns:ns1="info:fedora/fedora-system:def/relations-external#">
+  <rdf:Description rdf:about="info:fedora/changeme:2">
+    <ns0:hasModel rdf:resource="info:fedora/afmodel:Page"/>
+    <ns1:isPartOf rdf:resource="info:fedora/changeme:1"/>
+  </rdf:Description>
+</rdf:RDF>
+ => nil 
+```
+
+Alternatively, look at the datastream in your browser at http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content  (you might need to change the pid if your page's pid isn't changeme:2)
+
+As you can see, it is creating rdf assertions of `info:fedora/fedora-system:def/relations-external#isPartOf` `info:fedora/changeme:1` and `info:fedora/fedora-system:def/model#hasModel` `info:fedora/afmodel:Page`.  
+
+The model assertion is created automatically based on the name of your ActiveFedora model (in this case, Page), but how did ActiveFedora know to use the predicate `info:fedora/fedora-system:def/relations-external#isPartOf` when your `belongs_to` specified a property called :is_part_of?
+
+In other words, how did we get from 
+
+```ruby
+belongs_to :book, :property=> :is_part_of
+```
+
+to ``info:fedora/fedora-system:def/relations-external#isPartOf`?
+
+The answer is that active-fedora has a config file that it uses to look up RDF predicates based on the property name you specify in your model.  By default, these predicates are read from the active-fedora gem, but you can override them by creating your own configuration in config/predicate_mappings.yml.  To see the default mappings, look at active-fedora's default [predicate mappings YAML file] (https://github.com/projecthydra/active_fedora/blob/master/config/predicate_mappings.yml) on github.
+
 # Next Step
 Go on to [[Lesson: Adding Content Datastreams]] or return to the [[Dive into Hydra]] page.
