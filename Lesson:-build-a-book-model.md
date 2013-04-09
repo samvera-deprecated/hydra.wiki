@@ -49,6 +49,8 @@ end
 
 This class extends from OmDatastream. OM is a gem that allows us to describe the format of an xml file and access properties. We are using OM by calling the `set_terminology` method.  The xml_template method tells OM how to create a new xml document for this class. 
 
+**Tip:** If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) Tutorial.
+
 ### Step 2: Start the Rails console
 
 Let's take a look at how this class works.  We'll start the rails console by typing 
@@ -219,3 +221,5 @@ $> git commit -m "Created a book model and a datastream"
 
 # Next Step
 Go on to[[Lesson: Turn Off Access Controls]] or return to the [[Dive into Hydra]] page.
+
+If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) Tutorial.
