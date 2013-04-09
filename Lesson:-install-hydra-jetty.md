@@ -20,6 +20,7 @@ $> rails g hydra:jetty
 
 This generator is provided by the jettywrapper gem.
 
+
 This can be very slow (over 100Mb of download).  When it's done you'll see the directory named ```jetty``` has been created. If you run '''git status''' you will see 
 
 ```text
@@ -29,6 +30,8 @@ This can be very slow (over 100Mb of download).  When it's done you'll see the d
 #
 #	jetty/
 ```
+
+**Windows Tip**:  Currently this rake task doesn't work on Windows (see [jettywrapper issue #10](https://github.com/projecthydra/hydra-jetty/issues/10) for status).  Workaround: Download https://github.com/projecthydra/hydra-jetty/archive/new-solr-schema.zip, unpack it, and move the unpacked 'jetty' directory to the root of your application.
 
 ### Step 2: Make git ignore the jetty directory
 
