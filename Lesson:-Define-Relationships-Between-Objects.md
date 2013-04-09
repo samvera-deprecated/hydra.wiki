@@ -84,7 +84,7 @@ Let's look at the RDF that active-fedora uses to represent these relationships. 
 ```text
 puts p.datastreams["RELS-EXT"].to_rels_ext
 ```
-Alternatively, look at the datastream in your browser at [http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content](http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content)  *You might need to change the pid if your page's pid isn't changeme:2
+Alternatively, look at the datastream in your browser at [http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content](http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content)  (You might need to change the pid in the URL if your page's pid isn't changeme:2)
 
 Either way, you should see RDF that looks like this:
 
