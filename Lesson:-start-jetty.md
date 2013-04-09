@@ -36,6 +36,12 @@ hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to s
 
 If Fedora, Solr, or jetty itself are not starting, you'll want to look at the jettywrapper log to diagnose.
 
+**Windows Tip:* This rake task is not currently working on Windows (see [jettywrapper issue #13](https://github.com/projecthydra/jettywrapper/issues/13) for status).  In the meantime, start jetty manually
+```
+cd jetty
+java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx256m -XX:MaxPermSize=128m -jar start.jar
+```
+
 ### Step 2: Look at the jettywrapper log
 
 The jetty:start rake task runs jetty as a background job, so jetty's logs won't appear in your terminal.  Instead they're written to the file ```jetty/jettywrapper.log```.  If you look at the output from running the jetty:start task, you'll see that one line gives you the full path to the file, for example:
