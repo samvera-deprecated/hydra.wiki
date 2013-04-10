@@ -1,3 +1,5 @@
+h1. This page is out of date. We no longer recommend installing hydra-jetty as a submodule.  Use the hydra:jetty generator instead.
+
 h3. Goal
 
 Restore a git submodule (such as hydra-jetty) to its pristine original state.  For example, this is a way to purge all of your local changes in the jetty directory, reverting it back to the original state.
