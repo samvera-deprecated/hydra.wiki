@@ -1,4 +1,4 @@
-h1. This page is out of date. We no longer recommend installing hydra-jetty as a submodule.  Use the hydra:jetty generator instead.
+h2. This page is out of date. We no longer recommend installing hydra-jetty as a submodule. With hydra 6.0+  Use the hydra:jetty generator instead.
 
 h3. Goal
 
