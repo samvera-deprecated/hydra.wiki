@@ -6,10 +6,10 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 
 ## Getting Started
 
+- **Tutorial:** [[Dive into Hydra]]
 - [Technical Framework and its Parts](https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts)
 - [[How to Get Started]]
 - [Hydra tutorial application](https://github.com/projecthydra/hydra-tutorial)
-- [[code4Lib walkthrough]]
 
 ## Documentation
 
