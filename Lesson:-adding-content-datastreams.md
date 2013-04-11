@@ -18,7 +18,7 @@ In this case, we'll add a file datastream where we can store a pdf of a page.
 In our Page model ```app/models/page.rb```, we'll add the following line underneath our descMetadata datastream:
 
 ```ruby
-has_file_datastream :name => "pageContent", :type=>ActiveFedora::Datastream
+has_file_datastream "pageContent"
 ```
 
 Now we have a datastream called "pageContent" that can hold any kind of file we wish to add to it.  
@@ -37,7 +37,7 @@ To add the file to one of our page objects, open up the console again:
 Now you're ready to add the file.  Choose a file on your computer that you want to add as the "pageContent".  In the lines below we're pretending that the path to the file is "/Users/adamw/Desktop/page1.pdf".  Replace that with the correct local path for the file you want to use.
 
 ```ruby
- > p.datastreams["pageContent"].content = File.new("/Users/adamw/Desktop/page1.pdf")
+ > p.pageContent.content = File.new("/Users/adamw/Desktop/page1.pdf")
  => #<File:/Users/adamw/Desktop/page1.pdf> 
  > p.save
  => true
