@@ -17,6 +17,8 @@ It is up to you to decide how the Hydra Head will look up group memberships for 
 * `public` refers to everyone, regardless of whether they are even logged into your application  
 * `registered` refers to anyone who is logged into the application -- if a user can log in, then "registered" is automatically added to their list of group memberships  
 
+To grant discover/read/edit access to these groups, simply add them to the list of groups with that type of permission.  For example, to allow anyone in the world to read and download a book object, you add "public" to the `read_access_groups`.  
+
 ## Where the information is Stored
 
 This information about which groups & users should be granted which types of access is all written to XML datastreams that use the Hydra rightsMetadata schema.  We will look at an example of this XMl in [[Lesson: Reading Hydra rightsMetadata XML]]
