@@ -9,6 +9,7 @@ This tutorial assumes that you have already gone through the lessons in the [[Di
 # Lessons
 
 ## Asserting Access Controls with Hydra RightsMetadata Datastreams
+1. [[Lesson: Quick overview of Access Controls in Hydra]]
 1. [[Lesson: Create a Model that can track rightsMetadata]]
 1. [[Lesson: Set permissions on an object]]
 	Discover, Read, Edit
