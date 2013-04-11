@@ -36,7 +36,7 @@ book.permissions = [{:name=>"bob1", :access=>"edit", :type=>'person'},
   {:name=>"group2", :access=>"discover", :type=>'group'}]
 ```
 
-### Step 5: Use the API methods to inspect the permissions
+### Step 3: Use the API methods to inspect the permissions
 
 Getting the whole array of permissions is a bit unwieldy.  Modifying it is unwieldy too.
 
@@ -62,7 +62,7 @@ book.discover_groups
  => ["group2"] 
 ```
 
-### Step 5: Use the API methods to modify permissions
+### Step 4: Use the API methods to modify permissions
 
 ```
 book.read_groups 
