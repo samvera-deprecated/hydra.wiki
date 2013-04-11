@@ -1,4 +1,3 @@
-
 # Goals
 
 # Prerequisites
@@ -23,5 +22,5 @@ This tutorial assumes that you have already gone through the lessons in the [[Di
 
 # Next Steps
 * Go back to the the [[Dive into Hydra]] tutorial
-* Send an email to the [hydra-tech mailing list](https://groups.google.com/forum/?fromgroups#!forum/hydra-tech) to day hello and let us know what you're using Hydra for.
+* Send an email to the [hydra-tech mailing list](https://groups.google.com/forum/?fromgroups#!forum/hydra-tech). Say hello and let us know what you're using Hydra for.
 * Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)
