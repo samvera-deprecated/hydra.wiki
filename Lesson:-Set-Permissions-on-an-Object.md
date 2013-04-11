@@ -24,12 +24,21 @@ book.permissions
 ### Step 2: Grant a variety of permissions all at once
 
 ```text
-book.permissions = [{:name=>"bob1", :access=>"edit", :type=>'person'}, {:name=>"sally2", :access=>"edit", :type=>'person'},
-             {:name=>"group1", :access=>"read", :type=>'group'}, {:name=>"group2", :access=>"discover", :type=>'group'}]
- => [{:name=>"bob1", :access=>"edit", :type=>"person"}, {:name=>"sally2", :access=>"edit", :type=>"person"}, {:name=>"group1", :access=>"read", :type=>"group"}, {:name=>"group2", :access=>"discover", :type=>"group"}] 
+book.permissions = [{:name=>"bob1", :access=>"edit", :type=>'person'}, 
+  {:name=>"sally2", :access=>"edit", :type=>'person'}, {:name=>"group1", :access=>"read", :type=>'group'}, 
+  {:name=>"group2", :access=>"discover", :type=>'group'}]
 ```
 
 ### Step 5: Use the API methods to inspect the permissions
+
+Getting the whole array of permissions is a bit unwieldy.
+
+```text
+book.permissions
+=> [{:name=>"bob1", :access=>"edit", :type=>"person"}, {:name=>"sally2", :access=>"edit", :type=>"person"}, {:name=>"group1", :access=>"read", :type=>"group"}, {:name=>"group2", :access=>"discover", :type=>"group"}] 
+```
+
+To get around this, Hydra provides some methods that let you get directly at the juicy bits.
 
 ```text
 book.edit_users 
