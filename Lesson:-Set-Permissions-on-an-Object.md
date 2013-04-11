@@ -23,6 +23,13 @@ book.permissions
 
 ### Step 2: Grant a variety of permissions all at once
 
+Permissions are basically tracked as an array of Hashes that each specifies 
+* `:name` - the user id or group id
+* `:access` - the access type (usually `discover`, `read` or `edit`)
+* `:type` - either `group` or `person`
+
+One way to set these is to manually modify the whole array all at once.
+
 ```text
 book.permissions = [{:name=>"bob1", :access=>"edit", :type=>'person'}, 
   {:name=>"sally2", :access=>"edit", :type=>'person'}, {:name=>"group1", :access=>"read", :type=>'group'}, 
@@ -31,7 +38,7 @@ book.permissions = [{:name=>"bob1", :access=>"edit", :type=>'person'},
 
 ### Step 5: Use the API methods to inspect the permissions
 
-Getting the whole array of permissions is a bit unwieldy.
+Getting the whole array of permissions is a bit unwieldy.  Modifying it is unwieldy too.
 
 ```text
 book.permissions
