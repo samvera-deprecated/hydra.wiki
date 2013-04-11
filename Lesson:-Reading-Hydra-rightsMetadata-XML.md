@@ -79,9 +79,9 @@ If we remove the nodes that aren't relevant to this lesson, the XML looks like t
 </rightsMetadata>
 ```
 
-As you can see, group ids are put into <group> nodes and user ids are put into `<person>` nodes.  The type of access being granted is decided by the @type attribute on the `<access>` nodes.
+As you can see, group ids are put into `<group>` nodes and user ids are put into `<person>` nodes.  The type of access being granted is decided by the @type attribute on the `<access>` nodes.
 
-The intermediary <machine> node is meant to allow you to insert human-readable information into the 'access/human' node while inserting the machine-readable assertions into 'access/machine' node.
+The intermediary `<machine>` node is meant to allow you to insert human-readable information into the 'access/human' node while inserting the machine-readable assertions into 'access/machine' node.
 
 # Next Step
 Go on to [[Lesson: Indexing Hydra Rights Metadata into Solr]] or return to the [[Access Controls with Hydra]] tutorial.
