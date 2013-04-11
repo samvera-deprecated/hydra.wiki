@@ -12,8 +12,6 @@ This tutorial assumes that you have already gone through the lessons in the [[Di
 1. [[Lesson: Quick overview of Access Controls in Hydra]]
 1. [[Lesson: Create a Model that can track rightsMetadata]]
 1. [[Lesson: Set permissions on an object]]
-1. [[Lesson: Grant permissions for logged-in users]]
-1. [[Lesson: Grant permissions for anonymous public users]]
 1. [[Lesson: Reading Hydra rightsMetadata XML]]
 1. [[Lesson: Indexing Hydra Rights Metadata into Solr]]
 
