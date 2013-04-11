@@ -3,8 +3,8 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 # System Requirements
 Your system should have the following installed before beginning the walkthrough
-+ Ruby 1.9.3
-+ Rails  ~>3.2.9
++ Ruby 1.9.3 or 2.0.0
++ Rails  ~>3.2.13
 + Java runtime >= 6.0 
 
 # Goals
