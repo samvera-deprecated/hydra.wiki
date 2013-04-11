@@ -69,6 +69,8 @@ book.read_groups
  => ["group1"] 
 book.read_groups = ["group3", "group4", "group5"]
  => ["group3", "group4", "group5"]
+book.read_users = ["user3"]
+ => ["user3"]
 ```
 
 Notice that this _removes_ any group that was not in the array you provided.  In other words, it is _replacing_ the previous list of groups with a new definitive list.  
