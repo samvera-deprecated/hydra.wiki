@@ -35,3 +35,7 @@ Your system should have the following installed before beginning the walkthrough
 
 ## Bonus
 1. [[Lesson: Set up your Rails Application to use RSpec]]
+
+# Next Steps
+Say hello on the [hydra-tech mailing list](https://groups.google.com/forum/?fromgroups#!forum/hydra-tech) and let us know what you're using Hydra for.  
+Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)
