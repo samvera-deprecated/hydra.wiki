@@ -88,7 +88,7 @@ book.read_groups
 book.set_read_groups( ["group8"], [])
  => {}
 book.read_groups
- => ["group3", "group4", "group5"]
+ => ["group3", "group4", "group5", "group8"]
 ```
 
 In this example, groups 4, 5 and 8 are all eligible while group 3 is not, so group3 is left alone while all the others get wiped out because they're not in the list of groups being granted read access.
