@@ -27,12 +27,12 @@ RoleMapper.roles("archivist1@example.com")
 
 Why does RoleMapper return three roles for that email address?  Because it's listed in the config files that the default RoleMapper loads role information from.
 
-### Step: Look at the `role_mapper` YAML files
+### Step: Look at the `role_map` YAML files
 
 The Hydra RoleMapper is designed to be overridden.  It provides the one spot in your code that has to be overridden in order to make your Hydra Head retrieve user role info from the source of your choice (ie. an LDAP server, Shibboleth, etc.).  For cases where you have not (yet) overridden it, the default RoleMapper simply looks in YAML files in your application's `config` directory to figure out which users belong to which groups.
 
 Open up `config/role_map_development.yml`. The contents should look like this
-```ruby
+```text
 uva-only:
   - uva-only
 archivist:
