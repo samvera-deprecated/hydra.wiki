@@ -31,8 +31,8 @@ end
 
 If you create your own AdminPolicy class (subclassing Hydra::AdminPolicy), configure Hydra to use it instead of the default:
 
-# config/initializers/hydra_config.rb
 ```ruby
+# config/initializers/hydra_config.rb
   Hydra.configure(:shared) do |config|
     # ... other stuff ...
     config[:permissions][:policy_class] = AdminPolicy # replace with your APO class name
@@ -43,8 +43,8 @@ h4. Modifying solr field names for enforcement
 
 Hydra uses its own set of default solr field names to track rights-related metadata in solr.  If you want to use your own field names, you can change them in your Hydra config.  You will also have to modify the permissions response handler in your solrconfig.xml to return those fields.
 
-# config/initializers/hydra_config.rb
 ```ruby
+# config/initializers/hydra_config.rb
   Hydra.configure(:shared) do |config|
     # ... other stuff ...
     indexer = Solrizer::Descriptor.new(:string, :stored, :indexed, :multivalued)
