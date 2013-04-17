@@ -201,4 +201,4 @@ book.save
 Rerun the search in your browser.  The book should be there.
 
 # Next Step
-Go on to [[Lesson: Use Hydra Access Controls and CanCan to decide whether to render a page]] or return to the [[Access Controls with Hydra]] tutorial.
+Go on to [[Lesson: Use Hydra Access Controls to Control Access to Blacklight Show Pages]] or return to the [[Access Controls with Hydra]] tutorial.
