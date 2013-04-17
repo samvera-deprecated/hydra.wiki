@@ -7,7 +7,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Grant permission for users and groups to have `discover` access to an object
 
 # Explanation
-In [[Lesson: Indexing Hydra Rights Metadata into Solr]] we saw that Hydra indexes your access permissions assertions into the solr document for each object.  This allows us to filter search results based on that information.  The way Hydra does this is by injecting query filters into the solr query specifying that it should only return documents that grant either `discover`, `read`, or `edit` permission to the currently logged in user or to any of the groups that the current user is a member of.
+In [[Lesson: Indexing Hydra Rights Metadata into Solr]] we saw that Hydra indexes your access permissions assertions into the solr document for each object.  This allows us to filter search results based on that information.  The way Hydra does this is by injecting filter queries into the solr query specifying that it should only return documents that grant either `discover`, `read`, or `edit` permission to the currently logged in user or to any of the groups that the current user is a member of.  
 
 The following steps will show you how this works.
 
@@ -15,7 +15,7 @@ The following steps will show you how this works.
 
 ### Step 1: Make sure you're not logged into the Hydra Tutorial application
 
-Make sure you're running a copy of the application that you built in the [[Dive into Hydra]] tutorial.  Remember that you need to have jetty running with `rake jetty:start` and the command to start the server is `rails server`.
+Make sure you're running a copy of the application that you built in the [[Dive into Hydra]] tutorial.  Remember that you need to have jetty running with `rake jetty:start` and the command to start the server is `rails server`.  
 
 First we will look at how the application behaves when the user is not logged in, so if you already have the application running, make sure you've logged out.  
 
@@ -98,7 +98,7 @@ This is telling CatalogController to run the `add_access_controls_to_solr_params
 
 Now that the line is uncommented, save the file.  You do not need to restart the server in order for this change to take effect.
 
-*Aside:* Notice that the next two lines are also modifying the `solr_search_params_logic`.  This `exclude_unwanted_models` method is the source of that `:qf` filtering out `info:fedora/afmodel:FileAsset` objects.
+**Aside:** Notice that the next two lines are also modifying the `solr_search_params_logic`.  This `exclude_unwanted_models` method is the source of that `:fq` filtering out `info:fedora/afmodel:FileAsset` objects.
 
 ```ruby
 # This filters out objects that you want to exclude from search results, like FileAssets
@@ -125,7 +125,7 @@ Usergroups are ["public"]
 Solr parameters: {:qf=>"title_tesim author_tesim", :qt=>"search", :rows=>10, :"facet.field"=>["object_type_sim", "pub_date_sim", "subject_topic_sim", "language_sim", "lc1_letter_sim", "subject_geo_sim", "subject_era_sim"], :q=>"", "spellcheck.q"=>"", :"f.subject_topic_sim.facet.limit"=>21, :sort=>"score desc, pub_date_dtsi desc, title_tesi asc", :fq=>["edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public"]}
 Solr query: {:qf=>"title_tesim author_tesim", :qt=>"search", :rows=>10, :"facet.field"=>["object_type_sim", "pub_date_sim", "subject_topic_sim", "language_sim", "lc1_letter_sim", "subject_geo_sim", "subject_era_sim"], :q=>"", "spellcheck.q"=>"", :"f.subject_topic_sim.facet.limit"=>21, :sort=>"score desc, pub_date_dtsi desc, title_tesi asc", :fq=>["edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public", "-has_model_ssim:\"info:fedora/afmodel:FileAsset\""]}
 ```
-Now the `:fq` parameter has more filters in it.
+Now the `:fq` parameter in the solr query has more filters in it.
 
 ```
 :fq=>["edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public", "-has_model_ssim:\\"info:fedora/afmodel:FileAsset\\""]
@@ -141,7 +141,7 @@ For all of the following steps and lessons, we will treat `contact@curationexper
 
 Once you've signed in, rerun your search and look at the server logs again.
 
-Now the Solr query from the last request has more information in the `:qf` field
+Now the Solr query from the last request has more information in the `:fq` field
 ```
 Solr query: {:qf=>"title_tesim author_tesim", :qt=>"search", :rows=>10, :"facet.field"=>["object_type_sim", "pub_date_sim", "subject_topic_sim", "language_sim", "lc1_letter_sim", "subject_geo_sim", "subject_era_sim"], :q=>"", "spellcheck.q"=>"", :"f.subject_topic_sim.facet.limit"=>21, :sort=>"score desc, pub_date_dtsi desc, title_tesi asc", :fq=>["edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:registered OR discover_access_group_ssim:registered OR read_access_group_ssim:registered OR edit_access_person_ssim:contact@curationexperts.com OR discover_access_person_ssim:contact@curationexperts.com OR read_access_person_ssim:contact@curationexperts.com", "-has_model_ssim:\\"info:fedora/afmodel:FileAsset
 \""]}
@@ -172,7 +172,7 @@ Now we will see how a user's group memberships are incorporated into searches.  
 
 Once you've created the account, re-run your search and look at the log output for that request.
 
-As we saw in a previous lesson,  `archivist1@example.com` is listed as a member of two groups - "archivist" and "admin_policy_object_editor".  In the Solr query, you should see that extra query filters have been added for each of the groups that archivist1@example.com belongs to.  For each of the groups, the query now specifies that solr should include results for any documents that grant `discover`, `read`, or `edit` access to that group.
+As we saw in a previous lesson,  `archivist1@example.com` is listed as a member of two groups - "archivist" and "admin_policy_object_editor".  In the Solr query, you should see that extra filter queries have been added for each of the groups that archivist1@example.com belongs to.  For each of the groups, the query now specifies that solr should include results for any documents that grant `discover`, `read`, or `edit` access to that group.
 
 ```
 Solr query: {:qf=>"title_tesim author_tesim", :qt=>"search", :rows=>10, :"facet.field"=>["object_type_sim", "pub_date_sim", "subject_topic_sim", "language_sim", "lc1_letter_sim", "subject_geo_sim", "subject_era_sim"], :q=>"", "spellcheck.q"=>"", :"f.subject_topic_sim.facet.limit"=>21, :sort=>"score desc, pub_date_dtsi desc, title_tesi asc", :fq=>["edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:archivist OR discover_access_group_ssim:archivist OR read_access_group_ssim:archivist OR edit_access_group_ssim:admin_policy_object_editor OR discover_access_group_ssim:admin_policy_object_editor OR read_access_group_ssim:admin_policy_object_editor OR edit_access_group_ssim:registered OR discover_access_group_ssim:registered OR read_access_group_ssim:registered OR edit_access_person_ssim:archivist1@example.com OR discover_access_person_ssim:archivist1@example.com OR read_access_person_ssim:archivist1@example.com", "-has_model_ssim:\\"info:fedora/afmodel:FileAsset\\""]}
