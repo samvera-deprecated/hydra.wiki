@@ -49,7 +49,7 @@ admin_policy_object_editor:
 
 There are also role_map YAML files for each of the other Rails environments (production, test, etc.), but since the rails console runs in the development environment by default role_map_development.yml is the one we want to look at.
 
-As you can see, archivist1@example.com is listed under three different groups/roles:  "archivist", "admin_policy_object_editor", and "registered".  That's why those three roles are returned when you call `RoleMapper.roles("archivist1@example.com")`
+As you can see, archivist1@example.com is listed under two different groups/roles:  "archivist" and "admin_policy_object_editor".  That's why those two roles are returned when you call `RoleMapper.roles("archivist1@example.com")`.  The third role, "registered" is automatically included because it refers to all users who are logged into the application.
 
 You rarely need to call `RoleMapper.roles` directly.  Instead, you will rely on methods in Hydra API that are using that method to figure out which groups a user is a member of.  In the next few lessons, you will see examples of this group-membership-aware functionality.
 
