@@ -147,17 +147,59 @@ Solr query: {:qf=>"title_tesim author_tesim", :qt=>"search", :rows=>10, :"facet.
 \""]}
 ```
 
-Because you're logged in, it's adding filters to include anything that grants permission for an individual user (aka. `person`) with your user id to edit, discover or read it. (Remember devise uses email address as user id by default).  It has also added filters to include anything that grants access to the `registered` group -- `registered` is the generic group referring to anyone who is logged into the application.
+Because you're logged in, it's adding filters to include anything that grants permission for an individual user (aka. `person`) with your user id to edit, discover or read it. (Remember devise uses email address as user id by default).  It has also added filters to include anything that grants access to the `registered` group. That `registered` group is the special group hydra users to refer to _anyone who is logged into the application_.
 
 ### Step 7: Grant yourself `discover` permissions on a Book
+In the `rails console`, find a Book and give yourself discover permissions.  Remember to save the book after setting the permissions.
 
-### Step 8: Rerun Search
+```
+book = Book.all.last
+ => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+book.discover_users = ["contact@curationexperts.com"]
+ => ["contact@curationexperts.com"] 
+book.save
+ => true 
+```
+
+
+### Step 8: Rerun Search 
+
+Rerun the search in the browser.  The book should appear in your search results again.
 
 ### Step 9: Log in as an archivist
 
-Look at the solr query in the server output.  Now you see that extra query filters have been added for each of the groups that archivist1@example.com belongs to.  For each of the groups, the query now specifies that solr should include results for any documents that grant `discover`, `read`, or `edit` access to that group.
+Now we will see how a user's group memberships are incorporated into searches.  [Log out](http://localhost:3000/users/sign_out) of the application and [create a user](http://localhost:3000/users/sign_up) with email address `archivist1@example.com`.  
+
+Once you've created the account, re-run your search and look at the log output for that request.
+
+As we saw in a previous lesson,  `archivist1@example.com` is listed as a member of two groups - "archivist" and "admin_policy_object_editor".  In the Solr query, you should see that extra query filters have been added for each of the groups that archivist1@example.com belongs to.  For each of the groups, the query now specifies that solr should include results for any documents that grant `discover`, `read`, or `edit` access to that group.
+
+```
+Solr query: {:qf=>"title_tesim author_tesim", :qt=>"search", :rows=>10, :"facet.field"=>["object_type_sim", "pub_date_sim", "subject_topic_sim", "language_sim", "lc1_letter_sim", "subject_geo_sim", "subject_era_sim"], :q=>"", "spellcheck.q"=>"", :"f.subject_topic_sim.facet.limit"=>21, :sort=>"score desc, pub_date_dtsi desc, title_tesi asc", :fq=>["edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:public OR discover_access_group_ssim:public OR read_access_group_ssim:public OR edit_access_group_ssim:archivist OR discover_access_group_ssim:archivist OR read_access_group_ssim:archivist OR edit_access_group_ssim:admin_policy_object_editor OR discover_access_group_ssim:admin_policy_object_editor OR read_access_group_ssim:admin_policy_object_editor OR edit_access_group_ssim:registered OR discover_access_group_ssim:registered OR read_access_group_ssim:registered OR edit_access_person_ssim:archivist1@example.com OR discover_access_person_ssim:archivist1@example.com OR read_access_person_ssim:archivist1@example.com", "-has_model_ssim:\\"info:fedora/afmodel:FileAsset\\""]}
+```
+A few lines above the Solr query in the log output, there is also a line that tells you which groups the current user belongs to.
+
+```
+Usergroups are ["public", "archivist", "admin_policy_object_editor", "registered"]
+```
+
+When you weren't logged in at all, that line said `Usergroups are ["public"]`. When you logged in as yourself, it read `Usergroups are ["public", "registered"]` and now that you're logged in as a user with group membership, the list is even longer.
+
+Notice that the book has disappeared from your search results again because neither archivist1@example.com nor any of its groups has permission to discover the book.
 
 ### Step 10: Allow the archivist group to see the Book
+
+Back on the `rails console`, give the `archivist` group discover access to the book.
+
+```
+book.discover_groups = ["archivist"]
+ => ["archivist"] 
+book.save
+ => true 
+```
+
+Rerun the search in your browser.  The book should be there.
+
 
 # Next Step
 Go on to [[Lesson: Use Hydra Access Controls and CanCan to decide whether to render a page]] or return to the [[Access Controls with Hydra]] tutorial.
