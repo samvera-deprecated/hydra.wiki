@@ -32,6 +32,7 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Make Blacklight Return Search Results]]
 1. [[Lesson: Define Relationships Between Objects]]
 1. [[Lesson: Adding Content Datastreams]]
+1. [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]]
 
 ## Bonus
 1. [[Lesson: Set up your Rails Application to use RSpec]]
