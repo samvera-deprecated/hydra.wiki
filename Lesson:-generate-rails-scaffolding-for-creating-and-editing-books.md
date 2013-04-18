@@ -89,6 +89,44 @@ Save the file and refresh the Show view for a book.  Now authors show up as a li
 
 ### Step: Make the _form view partial display Authors as a multi-valued field
 
+The `_form` partial defines the guts of the form that's used in both the `new` view and the `edit` view.  That makes our lives simpler because we only have to update that one file to fix both pages!
+
+In `app/views/books/_form.html.erb` find the lines that display the author field.
+
+```erb
+  <p>
+    <b>Author:</b>
+    <%= @book.author %>
+  </p>
+```
+
+Replace those lines with something that iterates over the values from `@book.author` and displays a text_field tag for each of them.  Note that the @name attribute will be set to "book[author][]".  The trailing `[]` in the name tells Rails that this is a multivalued field that should be parsed as an Array.
+```erb
+  <%= f.label :author, "Authors" %>
+  <% @book.author.each do |author| %>
+    <div class="field">
+      <%= text_field_tag "book[author][]", author %>
+    </div>
+  <% end %> 
+```
+
+This handles displaying existing author values, but what about setting the author value in the first place?  If there are no values in the array, no fields are going to be displayed.  As a stop-gap, we can add a conditional clause that displays an empty text_field when the array is empty.
+
+```erb
+  <%= f.label :author, "Authors" %>
+  <% @book.author.each do |author| %>
+    <div class="field">
+      <%= text_field_tag "book[author][]", author %>
+    </div>
+  <% end %> 
+  <%- if @book.author.empty? %>
+    <div class="field">
+      <%= text_field_tag "book[author][]", nil %>
+    </div>
+  <%- end %>
+```
+
+*Note:* This still doesn't cover the case where you want to _add_ more than one Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
 # Next Step
-Return to the [[Access Controls with Hydra]] tutorial.
+Return to the [[Dive into Hydra]] tutorial.
