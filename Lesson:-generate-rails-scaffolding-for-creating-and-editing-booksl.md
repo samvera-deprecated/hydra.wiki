@@ -128,5 +128,12 @@ This handles displaying existing author values, but what about setting the autho
 
 *Note:* This still doesn't cover the case where you want to _add_ more than one Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
+### Step: Commit your Work
+
+```text
+git add .
+git commit -m"Handling multivalued fields"
+```
+
 # Next Step
 Return to the [[Dive into Hydra]] tutorial.
