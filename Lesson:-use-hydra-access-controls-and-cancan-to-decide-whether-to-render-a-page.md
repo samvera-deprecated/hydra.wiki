@@ -2,6 +2,7 @@ This Tutorial is known to work with hydra-head version 6.0.0.
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
+* Use Hydra Access Controls and its built-in CanCan integration to decide whether to render a page
 
 # Explanation
 
