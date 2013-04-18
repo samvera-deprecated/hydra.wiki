@@ -51,11 +51,43 @@ Author: ["Tolstoy, Leo"]
 This is because the scaffold generator assumed that tile and author were single-valued while Hydra defaults to making them multi-valued.  There are two ways to fix this.  The first way is to tell Hydra to make the field single-valued.  The other way is to make your views handle multivalued fields.  Let's try both.
 
 ### Step: Make Title single-valued
-In 
+In `app/models/book.rb` find the line that delegates the `title` field to the `descMetadata` datastream
+```ruby
+   delegate :title, to: 'descMetadata'
+```
 
-### Step: Make Show page display Authors as multi-valued field
+Add an extra argument of `unique: true` at the end of the line.
+```ruby
+   delegate :title, to: 'descMetadata', unique: true
+```
 
-### Step: Make the _form view partial display Authors as multi-valued field
+Save the file and reload the pages in your browser.  The Title will now show up properly, as a single-valued field.
+
+### Step: Make the Show page display Authors as a multi-valued field
+
+In `app/views/books/show.html.erb` find the lines that display the author field.
+```erb
+<p>
+  <b>Author:</b>
+  <%= @book.author %>
+</p>
+```
+
+We want to make these lines iterate over the values returned by `@book.author` and put them in a list
+```erb
+<p>
+  <b>Author(s):</b>
+  <ul>
+    <%- @book.author.each do |author|%>
+      <li><%= author %></li>
+    <%- end %>
+  </ul>
+</p>
+```
+
+Save the file and refresh the Show view for a book.  Now authors show up as a list of values.
+
+### Step: Make the _form view partial display Authors as a multi-valued field
 
 
 # Next Step
