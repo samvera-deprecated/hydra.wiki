@@ -132,7 +132,7 @@ If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see wh
 </fields>
 ```
 
-Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  It should look like the sample below.  Note that, at this point, the title and author have not been stored in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BookMetadata datastream to add that information to the solr document.
+Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  It should look like the sample below.  Note that, at this point, the title and author have not been stored in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BookMetadata datastream to add the book metadata to the solr document.
 
 ```xml
 <?xml version="1.0"?>
