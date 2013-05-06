@@ -71,7 +71,7 @@ As Jetty, Fedora, and Solr start you will see more info being written to the log
 2013-04-06 11:59:59.473:INFO::Started SocketConnector@0.0.0.0:8983
 ```
 
-At that point you will be able to open jetty at [[http://localhost:8983]] or, as the line in the log implies, [[http://0.0.0.0:8983]] (**note:** The root page will give a 404 error, but should have three links to the applications running in Jetty: /solr, /fedora and /fedora-test)
+At that point you will be able to open jetty at [[http://localhost:8983]] or, as the line in the log implies, [[http://0.0.0.0:8983]] ( **note:** The root page will give a 404 error, but should have three links to the applications running in Jetty: /solr, /fedora and /fedora-test)
 
 ### Step 4: Stop Jetty
 You might have guessed this one.  In order to stop jetty, at the project root, type
