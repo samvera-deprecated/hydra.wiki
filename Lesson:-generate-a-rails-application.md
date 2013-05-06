@@ -8,7 +8,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 **Note:** This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
 
-This lesson assumes you are using a 3.x version of rails, **not** one of the rails 4.x pre-releases
+This lesson assumes you are using a 3.x version of rails, **not** rails 4.x.  To avoid confusion, it's better to have a clean gemset with only the 3.x version of rails installed.  Most people use either [RVM][RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
 
 The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
