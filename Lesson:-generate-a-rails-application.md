@@ -8,13 +8,15 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 **Note:** This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
 
+This lesson assumes you are using a 3.x version of rails, **not** one of the rails 4.x pre-releases
+
 The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
 # Steps
-Once you have installed a suitable rails gem (any 3.2 release version 13 or above), begin by using it ("_3.2.13_" in the following example) to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
+Once you have installed a suitable rails gem (any 3.x release -- _not rails 4.x or higher_), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
 ```bash
-$> rails _3.2.13_ new hydra-demo
+$> rails new hydra-demo
 ```
 
 This generates the file structure for an empty rails application. And it runs 'bundler' which loads in all of the external dependencies for rails.
