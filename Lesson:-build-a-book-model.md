@@ -123,10 +123,56 @@ b.descMetadata.author
 
 ### Step 6: See what your Book objects look like in Fedora and Solr
 
-If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see what it looks like in fedora.  Note especially that the xml datastream has been ingested [[http://localhost:8983/fedora/objects/changeme:1/datastreams/descMetadata/content]]
+If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see what it looks like in fedora.  Note especially that the xml datastream has been ingested [[http://localhost:8983/fedora/objects/changeme:1/datastreams/descMetadata/content]].  The content of that datastream should look like this in your browser:
 
-Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  However at this point, the title and author have not been stored in solr.  We should modify our BookMetadata datastream to provide those instructions.
+```xml
+<fields>
+  <title>Anna Karenina</title>
+  <author>Tolstoy, Leo</author>
+</fields>
+```
 
+Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  It should look like the sample below.  Note that, at this point, the title and author have not been stored in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BookMetadata datastream to add that information to the solr document.
+
+```xml
+<?xml version="1.0"?>
+<response>
+  <lst name="responseHeader">
+    <int name="status">0</int>
+    <int name="QTime">3</int>
+    <lst name="params">
+      <str name="q">changeme:4</str>
+    </lst>
+  </lst>
+  <result name="response" numFound="1" start="0" maxScore="0.05991731">
+    <doc>
+      <date name="system_create_dtsi">2013-05-06T16:22:39Z</date>
+      <date name="system_modified_dtsi">2013-05-06T16:22:39Z</date>
+      <arr name="active_fedora_model_ssim">
+        <str>Book</str>
+      </arr>
+      <str name="id">changeme:4</str>
+      <arr name="object_profile_ssm">
+        <str>{"datastreams":{"RELS-EXT":{"dsLabel":"Fedora Object-to-Object Relationship Metadata","dsVersionID":"RELS-EXT.0","dsCreateDate":"2013-05-06T16:22:40Z","dsState":"A","dsMIME":"application/rdf+xml","dsFormatURI":null,"dsControlGroup":"X","dsSize":277,"dsVersionable":true,"dsInfoType":null,"dsLocation":"changeme:4+RELS-EXT+RELS-EXT.0","dsLocationType":null,"dsChecksumType":"DISABLED","dsChecksum":"none"},"descMetadata":{"dsLabel":null,"dsVersionID":"descMetadata.0","dsCreateDate":"2013-05-06T16:22:41Z","dsState":"A","dsMIME":"text/xml","dsFormatURI":null,"dsControlGroup":"M","dsSize":81,"dsVersionable":true,"dsInfoType":null,"dsLocation":"changeme:4+descMetadata+descMetadata.0","dsLocationType":"INTERNAL_ID","dsChecksumType":"DISABLED","dsChecksum":"none"},"rightsMetadata":{}},"objLabel":null,"objOwnerId":"fedoraAdmin","objModels":["info:fedora/fedora-system:FedoraObject-3.0"],"objCreateDate":"2013-05-06T16:22:39Z","objLastModDate":"2013-05-06T16:22:39Z","objDissIndexViewURL":"http://localhost:8983/fedora/objects/changeme%3A4/methods/fedora-system%3A3/viewMethodIndex","objItemIndexViewURL":"http://localhost:8983/fedora/objects/changeme%3A4/methods/fedora-system%3A3/viewItemIndex","objState":"A"}</str>
+      </arr>
+      <arr name="has_model_ssim">
+        <str>info:fedora/afmodel:Book</str>
+      </arr>
+      <date name="timestamp">2013-05-06T16:22:58.397Z</date>
+      <float name="score">0.05991731</float>
+    </doc>
+  </result>
+  <lst name="facet_counts">
+    <lst name="facet_queries"/>
+    <lst name="facet_fields">
+      <lst name="active_fedora_model_ssi"/>
+      <lst name="object_type_si"/>
+    </lst>
+    <lst name="facet_dates"/>
+    <lst name="facet_ranges"/>
+  </lst>
+</response>
+```
 ### Step 7: See how your Book metadata are indexed into Solr
 
 
