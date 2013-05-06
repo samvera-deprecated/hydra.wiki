@@ -48,4 +48,4 @@ Now you're ready to add the file.  Choose a file on your computer that you want 
 Now if you go to [[http://localhost:8983/fedora/objects/changeme:2/datastreams]], you'll see the pageContent datastream in Fedora.  Following the links to it will allow us to view or download the file we've added.
 
 # Next Step
-That's all for this Tutorial.  Return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]] or return to the [[Dive into Hydra]] page.
