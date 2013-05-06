@@ -67,10 +67,10 @@ Save the file and reload the pages in your browser.  The Title will now show up 
 
 In `app/views/books/show.html.erb` find the lines that display the author field.
 ```erb
-<p>
-  <b>Author:</b>
-  <%= @book.author %>
-</p>
+<div class="field">
+    <%= f.label :author %><br />
+    <%= f.text_field :author %>
+</div>
 ```
 
 We want to make these lines iterate over the values returned by `@book.author` and put them in a list
