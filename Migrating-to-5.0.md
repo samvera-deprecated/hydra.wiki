@@ -30,3 +30,4 @@ Less important:
 * ```get_file_asset_count(solr_doc)``` has been replaced by ```fedora_doc.file_asset_count``` (or just ```fedora_doc.parts.length``` if you prefer)
 
 * Hydra::AssetsControllerHelper moved to hydra-file-access. Do not use this unless you are certain you need it.
+* If you include Hydra::AssetsControllerHelper in models you created to get the apply_depositor_metadata method, youll want to change that to include Hydra::ModelMethods
