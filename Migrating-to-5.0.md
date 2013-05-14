@@ -19,6 +19,7 @@ More important:
 
 Less important: 
 
+* index and show templates (for the catalog controller) used to be in app/views/%{format}/_%{action_name} but now are just the Blacklight default locations (e.g. catalog/_%{action_name}_partials/%{format})
 * If you previously ran the hydra generator it created a method: ApplicationController#layout_name.  Ensure it is returning a value corresponding to a template in your app/views/layouts directory, or remove it altogether to use the default blacklight template.
 
 * hydra-core no longer overrides the blacklight views in any way. If you want to keep the old views copy them from a copy of the hydra-head 4.x gem into your application
