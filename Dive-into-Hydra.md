@@ -39,4 +39,8 @@ Your system should have the following installed before beginning the walkthrough
 
 # Next Steps
 Say hello on the [hydra-tech mailing list](https://groups.google.com/forum/?fromgroups#!forum/hydra-tech) and let us know what you're using Hydra for.  
-Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)
+Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)  
+
+**Other Tutorials**:
+* [[Access Controls with Hydra]]
+* [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM)
