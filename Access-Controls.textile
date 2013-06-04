@@ -1,13 +1,18 @@
 h1. Access Controls in Hydra
-(Tested with hydra-head 6.0.0 on 2013-04-08 by @jcoyne)
+
+h2. Tutorial and Contact Info
 
 Read the **Tutorial**: [[Access Controls with Hydra]]
-
-This document is incomplete.  You will probably get more info from the Tutorial: [[Access Controls with Hydra]];
 
 Developer questions can also be directed to the "hydra-tech list":http://groups.google.com/group/hydra-tech or the freenode #projecthydra IRC channel.
 
 See also "hydra-access-controls README":https://github.com/projecthydra/hydra-head/tree/master/hydra-access-controls.
+
+h2. Basic Overview
+
+(Tested with hydra-head 6.0.0 on 2013-04-08 by @jcoyne)
+
+This document is incomplete.  You will probably get more info from the Tutorial: [[Access Controls with Hydra]];
 
 h3. Custom Models & RightsMetadata
 
