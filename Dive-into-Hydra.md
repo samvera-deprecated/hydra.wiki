@@ -1,6 +1,14 @@
 This tutorial is known to work with hydra-head _version 6.0.0_.   
 _Please update this wiki to reflect any other versions that have been tested._
 
+# Prerequisites
+
+This tutorial assumes that you have some basic familiarity with Ruby and Rails.  If you are new to Rails, we recommend going through the [RailsBridge Tutorial](http://curriculum.railsbridge.org/curriculum/) first.
+
+A fun way to learn about the basic Rails syntax and patterns is the [Rails for Zombies](http://railsforzombies.org/) tutorial.
+
+The tutorial also mentions using [Ruby Version Manager](http://rvm.io), a.k.a RVM.  Before starting this tutorial, visit the [RVM website](http://rvm.io/) to learn about how that tool is used.  RVM is not required in order to do the tutorial, but you will probably find it useful.
+
 # System Requirements
 Your system should have the following installed before beginning the walkthrough
 + Ruby 1.9.3 or 2.0.0
