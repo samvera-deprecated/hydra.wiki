@@ -4,18 +4,10 @@ h2. Hydra-Jetty
 
 The Hydra project provides a copy of Jetty (a java web server) with Fedora and Solr pre-installed.  This is useful for running tests and for running your own code in your sandbox while you're actively working on your hydra head.
 
-Most projects add hydra jetty to their code as a git submodule:
+The hydra-head gem provides a rake task for installing hydra-jetty
 
 <pre>
-  git submodule add git://github.com/projecthydra/hydra-jetty.git jetty
-  git commit -m "added jetty submodule"
-</pre>
-
-Now that you've added the submodule to your git repository, whenever you grab a new working copy of the code, you can get hydra-jetty by running:
-
-<pre>
-git submodule init
-git submodule update
+  rails g hydra:jetty
 </pre>
 
 *Important*: To apply your application's solrconfig.xml and schema.xml to the copy of Solr in hydra-jetty, run this:
