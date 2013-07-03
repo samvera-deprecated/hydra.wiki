@@ -14,7 +14,7 @@ In order to take advantage of the Hydra code and features in your application, y
 Open up ```Gemfile``` in your editor.   We're going to add the following lines:
 
 ```ruby
-gem "hydra", "~> 6.0.0" :require => 'hydra-head'
+gem "hydra", "~> 6.0.0", :require => 'hydra-head'
 gem "jettywrapper"
 ```
 
