@@ -23,4 +23,4 @@ This declares our application to have a dependency on the 6.0.0 release version 
 Now we save the file and install the dependencies by running ```bundle install```
 
 # Next Step
-Go on to [[Lesson: Run the Blacklight generator]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Run the Hydra generator]] or return to the [[Dive into Hydra]] page.
