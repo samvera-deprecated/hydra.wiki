@@ -49,7 +49,7 @@ Now commit this change
 
 ```
 git add .gitignore
-git commit -m"ignoring jetty directory"
+git commit -m "ignoring jetty directory"
 ```
 
 
