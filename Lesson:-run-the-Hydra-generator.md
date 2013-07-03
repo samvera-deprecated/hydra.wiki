@@ -33,5 +33,13 @@ At this point we should run the migrations, so that the database tables are buil
 $> rake db:migrate
 ```
 
+### Step 3: Commit your changes
+At this point it's a good idea to commit the changes:
+
+```bash
+$> git add .
+$> git commit -m "Ran hydra generator"
+```
+
 # Next Step
-Go on to [[Lesson: Run the Hydra-Head generator]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Install hydra-jetty]] or return to the [[Dive into Hydra]] page.
