@@ -23,17 +23,11 @@ We do this by typing
 $> rails generate hydra:install
 ```
 
-The hydra generator invokes both the blacklight generator and the hydra-head generator.  When they are done, the cenerators have created a few database migrations that store users, saved searches and bookmarks. Additionally, the blacklight generator installed the devise gem and the bootstrap gem.  It's created an important file in our application `app/controllers/catalog_controller.rb`.  This is the primary place where you configure the blacklight search.
+The hydra generator invokes both the blacklight generator and the hydra-head generator.  Additionally, the blacklight generator installed the devise gem and the bootstrap gem.  It's created an important file in our application `app/controllers/catalog_controller.rb`.  This is the primary place where you configure the blacklight search.
 
-### Step 2: Run the generated database migrations
+When they are done, the generators have created a few database migrations that support saving user data, searches and bookmarks. Normally you would have to run `rake db:migrate` to update your database tables, but the hydra installer does this for you as one of it's last steps.
 
-At this point we should run the migrations, so that the database tables are built.  To do this enter the following command: 
-
-```bash
-$> rake db:migrate
-```
-
-### Step 3: Commit your changes
+### Step 2: Commit your changes
 At this point it's a good idea to commit the changes:
 
 ```bash
