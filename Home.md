@@ -7,29 +7,26 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 ## Getting Started
 
 - **Tutorial:** [[Dive into Hydra]]
-- **Tutorial:** [[Access Controls with Hydra]]
 - **Tutorial:** [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM)
-- [Technical Framework and its Parts](https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts)
+- **Tutorial:** [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra)
 
-Older Documentation/Tutorials:
-- [[How to Get Started]]
-- [Hydra tutorial application](https://github.com/projecthydra/hydra-tutorial)
 
 ## Documentation
 
+- [Technical Framework and its Parts](https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts)
 - [API Documentation](http://rdoc.info/github/projecthydra/hydra-head/)
 - [[Rake Tasks in Hydra Head]]
-- [[Filtering Search Results With Hydra Access Controls]]
-- [[Understanding Hydra Access Controls|Access Controls]]
-- [[File Uploads]]
-- [[File Downloads]]
+- [Understanding Hydra Access Controls](https://github.com/projecthydra/hydra-head/wiki/Access-Controls)
+- [Filtering Search Results With Hydra Access Controls](https://github.com/projecthydra/hydra-head/wiki/Filtering-search-results-with-hydra-access-controls)
+- [File Uploads](https://github.com/projecthydra/hydra-head/wiki/File-uploads)
+- [File Downloads](https://github.com/projecthydra/hydra-head/wiki/File-downloads)
 - [[Configuring Solr and Fedora]]
 - [Deployment Hardware](https://wiki.duraspace.org/display/hydra/Deployment+Hardware+Information)
-- [[Migration Notes]]
+- [Migration Notes](https://github.com/projecthydra/hydra-head/wiki/Migration-notes)
 
 
 ### Reference for Hydra Contributors/Committers
 
 If you are making changes to the hydra-head code itself, you will want to read
 
-- [[For Contributors]]
+- [How to Contribute](https://github.com/projecthydra/hydra/blob/master/CONTRIBUTING.md)
