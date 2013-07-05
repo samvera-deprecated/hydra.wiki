@@ -14,8 +14,8 @@ In order to take advantage of the Hydra code and features in your application, y
 Open up ```Gemfile``` in your editor.   We're going to add the following lines:
 
 ```ruby
-gem "hydra", "~> 6.0.0", :require => 'hydra6'
-gem "jettywrapper"
+gem 'hydra', '~> 6.0.0', :require => 'hydra6'
+gem 'jettywrapper'
 ```
 
 This declares our application to have a dependency on the 6.0.0 release version of the hydra-gem and ensures that the hydra-head gem gets included (required) correctly.  The jettywrapper gem is used to install and configure a preconfigured instance of jetty that loads and runs local development instances of Fedora and Solr for you to run and test your application against.
