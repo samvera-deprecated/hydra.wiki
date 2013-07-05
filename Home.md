@@ -1,6 +1,6 @@
-# Hydra Head Developer Wiki
+# Hydra Developer Wiki
 
-Hydra-Head is a Ruby on Rails engine. It is part of the [Hydra framework](http://projecthydra.org) and provides tools, patterns and common utilities for creating a web application on top of content in a [Fedora](http://fedora-commons.org) repository.
+The projecthydra gem is a container gem which locks major version dependencies for a complete release of the hydra framework.  Requiring this gem or including it in your Gemfile will load or install a coherent set of hydra gems developed and tested for interoperability.  Developers requiring the most current functionality may choose to omit this gem and build their gem dependencies manually.
 
 This wiki is targeted towards developers who are implementing Hydra Heads. The [Duraspace wiki](http://wiki.duraspace.org/display/hydra/) has information discussing the Hydra architecture. There's also information for new and potential adopters on the [project web site](http://projecthydra.org).
 
@@ -13,6 +13,7 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 
 ## Documentation
 
+- [Developer documentation](https://github.com/projecthydra/hydra/wiki/For-Developers)
 - [Technical Framework and its Parts](https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts)
 - [API Documentation](http://rdoc.info/github/projecthydra/hydra-head/)
 - [[Rake Tasks in Hydra Head]]
