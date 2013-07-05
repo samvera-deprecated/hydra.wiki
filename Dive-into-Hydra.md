@@ -50,5 +50,5 @@ Say hello on the [hydra-tech mailing list](https://groups.google.com/forum/?from
 Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)  
 
 **Other Tutorials**:
-* [[Access Controls with Hydra]]
+* [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra)
 * [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM)
