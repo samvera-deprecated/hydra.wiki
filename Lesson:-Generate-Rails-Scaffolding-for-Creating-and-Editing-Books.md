@@ -8,21 +8,26 @@ _Please update this wiki to reflect any other versions that have been tested._
 # Steps
 
 
-### Step: Set up Rails Scaffolding for creating and editing Books
+### Step 1: Set up Rails Scaffolding for creating and editing Books
 
 We will use the Rails scaffold generator to set up the routes, Controller and Views we need in order to CRUD books.  
 
 **Note:** If you are not familiar with the ideas of Controllers, Views and routes, or aren't familiar with the Rails scaffold generator, go through the [Railsbridge Curriculum](http://curriculum.railsbridge.org/curriculum/curriculum) and then come back to this lesson.  You might also want to read the [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) guide.
 
-Tell the generator to build scaffolding for the Book model and make it assume books have `title` and `author` attributes like the ones we set up in the [[Dive into Hydra]] tutorial.
+Tell the generator to build scaffolding for the Book model and make it assume books have `title` and `author` attributes like the ones we set up earlier in [[Lesson: build a book model]].
 ```text
 rails generate scaffold Book title:string author:string
 ```
-When it asks you whether to overwrite `app/models/book.rb`, enter `n` and hit enter.
 
-The generator creates a few things that we don't want in the `test` and `db` directories.  Delete them with the `git clean` command.
+When it asks you whether to overwrite `app/models/book.rb`, enter `n` and hit enter.  
+
+Depending on the specific version of rails you are running he generator creates a few things that we don't want in the `test` and `db` directories.  Delete them with the `git clean` command.
+
 ```text
 $> git clean -df test db
+```
+You'll see output something like this:
+```text
 Removing db/migrate/20130417230046_create_books.rb
 Removing test/fixtures/books.yml
 Removing test/functional/books_controller_test.rb
@@ -30,11 +35,11 @@ Removing test/unit/book_test.rb
 Removing test/unit/helpers/
 ```
 
-### Step: Commit your work
+### Step 2: Commit your work
 
 ```text
 git add .
-git commit -m"Ran scaffold generator"
+git commit -m "Ran scaffold generator"
 ```
 
 ### Step: Run the server & Explore
