@@ -19,7 +19,10 @@ gem 'hydra', '~> 6.0.0', :require => 'hydra6'
 
 This declares our application to have a dependency on the 6.0.0 release version of the hydra-gem and ensures that the hydra-head gem gets included (required) correctly.  The jettywrapper gem is used to install and configure a preconfigured instance of jetty that loads and runs local development instances of Fedora and Solr for you to run and test your application against.
 
-Now we save the file and install the dependencies by running ```bundle install```
+Now we save the file and install the dependencies by running bundler:
+```text
+$ bundle install
+```
 
 # Next Step
 Go on to [[Lesson: Run the Hydra generator]] or return to the [[Dive into Hydra]] page.
