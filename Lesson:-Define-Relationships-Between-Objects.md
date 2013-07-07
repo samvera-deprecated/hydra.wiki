@@ -113,4 +113,5 @@ to ``info:fedora/fedora-system:def/relations-external#isPartOf`?
 The answer is that active-fedora has a config file that it uses to look up RDF predicates based on the property name you specify in your model.  By default, these predicates are read from the active-fedora gem, but you can override them by creating your own copy in config/predicate_mappings.yml in your own application.  To see the default mappings, look at active-fedora's default [predicate mappings YAML file] (https://github.com/projecthydra/active_fedora/blob/master/config/predicate_mappings.yml) on github.
 
 # Next Step
-Go on to [[Lesson: Adding Content Datastreams]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Adding Content Datastreams]] or 
+explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
