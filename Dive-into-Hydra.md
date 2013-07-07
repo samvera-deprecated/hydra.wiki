@@ -38,17 +38,23 @@ Your system should have the following installed before beginning the walkthrough
 1. [[Lesson: Build a Book Model]]
 1. [[Lesson: Turn Off Access Controls]]
 1. [[Lesson: Make Blacklight Return Search Results]]
+
+## Bonus
 1. [[Lesson: Define Relationships Between Objects]]
 1. [[Lesson: Adding Content Datastreams]]
 1. [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]]
-
-## Bonus
 1. [[Lesson: Set up your Rails Application to use RSpec]]
 
 # Next Steps
-Say hello on the [hydra-tech mailing list](https://groups.google.com/forum/?fromgroups#!forum/hydra-tech) and let us know what you're using Hydra for.  
+You've finished the initial Hydra tutorial and learned about setting up the basic hydra framework, building basic data models, establishing relationships between models, and modifying the basic user interface provided in a default hydra install.  There is still lots more to learn.  At this point, you can explore the ideas in this tutorial further by spending some time building out your models to support more complex metadata, further customizing your application views, and/or adding tests to make your applications more robust and easy to maintain.
+
+There's lots more Hydra though, so you may wan to check out the following tutorials
+- [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) shows you how to configure Hydra to parse metadata from source XML documents
+- [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) teaches you to configure roles and access rights that determine which content can be viewed by various user roles assigned to users of your repository
+- Even though the information there is not specific to Hydra, [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) is a great place to learn more about Model, View, and Controller conventions within Rails that can be applied to building your own Hydra-based repository.
+
+You should also say hello on the [hydra-tech mailing list](https://groups.google.com/forum/?fromgroups#!forum/hydra-tech) and let us know what you're using Hydra for.  
+  
 Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)  
 
-**Other Tutorials**:
-* [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra)
-* [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM)
+![Project Hydra Logo](https://github.com/uvalib/libra-oa/blob/a6564a9e5c13b7873dc883367f5e307bf715d6cf/public/images/powered_by_hydra.png?raw=true)
