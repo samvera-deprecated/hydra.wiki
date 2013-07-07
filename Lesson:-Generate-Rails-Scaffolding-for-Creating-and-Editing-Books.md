@@ -162,13 +162,5 @@ git commit -m "Handling multivalued author fields"
 
 Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
 
-# Tutorial Finished
-
-You've learned about setting up the basic hydra framework, building basic data models, establishing relationships between models, and how to modify the basic user interface provided in a default hydra install.  There is still lots more to learn.  At this point, you can explore the ideas in this tutorial further by spending some time building out your models to support more complex metadata and/or further customizing your application views.
-
-There's lots more Hydra though, so you may wan to check out the following tutorials
-- [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) shows you how to configure Hydra to parse metadata from source XML documents
-- [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) teaches you to configure roles and access rights that determine which content can be viewed by various user roles assigned to users of your repository
-- Even though the information there is not specific to Hydra, [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) is a great place to learn more about Model, View, and Controller conventions within Rails that can be applied to building your own Hydra-based repository.
-
-Return to the hydra gem wkik [[Home]] page.
+# Next Step
+Explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
