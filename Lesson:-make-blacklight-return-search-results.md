@@ -35,5 +35,5 @@ Save the file, and refresh your web browser. You should now see a result for "An
 
 
 # Next Step
-Go on to [[Lesson: Define Relationships Between Objects]] or # Next Step or 
+Go on to [[Lesson: Define Relationships Between Objects]] or 
 explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
