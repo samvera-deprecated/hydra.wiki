@@ -1,9 +1,14 @@
-This Tutorial is known to work with hydra-head version 6.0.0.  
+This Tutorial is known to work with hydra version 6.0.0.  
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
 
+- Understand the difference between unique (single-value) and multi-valued metadata fields
+- Learn how to make modifications to the views which support CRUD (Create, Read, Update, Delete) on objects in your repo
+
 # Explanation
+
+This lesson walks you through modifying the "Title" field in your book model to make it either single- or multi-valued.  The lesson then walks through the changes necessary to modify views to read, create, and edit your updated metadata model.
 
 # Steps
 
@@ -42,7 +47,7 @@ git add .
 git commit -m "Ran scaffold generator"
 ```
 
-### Step: Run the server & Explore
+### Step 3: Run the server & Explore
 
 Run the `rails server` and visit [[http://localhost:3000/books]]
 
@@ -55,7 +60,7 @@ Author: ["Tolstoy, Leo"]
 
 This is because the scaffold generator assumed that tile and author were single-valued while Hydra defaults to making them multi-valued.  There are two ways to fix this.  The first way is to tell Hydra to make the field single-valued.  The other way is to make your views handle multivalued fields.  Let's try both.
 
-### Step: Make Title single-valued
+### Step 4: Make Title single-valued
 In `app/models/book.rb` find the line that delegates the `title` field to the `descMetadata` datastream
 ```ruby
    delegate :title, to: 'descMetadata'
@@ -68,14 +73,21 @@ Add an extra argument of `unique: true` at the end of the line.
 
 Save the file and reload the pages in your browser.  The Title will now show up properly, as a single-valued field.
 
-### Step: Make the Show page display Authors as a multi-valued field
+### Step 5: Make the Display view show Authors as a multi-valued field
 
+To undo your changes from the previous step, either delete your changes to `app/models/book.rb` or edit the unique setting to be 'false':
+
+```ruby
+   delegate :title, to: 'descMetadata', unique: false
+```
+
+Now you need to tell your hydra application how to display multivalued fields in the 'show' (Display) view for this model. 
 In `app/views/books/show.html.erb` find the lines that display the author field.
 ```erb
-<div class="field">
-    <%= f.label :author %><br />
-    <%= f.text_field :author %>
-</div>
+  <p>
+    <b>Author:</b>
+    <%= @book.author %>
+  </p>
 ```
 
 We want to make these lines iterate over the values returned by `@book.author` and put them in a list
@@ -92,12 +104,18 @@ We want to make these lines iterate over the values returned by `@book.author` a
 
 Save the file and refresh the Show view for a book.  Now authors show up as a list of values.
 
-### Step: Make the _form view partial display Authors as a multi-valued field
+### Step 6: Allow Create and Update views to display Authors as a multi-valued field
 
-The `_form` partial defines the guts of the form that's used in both the `new` view and the `edit` view.  That makes our lives simpler because we only have to update that one file to fix both pages!
+The `_form` partial defines the guts of the form that's used in both the `new` (Create) view and the `edit` (Update) view.  That makes our lives simpler because we only have to update that one file to fix both pages!
 
 In `app/views/books/_form.html.erb` find the lines that display the author field.
 
+```erb
+<div class="field">
+    <%= f.label :author %><br />
+    <%= f.text_field :author %>
+</div>
+```
 ```erb
   <p>
     <b>Author:</b>
@@ -133,12 +151,24 @@ This handles displaying existing author values, but what about setting the autho
 
 *Note:* This still doesn't cover the case where you want to _add_ more than one Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
-### Step: Commit your Work
+### Step 7: Commit your Work
 
 ```text
 git add .
-git commit -m"Handling multivalued fields"
+git commit -m "Handling multivalued author fields"
 ```
 
-# Next Step
-Return to the [[Dive into Hydra]] tutorial.
+### Step 8: [Optional] Enhance the display of Title fields
+
+Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
+
+# Tutorial Finished
+
+You've learned about setting up the basic hydra framework, building basic data models, establishing relationships between models, and how to modify the basic user interface provided in a default hydra install.  There is still lots more to learn.  At this point, you can explore the ideas in this tutorial further by spending some time building out your models to support more complex metadata and/or further customizing your application views.
+
+There's lots more Hydra though, so you may wan to check out the following tutorials
+- [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) shows you how to configure Hydra to parse metadata from source XML documents
+- [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) teaches you to configure roles and access rights that determine which content can be viewed by various user roles assigned to users of your repository
+- Even though the information there is not specific to Hydra, [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) is a great place to learn more about Model, View, and Controller conventions within Rails that can be applied to building your own Hydra-based repository.
+
+Return to the hydra gem wkik [[Home]] page.
