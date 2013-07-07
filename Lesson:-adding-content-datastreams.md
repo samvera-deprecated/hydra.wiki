@@ -1,4 +1,4 @@
-This lesson is known to work with hydra-head version 6.0.0.   
+This lesson is known to work with hydra version 6.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
@@ -48,4 +48,4 @@ Now you're ready to add the file.  Choose a file on your computer that you want 
 Now if you go to [[http://localhost:8983/fedora/objects/changeme:2/datastreams]], you'll see the pageContent datastream in Fedora.  Following the links to it will allow us to view or download the file we've added.
 
 # Next Step
-Go on to [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]] or return to the [[Dive into Hydra]] page.
+Explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
