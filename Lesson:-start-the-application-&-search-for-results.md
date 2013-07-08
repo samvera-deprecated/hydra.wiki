@@ -22,7 +22,9 @@ Leave that terminal window open.  It will print info whenever the server does an
 
 Now you can visit your local copy of the application with a web browser when you point the browser at [[http://localhost:3000/]]
 
-If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.  
+If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.
+
+**Note:**  In Rails 4 you will **NOT** see the default rails welcome page. If you are running rails 4 skip to step 4 below. 
 
 ### Step 3: Remove the Rails default "Welcome" page
 
