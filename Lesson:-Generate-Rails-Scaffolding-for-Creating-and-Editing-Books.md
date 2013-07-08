@@ -78,7 +78,7 @@ Save the file and reload the pages in your browser.  The Title will now show up 
 To undo your changes from the previous step, either delete your changes to `app/models/book.rb` or edit the unique setting to be 'false':
 
 ```ruby
-   delegate :title, to: 'descMetadata', unique: false
+   delegate :author, to: 'descMetadata', unique: false
 ```
 
 Now you need to tell your hydra application how to display multivalued fields in the 'show' (Display) view for this model. 
