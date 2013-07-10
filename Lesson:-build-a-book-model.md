@@ -87,13 +87,13 @@ Now let's, create a model that uses this datastream.  Create a new file at `app/
 class Book < ActiveFedora::Base
   has_metadata 'descMetadata', type: Datastream::BookMetadata
 
-  delegate :title, to: 'descMetadata'
-  delegate :author, to: 'descMetadata'
+  delegate :title, to: 'descMetadata', unique: :true
+  delegate :author, to: 'descMetadata', unique: :true
 
 end
 ```
 
-We've defined our Book model to use the Datastream::BookMetadata for it's datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'
+We've defined our Book model to use the Datastream::BookMetadata for it's datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
 
 ### Step 5: In the console, create Datastream objects that use your OM Terminology
 
@@ -111,9 +111,9 @@ We've created a new Book object in the repository.  You can see that it has a pi
 b.descMetadata
  => #<Datastream::BookMetadata @pid="changeme:1" @dsid="descMetadata" @controlGroup="M" changed="false" @mimeType="text/xml" > 
 b.title
- => ["Anna Karenina"] 
+ => "Anna Karenina" 
 b.author
- => ["Tolstoy, Leo"] 
+ => "Tolstoy, Leo"
 b.descMetadata.title
  => ["Anna Karenina"] 
 b.descMetadata.author
@@ -209,7 +209,7 @@ Now, **restart the rails console** and we can load the object we previously crea
 
 ```text
 b = Book.find('changeme:1')
- => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+ => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo">
 ```
 
 Check and see that to_solr includes the title and author fields.
