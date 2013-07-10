@@ -42,8 +42,9 @@ class Page < ActiveFedora::Base
 
   belongs_to :book, :property=> :is_part_of
 
-  delegate :number, to: 'descMetadata'
-  delegate :text, to: 'descMetadata'
+  delegate :number, to: 'descMetadata', unique: :true
+  delegate :text, to: 'descMetadata', unique: :true
+  
 end
 ```
 
@@ -64,15 +65,15 @@ Save your changes and then reopen the rails console. Now we ought to be able to 
 
 ```ruby
 b = Book.find("changeme:1")
- => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+ => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
 p = Page.new(number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.")
- => #<Page pid:"", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]> 
+ => #<Page pid:"", number:1, text:"Happy families are all alike; every unhappy family is unhappy in its own way."> 
 p.book = b
- => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+ => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
 p.save
  => true 
 b.pages
- => [#<Page pid:"changeme:3", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]>] 
+ => [#<Page pid:"changeme:2", number:1, text:"Happy families are all alike; every unhappy family is unhappy in its own way.">] 
 ```
 
 ### Step 5: Look at the RDF (if you want to)
