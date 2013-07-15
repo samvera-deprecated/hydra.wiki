@@ -93,7 +93,7 @@ class Book < ActiveFedora::Base
 end
 ```
 
-We've defined our Book model to use the Datastream::BookMetadata for it's datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
+We've defined our Book model to use the Datastream::BookMetadata for its datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
 
 ### Step 5: In the console, create Datastream objects that use your OM Terminology
 
