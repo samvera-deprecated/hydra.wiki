@@ -8,12 +8,12 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 **Note:** This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
 
-This lesson assumes you are using a **3.x version of rails**, _not rails 4.x_.  To avoid confusion, it's better to have a clean gemset with only the 3.x version of rails installed.  Most people use either [RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
+This lesson assumes you are using a **3.2 or 4.0 version of rails**.  To avoid confusion, it's better to have a clean gemset with only one version of rails installed.  Most people use either [RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
 
 The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
 # Steps
-Once you have installed a suitable rails gem (any 3.x release -- _not rails 4.x or higher_), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
+Once you have installed a suitable rails gem (any 3.2 or 4.0 release), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
 ```bash
 $> rails new hydra-demo
