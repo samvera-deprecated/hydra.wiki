@@ -15,7 +15,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
 
 # Explanation
-In fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
+In Fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
 
 Once you've created an object and saved it in Fedora, you also want to be able to search for it in Solr.  ActiveFedora and OM make it easy to get your metadata into Solr and manage if/when/how your metadata is indexed. 
 
