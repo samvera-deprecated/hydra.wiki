@@ -40,7 +40,7 @@ We want git to ignore the jetty directory for the same reasons that we don't che
 We do that by editing ```.gitignore``` and adding the something like this:
 
 ```text
-# Ignore jetty directory
+# Ignore jetty directory (from hydra-jetty)
 /jetty
 
 ```
@@ -49,7 +49,7 @@ Now commit this change
 
 ```
 git add .gitignore
-git commit -m "ignoring jetty directory"
+git commit -m "Adds /jetty to .gitignore"
 ```
 
 
