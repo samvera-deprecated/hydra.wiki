@@ -26,7 +26,7 @@ rails generate scaffold Book title:string author:string
 
 When it asks you whether to overwrite `app/models/book.rb`, enter `n` and hit enter.  
 
-Depending on the specific version of rails you are running he generator creates a few things that we don't want in the `test` and `db` directories.  Delete them with the `git clean` command.
+Depending on the specific version of rails you are running the generator creates a few things that we don't want in the `test` and `db` directories.  Delete them with the `git clean` command.
 
 ```text
 $> git clean -df test db
