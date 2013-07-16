@@ -116,12 +116,6 @@ In `app/views/books/_form.html.erb` find the lines that display the author field
     <%= f.text_field :author %>
 </div>
 ```
-```erb
-  <p>
-    <b>Author:</b>
-    <%= @book.author %>
-  </p>
-```
 
 Replace those lines with something that iterates over the values from `@book.author` and displays a text_field tag for each of them.  Note that the @name attribute will be set to "book[author][]".  The trailing `[]` in the name tells Rails that this is a multivalued field that should be parsed as an Array.
 ```erb
