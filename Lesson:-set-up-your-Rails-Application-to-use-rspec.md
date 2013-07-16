@@ -9,16 +9,15 @@ We strongly recommend building a habit of using Test Driven Development.  Most p
 
 ### Step 1: Install the rspec and rspec-rails gems
 
-In your Gemfile add these lines
+Ensure your Gemfile includes `rspec-rails`, e.g.:
 ```ruby
 group :development, :test do
-  gem "rspec"
   gem "rspec-rails"
 end
 ```
-On the Command line
-```text
-bundle install
+If you had to add `rspec-rails`, run bundle install
+```bash
+$ bundle install
 ```
 
 ### Step 2: Run the rspec rails generator
