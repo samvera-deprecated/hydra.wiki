@@ -87,8 +87,8 @@ Now let's, create a model that uses this datastream.  Create a new file at `app/
 class Book < ActiveFedora::Base
   has_metadata 'descMetadata', type: Datastream::BookMetadata
 
-  delegate :title, to: 'descMetadata', unique: :true
-  delegate :author, to: 'descMetadata', unique: :true
+  delegate :title, to: 'descMetadata', unique: true
+  delegate :author, to: 'descMetadata', unique: true
 
 end
 ```
