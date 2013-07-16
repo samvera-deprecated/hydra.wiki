@@ -126,6 +126,21 @@ Replace those lines with something that iterates over the values from `@book.aut
     </div>
   <% end %> 
 ```
+> **Rails 4-only step**
+>
+> Update the `book_params` method in `app/controllers/books_controller.rb` from
+> ```ruby
+>     def book_params
+>       params.require(:book).permit(:title, :author)
+>     end
+> ```
+> to
+> ```ruby
+>     def book_params
+>       params.require(:book).permit(:title, :author=>[])
+>     end
+> ```
+
 
 This handles displaying existing author values, but what about setting the author value in the first place?  If there are no values in the array, no fields are going to be displayed.  As a stop-gap, we can add a conditional clause that displays an empty text_field when the array is empty.
 
