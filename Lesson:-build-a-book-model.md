@@ -25,15 +25,15 @@ Once you've created an object and saved it in Fedora, you also want to be able t
 
 First we'll create a Ruby class that represents this descriptive metadata.  Make a new directory for our datastreams by typing in 
 ```bash
-$> mkdir app/models/datastream
+$> mkdir app/models/datastreams
 ```
 
-Now we'll create a file called `app/models/datastream/book_metadata.rb`
+Now we'll create a file called `app/models/datastreams/book_metadata.rb`
 
 Paste the following code into that file:
 
 ```ruby
-class Datastream::BookMetadata < ActiveFedora::OmDatastream
+class BookMetadata < ActiveFedora::OmDatastream
 
   set_terminology do |t|
     t.root(path: "fields")
@@ -66,8 +66,8 @@ You should see something like `Loading development environment (Rails 3.2.11)`. 
 Let's create a new BookMetadata instance. I've shown the expected output after each command:
 
 ```text
-d = Datastream::BookMetadata.new
- => #<Datastream::BookMetadata @pid="" @dsid="" @controlGroup="X" changed="false" @mimeType="text/xml" > 
+d = BookMetadata.new
+ => #<BookMetadata @pid="" @dsid="" @controlGroup="X" changed="false" @mimeType="text/xml" > 
 d.title = "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know."
  => "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know." 
 d.author = "Horn, Zoia"
@@ -85,7 +85,7 @@ Now let's, create a model that uses this datastream.  Create a new file at `app/
 
 ```ruby
 class Book < ActiveFedora::Base
-  has_metadata 'descMetadata', type: Datastream::BookMetadata
+  has_metadata 'descMetadata', type: BookMetadata
 
   delegate :title, to: 'descMetadata', unique: true
   delegate :author, to: 'descMetadata', unique: true
@@ -93,7 +93,7 @@ class Book < ActiveFedora::Base
 end
 ```
 
-We've defined our Book model to use the Datastream::BookMetadata for its datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
+We've defined our Book model to use the BookMetadata for its datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
 
 ### Step 5: In the console, create Datastream objects that use your OM Terminology
 
@@ -109,7 +109,7 @@ We've created a new Book object in the repository.  You can see that it has a pi
 
 ```text
 b.descMetadata
- => #<Datastream::BookMetadata @pid="changeme:1" @dsid="descMetadata" @controlGroup="M" changed="false" @mimeType="text/xml" > 
+ => #<BookMetadata @pid="changeme:1" @dsid="descMetadata" @controlGroup="M" changed="false" @mimeType="text/xml" > 
 b.title
  => "Anna Karenina" 
 b.author
