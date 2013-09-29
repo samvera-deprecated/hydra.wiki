@@ -51,29 +51,9 @@ git commit -m "Ran scaffold generator"
 
 Run the `rails server` and visit [[http://localhost:3000/books]]
 
-Explore the pages for creating, editing and showing Books.  You will notice that the Title and Author are being displayed strangely.
+Explore the pages for creating, editing and showing Books.  
 
-```text
-Title: ["Anna Karenina"]
-Author: ["Tolstoy, Leo"]
-```
-
-This is because the scaffold generator assumed that tile and author were single-valued while Hydra defaults to making them multi-valued.  There are two ways to fix this.  The first way is to tell Hydra to make the field single-valued.  The other way is to make your views handle multivalued fields.  Let's try both.
-
-### Step 4: Make Title single-valued
-In `app/models/book.rb` find the line that delegates the `title` field to the `descMetadata` datastream
-```ruby
-   delegate :title, to: 'descMetadata'
-```
-
-Add an extra argument of `unique: true` at the end of the line.
-```ruby
-   delegate :title, to: 'descMetadata', unique: true
-```
-
-Save the file and reload the pages in your browser.  The Title will now show up properly, as a single-valued field.
-
-### Step 5: Make the Display view show Authors as a multi-valued field
+### Step 4: Make the Display view show Authors as a multi-valued field
 
 To undo your changes from the previous step, either delete your changes to `app/models/book.rb` or edit the unique setting to be 'false':
 
@@ -104,7 +84,7 @@ We want to make these lines iterate over the values returned by `@book.author` a
 
 Save the file and refresh the Show view for a book.  Now authors show up as a list of values.
 
-### Step 6: Allow Create and Update views to display Authors as a multi-valued field
+### Step 5: Allow Create and Update views to display Authors as a multi-valued field
 
 The `_form` partial defines the guts of the form that's used in both the `new` (Create) view and the `edit` (Update) view.  That makes our lives simpler because we only have to update that one file to fix both pages!
 
@@ -160,14 +140,14 @@ This handles displaying existing author values, but what about setting the autho
 
 *Note:* This still doesn't cover the case where you want to _add_ more than one Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
-### Step 7: Commit your Work
+### Step 6: Commit your Work
 
 ```text
 git add .
 git commit -m "Handling multivalued author fields"
 ```
 
-### Step 8: [Optional] Enhance the display of Title fields
+### Step 7: [Optional] Enhance the display of Title fields
 
 Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
 
