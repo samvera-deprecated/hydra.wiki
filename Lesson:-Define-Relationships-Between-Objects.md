@@ -16,7 +16,7 @@ The syntax for declaring relationships between ActiveFedora models is the same s
 
 Next we're going to add a Page model.  We'll start by creating another simple metadata datastream.  This time open ```app/models/datastreams/page_metadata.rb``` and add this content:
 ```ruby
-class Datastream::PageMetadata < ActiveFedora::OmDatastream
+class PageMetadata < ActiveFedora::OmDatastream
 
   set_terminology do |t|
     t.root(path: "fields")
@@ -38,7 +38,7 @@ Then we'll build a Page model that uses the datastream. Open ```app/models/page.
 
 ```ruby
 class Page < ActiveFedora::Base
-  has_metadata 'descMetadata', type: Datastream::PageMetadata
+  has_metadata 'descMetadata', type: PageMetadata
 
   belongs_to :book, :property=> :is_part_of
 
