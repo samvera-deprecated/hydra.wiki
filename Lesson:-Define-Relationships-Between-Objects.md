@@ -14,7 +14,7 @@ The syntax for declaring relationships between ActiveFedora models is the same s
 
 ### Step 1: Create an OM Terminology for Page metadata
 
-Next we're going to add a Page model.  We'll start by creating another simple metadata datastream.  This time open ```app/models/datastream/page_metadata.rb``` and add this content:
+Next we're going to add a Page model.  We'll start by creating another simple metadata datastream.  This time open ```app/models/datastreams/page_metadata.rb``` and add this content:
 ```ruby
 class Datastream::PageMetadata < ActiveFedora::OmDatastream
 
