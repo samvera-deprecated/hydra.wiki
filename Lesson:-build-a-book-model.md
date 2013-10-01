@@ -193,7 +193,7 @@ As you can see, the descMetadata datastream is returning an empty Hash, meaning 
 
 ### Step 8: Change how your Book metadata are indexed into Solr
 
-To make the BookMetadata Terminology index the author and title fields, you need to reopen `app/models/datastream/book_metadata.rb` and change the terminology section to look like this:
+To make the BookMetadata Terminology index the author and title fields, you need to reopen `app/models/datastreams/book_metadata.rb` and change the terminology section to look like this:
 
 ```ruby
   set_terminology do |t|
