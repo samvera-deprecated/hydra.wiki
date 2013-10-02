@@ -33,6 +33,14 @@ Save the file, and refresh your web browser. You should now see a result for "An
 
 **Tip:** When you make changes like this, you *don't* need to restart the Rails server.  This is because in development mode (which is the default environment for the Rails server), the Rails server reloads any files in app/models, app/controllers, app/views, etc. for every request it receives from a browser.  This makes the server slower, but it makes life much smoother when you're actively developing and making changes.
 
+### Step 4: Commit your changes
+
+Now that we've updated our search functionality, it's a great time to commit to git:
+
+```bash
+$> git add .
+$> git commit -m "Disabled access controls and set default search fields"
+```
 
 # Next Step
 Go on to [[Lesson: Define Relationships Between Objects]] or 
