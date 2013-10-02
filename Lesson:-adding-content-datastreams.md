@@ -47,5 +47,14 @@ Now you're ready to add the file.  Choose a file on your computer that you want 
 
 Now if you go to [[http://localhost:8983/fedora/objects/changeme:2/datastreams]], you'll see the pageContent datastream in Fedora.  Following the links to it will allow us to view or download the file we've added.
 
+### Step 4: Commit your changes
+
+Now that we've added a content datastream, it's a great time to commit to git:
+
+```bash
+$> git add .
+$> git commit -m "Created a content datastream"
+```
+
 # Next Step
 Proceed to [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]] or explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
