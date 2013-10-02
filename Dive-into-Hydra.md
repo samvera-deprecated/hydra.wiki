@@ -1,8 +1,6 @@
 This tutorial is known to work with [hydra](http://rubygems.org/gems/hydra) release version 6.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
-<a href="http://www.surveymonkey.com/s/T3MMW97">Survey for OR2013 Intro to Hydra for Developers session</a>
-
 # Prerequisites
 
 This tutorial assumes that you have some basic familiarity with Ruby and Rails.  If you are new to Rails, we recommend going through the [RailsBridge Tutorial](http://curriculum.railsbridge.org/curriculum/) first.
