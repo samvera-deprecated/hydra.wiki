@@ -13,6 +13,9 @@ This lesson assumes you are using a **3.2 or 4.0 version of rails**.  To avoid c
 The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
 # Steps
+
+### Step 1: Create a new rails application
+
 Once you have installed a suitable rails gem (any 3.2 or 4.0 release), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
 ```bash
@@ -29,6 +32,16 @@ Gemfile		Rakefile	config.ru	lib		script		vendor
 Gemfile.lock	app		db		log		test
 README.rdoc	config		doc		public		tmp
 ```
+
+### Step 2: Set your Ruby version for this project
+
+Create the file ```.ruby-version``` in your project's directory (hydra-demo). Put your Ruby's version inside that file. For example, if you're using ruby-2.0.0, your file would look like this:
+
+```text
+2.0.0
+```
+
+If you're using a Ruby environment manager such as RVM or rbenv, this will make it so you switch to the correct version of Ruby when you enter this directory.
 
 > ### Linux only step: Enable javascript runtime
 >
