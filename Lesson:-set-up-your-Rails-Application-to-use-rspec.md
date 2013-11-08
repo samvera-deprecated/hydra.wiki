@@ -1,3 +1,6 @@
+This Tutorial is known to work with hydra version 6.1.0.  
+_Please update this wiki to reflect any other versions that have been tested._
+
 # Goals
 
 * Set up a Rails application to use RSpec
