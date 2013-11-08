@@ -42,8 +42,8 @@ class Page < ActiveFedora::Base
 
   belongs_to :book, :property=> :is_part_of
 
-  delegate :number, to: 'descMetadata', unique: :true
-  delegate :text, to: 'descMetadata', unique: :true
+  has_attributes :number, datastream: 'descMetadata', multiple: :false
+  has_attributes :text, datastream: 'descMetadata', multiple: :false
   
 end
 ```
