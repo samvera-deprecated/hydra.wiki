@@ -140,14 +140,26 @@ This handles displaying existing author values, but what about setting the autho
 >     end
 > ```
 
-### Step 6: Commit your Work
+### Step 6: Try out multiple authors
+
+Start up the rails console and run the following commands to add a second author to our book.
+
+```ruby
+b = Book.find('changeme:1')
+b.author += ['Some other author']
+b.save
+```
+
+Visit [[http://localhost:3000/books]] again and see that multiple authors show up and that you can edit them.
+
+### Step 7: Commit your Work
 
 ```text
 git add .
 git commit -m "Handling multivalued author fields"
 ```
 
-### Step 7: [Optional] Enhance the display of Title fields
+### Step 8: [Optional] Enhance the display of Title fields
 
 Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
 
