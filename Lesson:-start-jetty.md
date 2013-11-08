@@ -21,15 +21,13 @@ $> rake jetty:start
 You should see output like this:
 
 ```text
-Initializing jettywrapper
 Starting jetty with these values: 
 jetty_home: /Users/justin/hydra-demo/jetty
-solr_home: /Users/justin/hydra-demo/jetty/solr
 jetty_command: java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx256m -XX:MaxPermSize=128m -jar start.jar
 Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
 Wrote pid file to /Users/justin/hydra-demo/tmp/pids/_Users_justin_hydra-demo_jetty.pid with value 8315
 Waited 5 seconds for jetty to start, but it is not yet listening on port 8983. Continuing anyway.
-jetty started at PID 8315
+Started jetty (5575.9ms)
 ```
 
 hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
@@ -65,13 +63,7 @@ $> vi jetty/jettywrapper.log
 $> tail -f jetty/jettywrapper.log
 ```
 
-As Jetty, Fedora, and Solr start you will see more info being written to the log file. When jetty is ready, it will write one final line to the log and then wait for requests to come in from a browser.  The line will look like
-
-```text
-2013-04-06 11:59:59.473:INFO::Started SocketConnector@0.0.0.0:8983
-```
-
-At that point you will be able to open jetty at [[http://localhost:8983]] or, as the line in the log implies, [[http://0.0.0.0:8983]] ( **note:** The root page will give a 404 error, but should have three links to the applications running in Jetty: /solr, /fedora and /fedora-test)
+As Jetty, Fedora, and Solr start you will see more info being written to the log file. After a few moments you will be able to open jetty at [[http://localhost:8983]] or [[http://0.0.0.0:8983]] (**note:** The root page will give a 404 error, but should have three links to the applications running in Jetty: /solr, /fedora and /fedora-test)
 
 ### Step 4: Stop Jetty
 You might have guessed this one.  In order to stop jetty, at the project root, type
