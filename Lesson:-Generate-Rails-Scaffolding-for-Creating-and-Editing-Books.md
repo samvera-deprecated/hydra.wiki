@@ -58,7 +58,7 @@ Explore the pages for creating, editing and showing Books.
 Open `app/models/book.rb` and edit the unique setting to be 'false':
 
 ```ruby
-   delegate :author, to: 'descMetadata', unique: false
+   has_attributes :author, datastream: 'descMetadata', multiple: true
 ```
 
 Now you need to tell your hydra application how to display multivalued fields in the 'show' (Display) view for this model. 
