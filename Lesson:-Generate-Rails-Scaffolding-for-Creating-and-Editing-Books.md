@@ -125,7 +125,7 @@ This handles displaying existing author values, but what about setting the autho
 
 *Note:* This still doesn't cover the case where you want to _add_ more than one Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
-> **Rails 4-only step**
+> #### Rails 4-only step
 >
 > Update the `book_params` method in `app/controllers/books_controller.rb` from
 > ```ruby
