@@ -87,8 +87,8 @@ Now let's, create a model that uses this datastream.  Create a new file at `app/
 class Book < ActiveFedora::Base
   has_metadata 'descMetadata', type: BookMetadata
 
-  delegate :title, to: 'descMetadata', unique: true
-  delegate :author, to: 'descMetadata', unique: true
+  has_attributes :title, datastream: 'descMetadata', multiple: false
+  has_attributes :author, datastream: 'descMetadata', multiple: false
 
 end
 ```
@@ -104,7 +104,7 @@ b = Book.create(title: 'Anna Karenina', author: 'Tolstoy, Leo')
  => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
 ```
 
-We've created a new Book object in the repository.  You can see that it has a pid of 'changeme:1'.  Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
+We've created a new Book object in the repository.  You can see that it has a pid (Fedora Commons persistence identifier) of 'changeme:1'.  Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
 
 
 ```text
