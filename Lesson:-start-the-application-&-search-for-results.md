@@ -22,20 +22,18 @@ Leave that terminal window open.  It will print info whenever the server does an
 
 Now you can visit your local copy of the application with a web browser when you point the browser at [[http://localhost:3000/]]
 
-If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it.
+> ####Rails 3-only step: Remove the Rails default "Welcome" page
+>
+> If it worked you should see a page with the text: "Welcome aboard. You’re riding Ruby on Rails!".  This is the default page, but now that we know it works, we can delete it. In Rails 4 you will **NOT** see the default rails welcome page and you can proceed to the 'Run a Search' step.
+>
+> Open a new terminal (so we can keep the server running) and type:
+>
+> ```bash
+> $> rm public/index.html
+> ```
+> Then reload the page at [[http://localhost:3000/]].  
 
-**Note:**  In Rails 4 you will **NOT** see the default rails welcome page. If you are running rails 4 skip to step 4 below. 
-
-### Step 3: Remove the Rails default "Welcome" page
-
-Open a new terminal (so we can keep the server running) and type:
-
-```bash
-$> rm public/index.html
-```
-Then reload the page at [[http://localhost:3000/]].  
-
-### Step 4: Run a Search
+### Step 3: Run a Search
 
 Now that you've removed the default "Welcome" page and reloaded the page in your browser, you should see something that looks like a default Blacklight install.  If you enter a search query you don't see any results because we haven't created any objects yet -- your Solr index is empty.
 
