@@ -233,18 +233,6 @@ b.update_index
 If you refresh the document result from solr you should see that these fields have been added to the solr_document:
 
 ```xml
-<arr name="fields_title_tesim">
-  <str>Anna Karenina</str>
-</arr>
-<arr name="fields_0_title_tesim">
-  <str>Anna Karenina</str>
-</arr>
-<arr name="fields_author_tesim">
-  <str>Tolstoy, Leo</str>
-</arr>
-<arr name="fields_0_author_tesim">
-  <str>Tolstoy, Leo</str>
-</arr>
 <arr name="title_tesim">
   <str>Anna Karenina</str>
 </arr>
@@ -252,6 +240,8 @@ If you refresh the document result from solr you should see that these fields ha
   <str>Tolstoy, Leo</str>
 </arr>
 ```
+
+-**Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/projecthydra/solrizer). You can read about them in the solrizer documentaton. In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
 
 #### Why doesn't the Book show up in Blacklight?
 
