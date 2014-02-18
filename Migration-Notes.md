@@ -1,0 +1,2 @@
+- [[Migrating to Hydra 6.2]]
+- [Migration notes for hydra-head 6.0 and earlier](https://github.com/projecthydra/hydra-head/wiki/Migration-notes)
