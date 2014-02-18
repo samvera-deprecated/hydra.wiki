@@ -23,7 +23,7 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 - [File Downloads](https://github.com/projecthydra/hydra-head/wiki/File-downloads)
 - [[Configuring Solr and Fedora]]
 - [Deployment Hardware](https://wiki.duraspace.org/display/hydra/Deployment+Hardware+Information)
-- [Migration Notes](https://github.com/projecthydra/hydra-head/wiki/Migration-notes)
+- [[Migration Notes]]
 
 
 ### Reference for Hydra Contributors/Committers
