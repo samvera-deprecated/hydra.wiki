@@ -34,7 +34,7 @@ rails generate rspec:install
 
 ```text
 git add .
-git commit -m"added rspec"
+git commit -m "added rspec"
 ```
 
 # Next Steps
