@@ -55,7 +55,7 @@ Explore the pages for creating, editing and showing Books.
 
 ### Step 4: Make the Display view show Authors as a multi-valued field
 
-Open `app/models/book.rb` and edit the unique setting to be 'false':
+Open `app/models/book.rb` and edit the multiple setting to be 'true':
 
 ```ruby
    has_attributes :author, datastream: 'descMetadata', multiple: true
