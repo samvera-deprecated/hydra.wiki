@@ -1,4 +1,4 @@
-This lesson is known to work with hydra version 6.1.0, 6.2.0.   
+This lesson is known to work with hydra version 6.2.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
@@ -44,8 +44,7 @@ class Page < ActiveFedora::Base
  
   has_attributes :number, datastream: 'descMetadata', multiple: false
   has_attributes :text, datastream: 'descMetadata', multiple: false
- 
-  has_file_datastream "pageContent"
+
 end
 ```
 
