@@ -13,3 +13,5 @@ To set HTTP POST as the *default* (i.e, for all instances of `Blacklight::Config
 ```ruby
 Blacklight::Configuration.default_values[:http_method] = :post
 ```
+
+NOTE: This solution does *not* change the behavior of `ActiveFedora::SolrService`.
