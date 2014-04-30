@@ -47,11 +47,10 @@ We do that by editing ```.gitignore``` and adding the something like this:
 
 Now commit this change
 
-```
+```bash
 git add .gitignore
 git commit -m "Adds /jetty to .gitignore"
 ```
-
 
 # Next Step
 Go on to [[Lesson: Start Jetty]] or return to the [[Dive into Hydra]] page.
