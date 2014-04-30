@@ -89,7 +89,7 @@ Alternatively, look at the datastream in your browser at [http://localhost:8983/
 
 Either way, you should see RDF that looks like this:
 
-```
+```text
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="info:fedora/fedora-system:def/model#" xmlns:ns1="info:fedora/fedora-system:def/relations-external#">
   <rdf:Description rdf:about="info:fedora/changeme:2">
