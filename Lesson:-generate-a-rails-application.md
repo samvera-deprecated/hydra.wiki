@@ -21,7 +21,13 @@ $> rails new hydra-demo
 
 This generates the file structure for an empty rails application. And it runs 'bundler' which loads in all of the external dependencies for rails.
 
-Enter the directory for the new rails app: ```cd hydra-demo```, then you should see a file structure like this:
+Enter the directory for the new rails app:
+
+```bash
+$> cd hydra-demo
+```
+
+You should see a file structure like this:
 
 ```bash
 $> ls
