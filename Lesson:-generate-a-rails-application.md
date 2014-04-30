@@ -5,7 +5,7 @@
 
 **Note:** This lesson is basically equivalent to the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) step in the RailsBridge Curriculum.
 
-This lesson assumes you are using a **3.2 or 4.0 version of rails**.  To avoid confusion, it's better to have a clean gemset with only one version of rails installed.  Most people use either [RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
+This lesson assumes you are using a **3.2, 4.0, or 4.1 version of rails**.  To avoid confusion, it's better to have a clean gemset with only one version of rails installed.  Most people use either [RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
 
 The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
@@ -13,7 +13,7 @@ The first step to creating a Hydra Head, or any other type of Rails Application,
 
 ### Step 1: Create a new rails application
 
-Once you have installed a suitable rails gem (any 3.2 or 4.0 release), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
+Once you have installed a suitable rails gem (any 3.2, 4.0, or 4.1 release), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
 ```bash
 $> rails new hydra-demo
@@ -32,10 +32,10 @@ README.rdoc	config		doc		public		tmp
 
 ### Step 2: Set your Ruby version for this project
 
-Create the file ```.ruby-version``` in your project's directory (hydra-demo). Put your Ruby's version inside that file. For example, if you're using ruby-2.0.0, your file would look like this:
+Create the file ```.ruby-version``` in your project's directory (hydra-demo). Put your Ruby's version inside that file. For example, if you're using ruby-2.1.1, your file would look like this:
 
 ```text
-2.0.0
+ruby-2.1.1
 ```
 
 If you're using a Ruby environment manager such as RVM or rbenv, this will make it so you switch to the correct version of Ruby when you enter this directory.
