@@ -44,22 +44,21 @@ Removing test/unit/helpers/
 
 Run the `rails server` and visit [[http://localhost:3000/books]]
 
-If you see 'uninitialized constant Book::BookMetadata' you'll need to edit `app/models/datastreams/book_metadata.rb`
+Explore the pages for creating, editing and showing Books.
 
-Replace the first line BookMetadata with Datastreams::BookMetadata:
-
-```ruby
-class Datastreams::BookMetadata < ActiveFedora::OmDatastream
-```
-
-You will also need to edit `app/models/book.rb`
-
-Again, replace BookMetadata with Datastreams::BookMetadata:
-
-```ruby
-  has_metadata 'descMetadata', type: Datastreams::BookMetadata
-```
-Explore the pages for creating, editing and showing Books.  
+> ####Rails 3-troubleshooting:
+> If you see 'uninitialized constant Book::BookMetadata' you'll need to edit two files.
+> Open `app/models/datastreams/book_metadata.rb` and replace `BookMetadata` in the class definition with `Datastreams::BookMetadata` i.e.
+> 
+> ```ruby
+> class Datastreams::BookMetadata < ActiveFedora::OmDatastream
+> ```
+>
+> You will also need to edit `app/models/book.rb` and replace `BookMetadata` with `Datastreams::BookMetadata`:
+>
+> ```ruby
+>  has_metadata 'descMetadata', type: Datastreams::BookMetadata
+> ```  
 
 ### Step 3: Commit your work
 
