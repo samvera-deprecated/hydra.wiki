@@ -1,4 +1,4 @@
-This tutorial is tested to work with [hydra](http://rubygems.org/gems/hydra) release version 6.2.0.   
+This tutorial is tested to work with [hydra](http://rubygems.org/gems/hydra) release version 7.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Prerequisites
