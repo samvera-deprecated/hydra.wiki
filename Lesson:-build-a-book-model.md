@@ -46,7 +46,8 @@ class BookMetadata < ActiveFedora::OmDatastream
   end
 
   def prefix
-    "desc_metadata__"
+    # set a datastream prefix if you need to namespace terms that might occur in multiple data streams 
+    ""
   end
 
 end
@@ -221,7 +222,7 @@ Check and see that to_solr includes the title and author fields.
 
 ```text
 b.descMetadata.to_solr
- => {"desc_metadata__title_tesim"=>["Anna Karenina"], "desc_metadata__author_tesim"=>["Tolstoy, Leo"]} 
+ => {"title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]} 
 ```
 Now when you call `.to_solr` on a BookMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
@@ -238,10 +239,10 @@ b.update_index
 If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=changeme:1]]) you should see that these fields have been added to the solr_document:
 
 ```xml
-<arr name="desc_metadata__title_tesim">
+<arr name="title_tesim">
     <str>Anna Karenina</str>
 </arr>
-<arr name="desc_metadata__author_tesim">
+<arr name="author_tesim">
     <str>Tolstoy, Leo</str>
 </arr>
 ```
