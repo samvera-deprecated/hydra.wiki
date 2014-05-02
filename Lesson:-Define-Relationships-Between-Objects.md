@@ -57,7 +57,7 @@ This is very similar to how our Book class looks, with the exception of the line
 
 ### Step 3: Make Books aware of their Pages
 
-Let's edit the Book class and add the other half of the relationship:
+Let's edit the Book class in ```app/models/book.rb``` and add the other half of the relationship:
 
 ```ruby
   # within app/models/book.rb
