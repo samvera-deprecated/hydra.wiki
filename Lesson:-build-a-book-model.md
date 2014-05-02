@@ -44,6 +44,11 @@ class BookMetadata < ActiveFedora::OmDatastream
   def self.xml_template
     Nokogiri::XML.parse("<fields/>")
   end
+
+  def prefix
+    "desc_metadata__"
+  end
+
 end
 ```
 
