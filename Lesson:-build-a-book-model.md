@@ -221,7 +221,7 @@ Check and see that to_solr includes the title and author fields.
 
 ```text
 b.descMetadata.to_solr
- => {"title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]}
+ => {"desc_metadata__title_tesim"=>["Anna Karenina"], "desc_metadata__author_tesim"=>["Tolstoy, Leo"]} 
 ```
 Now when you call `.to_solr` on a BookMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
@@ -238,11 +238,11 @@ b.update_index
 If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=changeme:1]]) you should see that these fields have been added to the solr_document:
 
 ```xml
-<arr name="title_tesim">
-  <str>Anna Karenina</str>
+<arr name="desc_metadata__title_tesim">
+    <str>Anna Karenina</str>
 </arr>
-<arr name="author_tesim">
-  <str>Tolstoy, Leo</str>
+<arr name="desc_metadata__author_tesim">
+    <str>Tolstoy, Leo</str>
 </arr>
 ```
 
