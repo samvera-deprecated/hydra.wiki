@@ -77,6 +77,8 @@ p.book = b
  => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
 p.save
  => true 
+b.reload
+ => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
 b.pages
  => [#<Page pid:"changeme:2", number:1, text:"Happy families are all alike; every unhappy family is unhappy in its own way.">] 
 ```
