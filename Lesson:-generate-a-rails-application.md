@@ -1,5 +1,6 @@
 # Goals
 * Create your new Ruby on Rails Application
+* Initialize the local git repository for your project
 
 # Explanation
 
@@ -17,7 +18,7 @@ We'll also initialize our Git repository in this lesson so we can track incremen
 
 Once you have installed a suitable rails gem (any 3.2, 4.0, or 4.1 release), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
-```bash
+```text
 rails new hydra-demo
 ```
 
@@ -25,14 +26,13 @@ This generates the file structure for an empty rails application. And it runs 'b
 
 Enter the directory for the new rails app:
 
-```bash
+```text
 cd hydra-demo
 ```
 
-You should see a file structure like this:
+When you type `ls` at the command prompt, you should see a file structure like this:
 
-```bash
-ls
+```text
 Gemfile		Rakefile	config.ru	lib		script		vendor
 Gemfile.lock	app		db		log		test
 README.rdoc	config		doc		public		tmp
@@ -40,9 +40,9 @@ README.rdoc	config		doc		public		tmp
 
 ### Step 2: Set your Ruby version for this project
 
-A file called ```.ruby-version``` in your project's directory (hydra-demo) identifies which version of ruby your application was built with. Put your Ruby's version inside that file. For example, if you're using ruby-2.1.1, you can create the file by entering this at the command line:
+A file called ```.ruby-version``` in your project directory (hydra-demo) identifies which version of ruby your application is built with. Put your Ruby's version inside that file. For example, if you're using ruby-2.1.1, you can create the file by entering this at the command prompt:
 
-```bash
+```text
 echo 'ruby-2.1.1' > .ruby-version
 ```
 
@@ -58,7 +58,7 @@ If you're using a Ruby environment manager such as RVM or rbenv, this will cause
 
 Now, let's turn the application directory into a git repository.  Type the following:
 
-```bash
+```text
 git init .
 ```
 
@@ -70,7 +70,7 @@ Initialized empty Git repository in /Users/camper/hydra-demo/.git/
 
 Next, we'll add all the files rails created into the repository.  This way we can jump back to this state later if the need arises.
 
-```bash
+```text
 git add .
 git commit -m "Initial rails application"
 ```
