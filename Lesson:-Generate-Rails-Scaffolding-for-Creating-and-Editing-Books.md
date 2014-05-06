@@ -1,6 +1,3 @@
-This Tutorial is known to work with hydra version 6.1.0, 6.2.0.  
-_Please update this wiki to reflect any other versions that have been tested._
-
 # Goals
 
 - Understand the difference between unique (single-value) and multi-valued metadata fields
