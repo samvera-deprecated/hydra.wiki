@@ -33,7 +33,7 @@ git status
 You should see changes to your `Gemfile` and `Gemfile.lock`.  Now, go ahead and commit the modified files to your local git repo:
 ```text
 git add .
-git commit -m "Add hydra dependency"
+git commit -m "Add hydra dependency to Gemfile"
 ```
 
 ### Step 2: Run the code generator provided by the *hydra* gem.
