@@ -11,8 +11,8 @@ The tutorial also mentions using [Ruby Version Manager](http://rvm.io), a.k.a RV
 
 # System Requirements
 Your system should have the following installed before beginning the walkthrough
-+ [ruby](http://www.ruby-lang.org/en/) 2.1.1
-+ [rails](http://rubyonrails.org/)  ~>4.1.0
++ [ruby](http://www.ruby-lang.org/en/) 2.1.1 (also works with 2.0.0)
++ [rails](http://rubyonrails.org/)  ~>4.1.0  (also works with 3.2.x & 4.0.x)
 + [git](http://git-scm.com/)
 + [java](http://www.java.com/en/) runtime >= 6.0 
 
