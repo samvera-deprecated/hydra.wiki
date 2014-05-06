@@ -43,5 +43,5 @@ $> git commit -m "Disabled access controls and set default search fields"
 ```
 
 # Next Step
-Go on to [[Lesson: Define Relationships Between Objects]] or 
+Go on to **BONUS** [[Lesson: Define Relationships Between Objects]] or 
 explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
