@@ -46,6 +46,13 @@ Find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :r
 
 Now save the Gemfile and run ```bundle install```. This tells bundler to update your dependencies to reflect the change in your Gemfile.
 
+### Step 1b: *(Rails 3 only)* Remove the default rails 3 homepage
+
+Rails 3 generates a placeholder homepage at `public/index.html`.  You will need to remove this file in order for the blacklight generated homepage to be used:
+
+```text
+rm public/index.html
+```
 
 ### Step 2: Set your Ruby version for this project
 
