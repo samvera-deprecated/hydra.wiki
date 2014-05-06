@@ -263,6 +263,6 @@ $> git commit -m "Created a book model and a datastream"
 ```
 
 # Next Step
-Go on to [[Lesson: Turn Off Access Controls]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
 
 If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) Tutorial.
