@@ -29,14 +29,10 @@ Your system should have the following installed before beginning the walkthrough
 
 # Steps/Lessons
 1. [[Lesson: Generate a Rails Application]]
-1. [[Lesson: Create a git Repository]]
 1. [[Lesson: Add the Hydra Dependencies]]
-1. [[Lesson: Run the Hydra generator]]
 1. [[Lesson: Install hydra-jetty]]
-1. [[Lesson: Start Jetty]]
 1. [[Lesson: Start the Application & Search for Results]]
 1. [[Lesson: Build a Book Model]]
-1. [[Lesson: Turn Off Access Controls]]
 1. [[Lesson: Make Blacklight Return Search Results]]
 
 ## Bonus
