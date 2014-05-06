@@ -32,11 +32,20 @@ cd hydra-demo
 
 When you type `ls` at the command prompt, you should see a file structure like this:
 
+>
 ```text
 Gemfile		Rakefile	config.ru	lib		script		vendor
 Gemfile.lock	app		db		log		test
 README.rdoc	config		doc		public		tmp
 ```
+>
+
+### Step 1a: *(Linux only)* Enable javascript runtime
+
+Find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :ruby``` and uncomment that line.  This allows your system to identify the appropriate javascript runtime.
+
+Now save the Gemfile and run ```bundle install```. This tells bundler to update your dependencies to reflect the change in your Gemfile.
+
 
 ### Step 2: Set your Ruby version for this project
 
@@ -48,12 +57,6 @@ echo 'ruby-2.1.1' > .ruby-version
 
 If you're using a Ruby environment manager such as RVM or rbenv, this will cause your system to automatically load the correct version of Ruby when you enter this directory.
 
-> ### Linux only step: Enable javascript runtime
->
-> Find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :ruby``` and uncomment that line.  This allows your system to identify the appropriate javascript runtime.
->
-> Now save the Gemfile and run ```bundle install```. This tells bundler to update your dependencies to reflect the change in your Gemfile.
-
 ### Step 3: Initialize your git repository
 
 Now, let's turn the application directory into a git repository.  Type the following:
@@ -64,9 +67,11 @@ git init .
 
 Then you should see something like this:
 
+>
 ```text
 Initialized empty Git repository in /Users/camper/hydra-demo/.git/
 ```
+>
 
 Next, we'll add all the files rails created into the repository.  This way we can jump back to this state later if the need arises.
 
