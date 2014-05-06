@@ -1,6 +1,3 @@
-This lesson is known to work with hydra release version 6.1.0.   
-_Please update this wiki to reflect any other versions that have been tested._
-
 # Goals
 * Start and Stop a local "development" copy of the application
 * Remove the default Welcome page provided by Rails
