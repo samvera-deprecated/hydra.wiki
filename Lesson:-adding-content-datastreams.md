@@ -49,8 +49,8 @@ Now if you go to [[http://localhost:8983/fedora/objects/changeme:2/datastreams]]
 Now that we've added a content datastream, it's a great time to commit to git:
 
 ```bash
-$> git add .
-$> git commit -m "Created a content datastream"
+git add .
+git commit -m "Created a content datastream"
 ```
 
 # Next Step
