@@ -32,7 +32,7 @@ The above solution is problematic in that it modifies the `text_en` field type t
 ```xml
 <dynamicField name="*_tesim" type="text_da" stored="true" indexed="true" multiValued="true"/>
 ```
-Alternatively, if Solrizer can be called to generate custom fields type, it should be utilised to generate a custom dynamic field such as `*_tdsim` which in turn references the `text_da` field type.
+Alternatively, if Solrizer can be called to generate custom fields type, it should be utilised to generate a custom dynamic field such as `*_tdsim` which in turn references the `text_da` field type. I don't know how to do this, but anyone who does is more than welcome to update this guide with that information.
 
 ## Finally...
 
