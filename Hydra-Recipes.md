@@ -1,4 +1,4 @@
-**Caveat emptor:** These "recipes" are community contributions, not officially supported Hydra "solutions".
+**Caveat emptor:** These "recipes" are community contributions, not officially supported Hydra "solutions". YMMV.
 
 ***
 
