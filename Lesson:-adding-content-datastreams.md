@@ -35,7 +35,7 @@ Now you're ready to add the file.  Choose a file on your computer that you want 
 
 ```ruby
  > p.pageContent.content = File.open("../AK Page 4.pdf")
- => #<File:/Users/adamw/Desktop/page1.pdf> 
+ => #<File:../AK Page 4.pdf>  
  > p.save
  => true
 ```
