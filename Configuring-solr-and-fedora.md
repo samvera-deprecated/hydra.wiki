@@ -1,4 +1,4 @@
-When you run the hydra generator (e.g. rails generatate hydra:head) the following files will be generated into your project:
+When you run the hydra generator (e.g. rails generate hydra:head) the following files will be generated into your project:
 ```
       create  fedora_conf
       create  fedora_conf/conf/development/fedora.fcfg
