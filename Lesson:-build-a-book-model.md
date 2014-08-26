@@ -84,7 +84,7 @@ Once you're done, exit the console by typing ```exit```
 
 ### Step 4: Define a Book Model
 
-Now let's, create a model that uses this datastream.  Create a new file at `app/models/book.rb`. We'll paste in this code:
+Now let's create a model that uses this datastream.  Create a new file at `app/models/book.rb`. We'll paste in this code:
 
 ```ruby
 class Book < ActiveFedora::Base
