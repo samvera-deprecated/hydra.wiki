@@ -56,10 +56,10 @@ rm public/index.html
 
 ### Step 2: Set your Ruby version for this project
 
-A file called ```.ruby-version``` in your project directory (hydra-demo) identifies which version of ruby your application is built with. Put your Ruby's version inside that file. For example, if you're using ruby-2.1.1, you can create the file by entering this at the command prompt:
+A file called ```.ruby-version``` in your project directory (hydra-demo) identifies which version of ruby your application is built with. Put your Ruby's version inside that file. For example, if you're using ruby-2.1.2, you can create the file by entering this at the command prompt:
 
 ```text
-echo 'ruby-2.1.1' > .ruby-version
+echo 'ruby-2.1.2' > .ruby-version
 ```
 
 If you're using a Ruby environment manager such as RVM or rbenv, this will cause your system to automatically load the correct version of Ruby when you enter this directory.
