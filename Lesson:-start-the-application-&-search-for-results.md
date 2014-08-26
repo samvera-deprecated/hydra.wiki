@@ -15,13 +15,15 @@ $> rails server
 
 Leave that terminal window open.  It will print info whenever the server does anything.  You will return to this window when you want to stop or restart the server.
 
-### Step 2: Look at the application in your Browser
+### Step 2: Look at the application in your Browser and customize the home page
 
-Now you can visit your local copy of the application with a web browser when you point the browser at [[http://localhost:3000/]]
+Now you can visit your local copy of the application with a web browser when you go to [[http://localhost:3000/]].
+
+The default home page gives instructions for customizing the home page: essentially, create a ```app/views/catalog/_home_text.html.erb``` with the content you want. After saving that file and reloading in the browser you should see your changes.
  
 ### Step 3: Run a Search
 
-Now that you've removed the default "Welcome" page and reloaded the page in your browser, you should see something that looks like a default Blacklight install.  If you enter a search query you don't see any results because we haven't created any objects yet -- your Solr index is empty.
+If you enter a search query you don't see any results because we haven't created any objects yet -- your Solr index is empty.
 
 In the next step we will create a Book object that will then show up in your search results.
 
