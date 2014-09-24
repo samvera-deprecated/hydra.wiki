@@ -100,7 +100,7 @@ end
 
 We've defined our Book model to use the BookMetadata for its datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
 
-### Step 5: In the console, create Datastream objects that use your OM Terminology
+### Step 5: In the console, create Datastream objects that use your OM Terminology and save it
 
 Now we'll open the `rails console` again and see how to work with our book.
 
@@ -125,6 +125,11 @@ b.descMetadata.author
  => ["Tolstoy, Leo"] 
 ```
 
+Now, we need to save it to fedora
+
+```ruby
+b.save
+```
 
 ### Step 6: See what your Book objects look like in Fedora and Solr
 
