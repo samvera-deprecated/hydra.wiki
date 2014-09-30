@@ -46,6 +46,8 @@ Find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :r
 
 Now save the Gemfile and run ```bundle install```. This tells bundler to update your dependencies to reflect the change in your Gemfile.
 
+Alternatively, a Node.js runtime will be resolved without adding `therubyracer`. Joyent maintains simple instructions for [installing Node.js with various Linux package managers](https://github.com/joyent/node/wiki/installing-node.js-via-package-manager).
+
 ### Step 1b: *(Rails 3 only)* Remove the default rails 3 homepage
 
 Rails 3 generates a placeholder homepage at `public/index.html`.  You will need to remove this file in order for the blacklight generated homepage to be used:
