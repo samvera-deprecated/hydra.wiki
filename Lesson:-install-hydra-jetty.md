@@ -31,6 +31,12 @@ Note: this requires that your system have curl installed. If it does not, you ma
 Unable to download jetty from https://github.com/projecthydra/hydra-jetty/archive/v7.0.0.zip
 ```
 
+You may also encounter an error if your system does not have unzip installed. In this case you will get the equally unhelpful error message:
+
+```text
+Unable to unzip tmp/v7.0.0.zip into tmp_save_dir/
+```
+
 This generator is provided by the jettywrapper gem.
 
 
