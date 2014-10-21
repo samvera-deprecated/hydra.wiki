@@ -57,6 +57,14 @@ Explore the pages for creating, editing and showing Books.
 >  has_metadata 'descMetadata', type: Datastreams::BookMetadata
 > ```  
 
+> ####Rails 4-troubleshooting:
+> If you see 'In order to use respond_with, first you need to declare the formats your controller responds to in the class level' you'll need to edit `app/controllers/books_controller.rb`.
+> Add the following line to the top of the file under `before_action`:
+> 
+> ```ruby
+>   respond_to :html
+> ```
+
 ### Step 3: Commit your work
 
 ```text
