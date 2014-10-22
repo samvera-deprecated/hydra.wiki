@@ -94,9 +94,9 @@ We want to make these lines iterate over the values returned by `@book.author` a
 <p>
   <b>Author(s):</b>
   <ul>
-    <%- @book.author.each do |author|%>
+    <% @book.author.each do |author|%>
       <li><%= author %></li>
-    <%- end %>
+    <% end %>
   </ul>
 </p>
 ```
@@ -126,7 +126,7 @@ Replace those lines with something that iterates over the values from `@book.aut
   <% end %> 
 ```
 
-This handles displaying existing author values, but what about setting the author value in the first place?  If there are no values in the array, no fields are going to be displayed.  As a stop-gap, we can add a conditional clause that displays an empty text_field when the array is empty.
+This handles displaying existing author values, but what about setting the author value in the first place?  If there are no values in the array, no fields are going to be displayed.  As a stop-gap, we can add a conditional clause that displays an empty text_field after the existing authors are displayed.
 
 ```erb
   <%= f.label :author, "Authors" %>
@@ -135,14 +135,26 @@ This handles displaying existing author values, but what about setting the autho
       <%= text_field_tag "book[author][]", author %>
     </div>
   <% end %> 
-  <%- if @book.author.empty? %>
-    <div class="field">
-      <%= text_field_tag "book[author][]", nil %>
-    </div>
-  <%- end %>
+  <div class="field">
+    <%= text_field_tag "book[author][]", nil %>
+  </div>
 ```
 
-*Note:* This still doesn't cover the case where you want to _add_ more than one Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
+Now every time you save the form you'll get one more additional author. However you get this author even if you haven't filled any value in. Let's update the BooksController to not save authors that don't have names.
+
+```
+# CatalogController
+
+  def update
+    @book.attributes = book_params
+    @book.author = params[:book][:author].select { |a| a.present? }
+    @book.save
+    respond_with(@book)
+  end
+
+```
+
+*Note:* This still doesn't cover the case where you want to _add_ more than one additional Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
 > #### Rails 4-only step
 >
