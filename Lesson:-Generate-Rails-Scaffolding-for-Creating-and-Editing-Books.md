@@ -142,8 +142,8 @@ This handles displaying existing author values, but what about setting the autho
 
 Now every time you save the form you'll get one more additional author. However you get this author even if you haven't filled any value in. Let's update the BooksController to not save authors that don't have names.
 
-```
-# CatalogController
+```ruby
+# app/controllers/books_controller.rb
 
   def update
     @book.attributes = book_params
