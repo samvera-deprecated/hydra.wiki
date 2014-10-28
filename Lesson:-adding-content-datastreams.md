@@ -31,11 +31,13 @@ To add the file to one of our page objects, open up the console again:
  => ["DC", "RELS-EXT", "descMetadata", "pageContent"] 
 ```
 
-Now you're ready to add the file.  Choose a file on your computer that you want to add as the "pageContent".  In the lines below we're pretending that the path to the file is "/Users/adamw/Desktop/page1.pdf".  Replace that with the correct local path for the file you want to use.
+Now you're ready to add the file.  Choose a file on your computer that you want to add as the "pageContent".  In the lines below we're assuming that you have a file named "AK-Page-4.pdf" in the parent directory where you started the tutorial.  Replace this with the correct local path for the file you want to use.
+
+>*Note:* you can grab a copy of this particular sample file by running `curl https://github.com/mark-dce/camper/blob/master/sample-assets/AK-Page-4.pdf` from the command line.
 
 ```ruby
- > p.pageContent.content = File.open("../AK Page 4.pdf")
- => #<File:../AK Page 4.pdf>  
+ > p.pageContent.content = File.open("../AK-Page-4.pdf")
+ => #<File:../AK-Page-4.pdf>  
  > p.save
  => true
 ```
