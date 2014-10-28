@@ -10,11 +10,13 @@ A fun way to learn about the basic Rails syntax and patterns is the [Rails for Z
 The tutorial also mentions using [Ruby Version Manager](http://rvm.io), a.k.a RVM.  Before starting this tutorial, visit the [RVM website](http://rvm.io/) to learn about how that tool is used.  RVM is not required in order to do the tutorial, but you will probably find it useful.
 
 # System Requirements
-Your system should have the following installed before beginning the walkthrough
-+ [ruby](http://www.ruby-lang.org/en/) >= 2.1.1 (also works with 2.0.0)
-+ [rails](http://rubyonrails.org/)  ~>4.1.0  (also works with 3.2.x & 4.0.x)
+Your system should have the following installed to successfully complete this tutorial:
++ [ruby](http://www.ruby-lang.org/en/) >= 2.1.1
++ [rails](http://rubyonrails.org/)  ~>4.1.0
 + [git](http://git-scm.com/)
-+ [java](http://www.java.com/en/) runtime >= 6.0 
++ [java](http://www.java.com/en/) runtime >= 6.0  
+
+> *Note:* these requirements are specific to this tutorial, please check the Hydra README.md for additional version compatibility information.
 
 # Goals
 * Create a Hydra Head
