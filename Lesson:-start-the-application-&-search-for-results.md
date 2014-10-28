@@ -10,10 +10,10 @@
 Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing:
 
 ```bash
-$> rails server
+rails server
 ```
 
-Leave that terminal window open.  It will print info whenever the server does anything.  You will return to this window when you want to stop or restart the server.
+Leave this terminal window open through the rest of the tutorial.  It will print info whenever the server does anything.  You will return to this window when you want to stop or restart the server.
 
 ### Step 2: Look at the application in your Browser and customize the home page
 
