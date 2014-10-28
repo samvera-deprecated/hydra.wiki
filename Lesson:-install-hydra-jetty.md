@@ -24,23 +24,30 @@ Use the hydra:jetty generator to install the hydra-jetty package by running:
 ```text
 rails g hydra:jetty
 ```
+This generator is provided by the jettywrapper gem.
 
-Note: this requires that your system have curl installed. If it does not, you may see an unhelpful error:
+>
+**WINDOWS TIP**:  Currently this rake task doesn't work on Windows (see [jettywrapper issue #14](https://github.com/projecthydra/jettywrapper/issues/14) for status).  Workaround: Download https://github.com/projecthydra/hydra-jetty/archive/v7.0.0.zip, unpack it, and move the unpacked 'jetty' directory to the root of your application.
+>  
+
+&nbsp;   
+>
+**NOTE:** the generator requires that your system have curl and unzip installed. If it does not, you may see either of the following unhelpful errors:
 
 ```text
 Unable to download jetty from https://github.com/projecthydra/hydra-jetty/archive/v7.0.0.zip
 ```
 
-You may also encounter an error if your system does not have unzip installed. In this case you will get the equally unhelpful error message:
+To resolve this issue, install a version of `curl` that works on your system.
 
 ```text
 Unable to unzip tmp/v7.0.0.zip into tmp_save_dir/
 ```
 
-This generator is provided by the jettywrapper gem.
+To resolve this issue, install a version of `unzip` that works from the command line on your system.
+>
 
-
-This can be very slow (over 100Mb of download).  When it's done you'll see the directory named `jetty` has been created. If you run `git status` you will see 
+This generator can trigger a very long download (over 100Mb of download).  When it's done you'll see the directory named `jetty` has been created. If you run `git status` you will see output like this
 
 ```text
 # On branch master
@@ -49,8 +56,6 @@ This can be very slow (over 100Mb of download).  When it's done you'll see the d
 #
 #	jetty/
 ```
-
-**Windows Tip**:  Currently this rake task doesn't work on Windows (see [jettywrapper issue #14](https://github.com/projecthydra/jettywrapper/issues/14) for status).  Workaround: Download https://github.com/projecthydra/hydra-jetty/archive/v7.0.0.zip, unpack it, and move the unpacked 'jetty' directory to the root of your application.
 
 ### Step 2: Make git ignore the jetty directory
 
@@ -78,9 +83,16 @@ At the project root, type
 rake jetty:start
 ```
 
+>
+**WINDOWS TIP:** This rake task is not currently working on Windows (see [jettywrapper issue #13](https://github.com/projecthydra/jettywrapper/issues/13) for status).  In the meantime, start jetty manually  
+```text
+cd jetty
+java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx256m -XX:MaxPermSize=128m -jar start.jar
+```
+>
+
 You should see output like this:
 
->
 ```text
 Starting jetty with these values: 
 jetty_home: /Users/justin/hydra-demo/jetty
@@ -90,18 +102,10 @@ Wrote pid file to /Users/justin/hydra-demo/tmp/pids/_Users_justin_hydra-demo_jet
 Waited 5 seconds for jetty to start, but it is not yet listening on port 8983. Continuing anyway.
 Started jetty (5575.9ms)
 ```
->
 
 hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
 
 If Fedora, Solr, or jetty itself are not starting, you'll want to look at the jettywrapper log to diagnose.
-
-**Windows Tip:** This rake task is not currently working on Windows (see [jettywrapper issue #13](https://github.com/projecthydra/jettywrapper/issues/13) for status).  In the meantime, start jetty manually
-
-```text
-cd jetty
-java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx256m -XX:MaxPermSize=128m -jar start.jar
-```
 
 ### Step 4: Look at the jettywrapper log
 
@@ -137,7 +141,7 @@ rake jetty:stop
 ```
 
 ### Step 7: Start Jetty again
-Before proceeding to the next lesson, make sure jetty is running.  If you're not sure whether it's running, go to http://localhost:8983.  If jetty is running a page will load.  If jetty is not running no page will load.
+Before proceeding to the next lesson, make sure jetty is running.  If you're not sure whether it's running, go to [[http://localhost:8983]].  If jetty is running, a 404 page with links to Solr and Fedora will load.  If jetty is not running no page will load.
 
 If it's not running, just use the jetty:start rake task again.
 
@@ -147,7 +151,7 @@ rake jetty:start
 
 
 >
-**Tip:** Sometimes people are confused about whether they need to restart jetty when they restart their Rails application.  In most cases it is fine to leave jetty running when you start, stop, and restart the Rails application.  The only exception is when you make changes to Solr's configuration or Fedora's configuration -- these would be changes to files inside of your copy of hydra-jetty (ie. jetty/solr/config), not changes to files in your Rails application's Ruby code.  In those cases, where you have made changes to Solr or Fedora's configuration, you need to restart Jetty in order for those changes to take effect.  The most common change that requires restarting jetty is when you modify the solrconfig.xml or schema.xml in your solr config directory.
+**Tip:** Sometimes people are confused about whether they need to restart jetty when they restart their Rails application.  In most cases it is fine to leave jetty running when you start, stop, and restart the Rails application.  The only exception is when you make changes to Solr's configuration or Fedora's configuration -- these would be changes to files inside of your copy of hydra-jetty (ie. jetty/solr/config), not changes to files in your Rails application's Ruby code.  In those cases, where you have made changes to Solr or Fedora's configuration, you need to restart Jetty in order for those changes to take effect.  The most common change that requires restarting jetty is when you modify the solrconfig.xml or schema.xml in your solr config directory. Normally, changes to your data steams or models do not require restarts to Solr and Fedora because these changes are indexed dynamically by Hydra.
 >
 
 # Next Step
