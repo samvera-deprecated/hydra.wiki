@@ -56,4 +56,4 @@ You should also say hello on the [hydra-tech mailing list](https://groups.google
   
 Check out the Hydra Project Website at [http://projecthydra.org](http://projecthydra.org)  
 
-![Project Hydra Logo](https://raw.githubusercontent.com/uvalib/libra-oa/a6564a9e5c13b7873dc883367f5e307bf715d6cf/public/images/powered_by_hydra.png)
+![Project Hydra Logo](https://github.com/uvalib/libra-oa/raw/a6564a9e5c13b7873dc883367f5e307bf715d6cf/public/images/powered_by_hydra.png)
