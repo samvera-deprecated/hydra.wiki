@@ -5,7 +5,7 @@
 
 # Explanation
 
-This lesson walks you through modifying the "Title" field in your book model to make it either single- or multi-valued.  The lesson then walks through the changes necessary to modify views to read, create, and edit your updated metadata model.
+This lesson walks you through modifying the "Author" field in your book model to make it either single- or multi-valued.  The lesson then walks through the changes necessary to modify views to read, create, and edit your updated metadata model.
 
 # Steps
 
