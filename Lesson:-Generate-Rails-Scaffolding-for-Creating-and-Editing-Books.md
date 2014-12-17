@@ -101,7 +101,7 @@ We want to make these lines iterate over the values returned by `@book.author` a
 </p>
 ```
 
-Save the file and refresh the Show view for a book.  Now authors show up as a list of values.
+Save the file and refresh the Show view for a book.  Now authors show up as a list of values.  Note that the display of results of a search is **not** affected, only the view which you can reach from [http://localhost:3000/books](http://localhost:3000/books).
 
 ### Step 5: Allow Create and Update views to display Authors as a multi-valued field
 
