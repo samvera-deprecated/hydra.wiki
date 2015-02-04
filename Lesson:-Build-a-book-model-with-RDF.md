@@ -40,7 +40,7 @@ You should see something like `Loading development environment (Rails 4.2.0)`.  
 
 ### Step 3: In the console, create a Book object
 
-Let's create a new BookMetadata instance. I've shown the expected output after each command:
+Let's create a new Book instance. I've shown the expected output after each command:
 
 ```text
 b = Book.new
@@ -162,7 +162,7 @@ Let's also see that this book has been ingested into the Solr search index.  You
 
 ### Step 5: See how your Book metadata are indexed into Solr
 
-The to_solr method is what generates the solr document for your objects and their datastreams.  To see the full solr document for the book we created, call
+The to_solr method is what generates the solr document for your objects.  To see the full solr document for the book we created, call
 
 ```text
 b.to_solr
@@ -202,7 +202,7 @@ b.to_solr
 => {"system_create_dtsi"=>"2015-02-04T20:51:20Z", "system_modified_dtsi"=>"2015-02-04T20:59:59Z", "active_fedora_model_ssi"=>"Book", "has_model_ssim"=>["Book"], :id=>"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce", "object_profile_ssm"=>"{\"id\":\"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\"}", "title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]}
 ```
 
-Now when you call `.to_solr` on a BookMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
+Now when you call `.to_solr` on a Book it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
 
 ### Step 7: Re-index an object in Solr
@@ -237,7 +237,7 @@ Now that we've got our model working, it's a great time to commit to git:
 
 ```text
 git add .
-git commit -m "Created a book model and a datastream"
+git commit -m "Created a book model"
 ```
 
 # Next Step
