@@ -44,7 +44,7 @@ Let's edit the Book class in ```app/models/book.rb``` and add the other half of 
 
 ```ruby
   # within app/models/book.rb
-  has_many :pages, :property=> :is_part_of
+  has_many :pages
 ```
 
 ### Step 4: In the Console, manipulate relationships between Book and Page objects
