@@ -40,9 +40,9 @@ README.rdoc	config		doc		public		tmp
 ```
 >
 
->*Note:* if you're running this tutorial directly on a Windows system, you'll need to use `dir` instead of `ls` anywhere in these instructions where you're asked to list files.
+**Windows Only**: if you're running this tutorial directly on a Windows system, you'll need to use `dir` instead of `ls` anywhere in these instructions where you're asked to list files.
 
-### Step 1a: *(Linux only)* Enable javascript runtime
+#### Step 1a: (**Linux only**) Enable javascript runtime
 
 Find the line in your Gemfile that has ```# gem 'therubyracer', :platforms => :ruby``` and uncomment that line.  This allows your system to identify the appropriate javascript runtime.
 
@@ -51,17 +51,7 @@ Now save the Gemfile and run ```bundle install```. This tells bundler to update 
 Alternatively, a Node.js runtime will be resolved without adding `therubyracer`. Joyent maintains simple instructions for [installing Node.js with various Linux package managers](https://github.com/joyent/node/wiki/installing-node.js-via-package-manager).
 
 
-### Step 2: Set your Ruby version for this project
-
-A file called ```.ruby-version``` in your project directory (hydra-demo) identifies which version of ruby your application is built with. Put your Ruby's version inside that file. For example, if you're using ruby-2.1.3, you can create the file by entering this at the command prompt:
-
-```text
-echo 'ruby-2.1.3' > .ruby-version
-```
-
-If you're using a Ruby environment manager such as RVM or rbenv, this will cause your system to automatically load the correct version of Ruby when you enter this directory.
-
-### Step 3: Initialize your git repository
+### Step 2: Initialize your git repository
 
 Now, let's turn the application directory into a git repository.  Type the following:
 
