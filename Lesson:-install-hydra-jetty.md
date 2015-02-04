@@ -18,7 +18,7 @@ For developer environments, we have created a package called hydra-jetty which p
 Use the hydra:jetty generator to install the hydra-jetty package by running:
 
 >
-**TIP** hydra-jetty is a very large download.  If you are completing this lesson as part of a workshop, the facilitator may have a copy of hydra-jetty that you can load from a flash-drive rather than downloading over the internet. The workshop facilitator will provide alternate instructions for this step; probably something like `cp ../v7.0.0.zip tmp/`
+**TIP** hydra-jetty is a very large download.  If you are completing this lesson as part of a workshop, the facilitator may have a copy of hydra-jetty that you can load from a flash-drive rather than downloading over the internet. The workshop facilitator will provide alternate instructions for this step; probably something like `cp ../v8.1.1.zip tmp/`
 >
 
 ```text
