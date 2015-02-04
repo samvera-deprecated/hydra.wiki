@@ -87,7 +87,7 @@ rake jetty:start
 **WINDOWS TIP:** This rake task is not currently working on Windows (see [jettywrapper issue #13](https://github.com/projecthydra/jettywrapper/issues/13) for status).  In the meantime, start jetty manually  
 ```text
 cd jetty
-java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx256m -XX:MaxPermSize=128m -jar start.jar
+java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx512m -XX:MaxPermSize=128m -jar start.jar
 ```
 >
 
@@ -96,14 +96,13 @@ You should see output like this:
 ```text
 Starting jetty with these values: 
 jetty_home: /Users/justin/hydra-demo/jetty
-jetty_command: java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx256m -XX:MaxPermSize=128m -jar start.jar
+jetty_command: java -Djetty.port=8983 -Dsolr.solr.home=/Users/justin/hydra-demo/jetty/solr -Xmx512m -XX:MaxPermSize=128m -jar start.jar
 Logging jettywrapper stdout to /Users/justin/hydra-demo/jetty/jettywrapper.log
 Wrote pid file to /Users/justin/hydra-demo/tmp/pids/_Users_justin_hydra-demo_jetty.pid with value 8315
-Waited 5 seconds for jetty to start, but it is not yet listening on port 8983. Continuing anyway.
-Started jetty (5575.9ms)
+Started jetty (40308.7ms)
 ```
 
-hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/solr]]
+hydra-jetty has a fair amount of stuff in it, so it may take up to a minute to start.  You can check to see if it's started by going to [[http://localhost:8983/]]
 
 If Fedora, Solr, or jetty itself are not starting, you'll want to look at the jettywrapper log to diagnose.
 
@@ -131,7 +130,7 @@ tail -f jetty/jettywrapper.log
 ```
 >
 
-As Jetty, Fedora, and Solr start you will see more info being written to the log file. After a few moments you will be able to open jetty at [[http://localhost:8983]] or [[http://0.0.0.0:8983]]
+As Jetty, Fedora, and Solr start you will see more info being written to the log file. After a few moments you will be able to open jetty at [[http://localhost:8983/]] or [[http://0.0.0.0:8983/]]
 
 ### Step 6: Stop Jetty
 You might have guessed this one.  In order to stop jetty, at the project root, type
