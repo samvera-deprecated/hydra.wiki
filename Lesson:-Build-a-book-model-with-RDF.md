@@ -1,10 +1,9 @@
 # Goals
-* Define a simple ActiveTriples Terminology for Book Metadata that will be expressed as RDF 
 * Start the Rails console and run code interactively in the console
-* Define an ActiveFedora Model for Book objects 
-* Create Book objects that use your Book Model
+* Define an ActiveFedora model class for Book objects 
+* Create Book objects that use your Book model class
 * See how an object has been indexed into Solr
-* See how & where objects and metadata are stored in Fedora
+* See how and where objects and metadata are stored in Fedora
 * Set indexers to manage how your metadata is indexed into Solr
 * Re-index objects into Solr (update the Solr index based on any changes to an object)
 
