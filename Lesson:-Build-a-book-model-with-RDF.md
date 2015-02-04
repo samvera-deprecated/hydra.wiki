@@ -43,11 +43,11 @@ You should see something like `Loading development environment (Rails 4.2.0)`.  
 Let's create a new Book instance. I've shown the expected output after each command:
 
 ```text
-b = Book.new
+b = Book.new(id: 'test-1')
 ActiveFedora: loading fedora config from /Users/justin/workspace/hydra-demo/config/fedora.yml
 ActiveFedora: loading solr config from /Users/justin/workspace/hydra-demo/config/solr.yml
 Attempted to init base path `dev`, but it already exists
-=> #<Book id: nil, title: nil, author: nil>
+=> #<Book id: "test-1", title: nil, author: nil>
 b.title = "Anna Karenina"
 => "Anna Karenina"
 b.author = "Tolstoy, Leo"
@@ -56,7 +56,7 @@ b.save
 => true
 puts b.resource.dump(:ttl)
 
-<http://127.0.0.1:8983/fedora/rest/dev/25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8983/fedora/rest/dev/test-1> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -69,7 +69,7 @@ puts b.resource.dump(:ttl)
    <http://purl.org/dc/terms/title> "Anna Karenina";
    <http://fedora.info/definitions/v4/repository#created> "2015-02-04T20:51:20.337Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/test-1/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8983/fedora/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T20:51:20.337Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
@@ -83,7 +83,7 @@ puts b.resource.dump(:ttl)
 => nil
 ```
 
-We've created a new Book object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce'.  Because you set title and author you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new Book object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/test-1'.  Because you set title and author you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```text
 b.author
@@ -96,9 +96,9 @@ Finally we'll get the Fedora URI and the abbreviated version (`id`) of the objec
 
 ```text
 b.uri
-=> "http://127.0.0.1:8983/fedora/rest/dev/25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce"
+=> "http://127.0.0.1:8983/fedora/rest/dev/test-1"
 b.id
-=> "25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce"
+=> "test-1"
 ```
 
 Once you're done, exit the console by typing ```exit```
@@ -109,7 +109,7 @@ If we go to the URI of your object (see previous console session) we should see 
 
 ![screen shot 2015-02-04 at 3 00 07 pm](https://cloud.githubusercontent.com/assets/92044/6049601/9962014c-ac7e-11e4-873e-2c01014ee699.png)
 
-Let's also see that this book has been ingested into the Solr search index.  You'll use a url like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session .  In my example I'd use [[http://localhost:8983/solr/select?q=25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce]]  It should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
+Let's also see that this book has been ingested into the Solr search index.  You'll use a url like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session .  In my example I'd use [[http://localhost:8983/solr/select?q=test-1]]  It should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
 
 ```xml
 <?xml version="1.0"?>
@@ -118,7 +118,7 @@ Let's also see that this book has been ingested into the Solr search index.  You
     <int name="status">0</int>
     <int name="QTime">27</int>
     <lst name="params">
-      <str name="q">25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce</str>
+      <str name="q">test-1</str>
     </lst>
   </lst>
   <result name="response" numFound="1" start="0" maxScore="0.0010456265">
@@ -129,10 +129,10 @@ Let's also see that this book has been ingested into the Solr search index.  You
       <arr name="has_model_ssim">
         <str>Book</str>
       </arr>
-      <str name="id">25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce</str>
+      <str name="id">test-1</str>
       <arr name="object_profile_ssm">
         <str>
-{"id":"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce","title":"Anna Karenina","author":"Tolstoy, Leo"}
+{"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}
 </str>
       </arr>
       <long name="_version_">1492211308347523072</long>
@@ -166,7 +166,7 @@ The to_solr method is what generates the solr document for your objects.  To see
 
 ```text
 b.to_solr
-=> {"system_create_dtsi"=>"2015-02-04T20:51:20Z", "system_modified_dtsi"=>"2015-02-04T20:59:59Z", "active_fedora_model_ssi"=>"Book", "has_model_ssim"=>["Book"], :id=>"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce", "object_profile_ssm"=>"{\"id\":\"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\"}"}
+=> {"system_create_dtsi"=>"2015-02-04T20:51:20Z", "system_modified_dtsi"=>"2015-02-04T20:59:59Z", "active_fedora_model_ssi"=>"Book", "has_model_ssim"=>["Book"], :id=>"test-1", "object_profile_ssm"=>"{\"id\":\"test-1\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\"}"}
 ```
 
 As you can see, the the author and title values are not indexed (excluding `object_profile_ssm`).
@@ -191,15 +191,15 @@ end
 Now, **restart the rails console** and we can load the object we previously created:
 
 ```text
-b = Book.find("25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce")
-=> #<Book id: "25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce", title: "Anna Karenina", author: "Tolstoy, Leo">
+b = Book.find("test-1")
+=> #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo">
 ```
 
 Check and see that to_solr includes the title and author fields.
 
 ```text
 b.to_solr
-=> {"system_create_dtsi"=>"2015-02-04T20:51:20Z", "system_modified_dtsi"=>"2015-02-04T20:59:59Z", "active_fedora_model_ssi"=>"Book", "has_model_ssim"=>["Book"], :id=>"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce", "object_profile_ssm"=>"{\"id\":\"25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\"}", "title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]}
+=> {"system_create_dtsi"=>"2015-02-04T20:51:20Z", "system_modified_dtsi"=>"2015-02-04T20:59:59Z", "active_fedora_model_ssi"=>"Book", "has_model_ssim"=>["Book"], :id=>"test-1", "object_profile_ssm"=>"{\"id\":\"test-1\",\"title\":\"Anna Karenina\",\"author\":\"Tolstoy, Leo\"}", "title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]}
 ```
 
 Now when you call `.to_solr` on a Book it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
@@ -214,7 +214,7 @@ b.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>25}} 
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=25/ba/05/76/25ba0576-7eab-4170-8dff-190b3a2efbce]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-1]]) you should see that these fields have been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
