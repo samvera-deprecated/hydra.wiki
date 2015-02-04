@@ -1,58 +1,68 @@
 # Goals
-* Add "file-bearing" Datastreams to models and objects
+* Attaching file sub-resources to models
 * See where files are stored in Fedora objects and how to retrieve them
 
 # Explanation
 
-So far, we've only added datastreams that bear metadata.  Let's add a datastream that has some content to it.  For example, this could be a content datastream in our book model that is an image of the book's cover, or a datastream added to the page model that is an image or pdf of that actual page.
+So far, we've only added metadata to our objects.  Let's attach a file that has some content to it.  For example, for our Book model, this could be a image of the book's cover, or for the Page model, an image or pdf of the actual page.
 
-In this case, we'll add a file datastream where we can store a pdf of a page.
+In this case, we'll add a file where we can store a pdf of a page.
 
 # Steps
 
-### Step 1: Add a "pageContent" file datastream to the Page model
+### Step 1: Add a "pageContent" file resource to the Page model
 
 In our Page model ```app/models/page.rb```, we'll add the following line underneath our descMetadata datastream:
 
 ```ruby
-has_file_datastream "pageContent"
+contains "pageContent"
 ```
 
-Now we have a datastream called "pageContent" that can hold any kind of file we wish to add to it.  
+Now we have a resource called "pageContent" that can hold any kind of file we wish to add to it.  
 
 ### Step 2: In the console, add a file to a Page object and save it
 
 To add the file to one of our page objects, open up the console again:
 
 ```ruby
- > p = Page.find("changeme:2")
- => #<Page pid:"changeme:2", number:[1], text:["Happy families are all alike; every unhappy family is unhappy in its own way."]> 
- > p.datastreams.keys
- => ["DC", "RELS-EXT", "descMetadata", "pageContent"] 
+ > p = Page.find("test-2")
+ => #<Page id: "test-2", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.", book_id: "test-1"> 
+ > p.attached_files.keys
+ => [:pageContent] 
 ```
 
 Now you're ready to add the file.  Choose a file on your computer that you want to add as the "pageContent".  In the lines below we're assuming that you have a file named "AK-Page-4.pdf" in the parent directory where you started the tutorial.  Replace this with the correct local path for the file you want to use.
 
->*Note:* you can grab a copy of this particular sample file by running `curl https://github.com/mark-dce/camper/blob/master/sample-assets/AK-Page-4.pdf` from the command line.
+>*Note:* you can grab a copy of this particular sample file by running `curl https://raw.githubusercontent.com/mark-dce/camper/master/sample-assets/AK-Page-4.pdf -o AK-Page-4.pdf` from the command line.
 
 ```ruby
- > p.pageContent.content = File.open("../AK-Page-4.pdf")
- => #<File:../AK-Page-4.pdf>  
+ > p.pageContent.content = File.open("AK-Page-4.pdf")
+ => #<File:../AK-Page-4.pdf>
+ > p.pageContent.mime_type = "application/pdf"
+ => "application/pdf"
+ > p.pageContent.original_name = "AK-Page-4.pdf"
+ => "AK-Page-4.pdf"  
  > p.save
  => true
+ > p.pageContent.uri
+ => "http://127.0.0.1:8983/fedora/rest/dev/test-2/pageContent"
 ```
 
-### Step 3: See where the file Datastream was saved in Fedora
+### Step 3: See where the file was saved in Fedora
 
-Now if you go to [[http://localhost:8983/fedora/objects/changeme:2/datastreams]], you'll see the pageContent datastream in Fedora.  Following the links to it will allow us to view or download the file we've added.
+Now if you go to [[http://127.0.0.1:8983/fedora/rest/dev/test-2]], you'll see the pageContent sub-resource  listed in the "children" section.
+
+![screen shot 2015-02-04 at 5 27 58 pm](https://cloud.githubusercontent.com/assets/92044/6052002/3871bdfe-ac93-11e4-838f-a6cafd99ca37.png)
+
+Following the links to it will allow us to view or download the file we've added.
 
 ### Step 4: Commit your changes
 
-Now that we've added a content datastream, it's a great time to commit to git:
+Now that we've added a file, it's a great time to commit to git:
 
 ```bash
 git add .
-git commit -m "Created a content datastream"
+git commit -m "Created a content resource"
 ```
 
 # Next Step
