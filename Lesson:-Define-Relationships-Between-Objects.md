@@ -11,46 +11,32 @@ The syntax for declaring relationships between ActiveFedora models is the same s
 
 ### Step 1: Create an OM Terminology for Page metadata
 
-Next we're going to add a Page model.  We'll start by creating another simple metadata datastream.  This time open ```app/models/datastreams/page_metadata.rb``` and add this content:
-```ruby
-class Datastreams::PageMetadata < ActiveFedora::OmDatastream
- 
-  set_terminology do |t|
-    t.root(path: "fields")
-    t.number index_as: :stored_searchable, type: :integer
-    t.text index_as: :stored_searchable
- 
-  end
- 
-  def self.xml_template
-    Nokogiri::XML.parse("<fields/>")
-  end
-
-  def prefix
-    '' # add a prefix for solr index terms if you need to namespace identical terms in multiple data streams 
-  end
-
-end
-
-```
-
-### Step 2: Create a Page model and make Pages aware of which Book they belong to
-
-Then we'll build a Page model that uses the datastream. Open ```app/models/page.rb``` and paste this in:
+Next we're going to add a Page model.  We'll start by creating another simple model.  This time open ```app/models/page.rb``` and add this content:
 
 ```ruby
 class Page < ActiveFedora::Base
-  has_metadata 'descMetadata', type: Datastreams::PageMetadata
- 
-  belongs_to :book, :property=> :is_part_of
- 
-  has_attributes :number, datastream: 'descMetadata', multiple: false
-  has_attributes :text, datastream: 'descMetadata', multiple: false
-
+  property :number, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageNumber'), multiple: false do |index|
+    index.as :stored_searchable
+    index.type :integer
+  end
+  property :text, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageText'), multiple: false do |index|
+    index.as :stored_searchable
+  end
 end
+
 ```
 
-This is very similar to how our Book class looks, with the exception of the line ```belongs_to :book```.  This establishes a relationship between the book and page model nearly the same as you would do with ActiveRecord.  In ActiveFedora, we have to add the :property attribute as well.  Relationships are stored as RDF within the RELS-EXT datastream.  The :property is actually an RDF predicate. 
+This is very similar to how our Book class looks, we're just adding different attributes with different predicates.
+
+### Step 2: Create a Page model and make Pages aware of which Book they belong to
+
+Now we'll add this line to the Page class: 
+
+```ruby
+  belongs_to :book, predicate: ActiveFedora::RDF::Fcrepo::RelsExt.isPartOf
+```
+
+ with the exception of the line we just added ```belongs_to :book```.  This establishes a relationship between the book and page model nearly the same as you would do with ActiveRecord.  In ActiveFedora, we have to add the :property attribute as well.  Relationships are stored as RDF within the RELS-EXT datastream.  The :property is actually an RDF predicate. 
 
 ### Step 3: Make Books aware of their Pages
 
@@ -129,3 +115,5 @@ git commit -m "Created a book page model with relationship to the book model"
 # Next Step
 Go on to **BONUS** [[Lesson: Adding Content Datastreams]] or 
 explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
+
+See this lesson using XML metadata: [[Lesson: Define relationships between objects (XML)]]
