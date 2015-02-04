@@ -52,58 +52,65 @@ Let's edit the Book class in ```app/models/book.rb``` and add the other half of 
 Save your changes and then reopen the rails console. Now we ought to be able to create some associations.
 
 ```ruby
-b = Book.find("changeme:1")
- => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
-p = Page.new(number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.")
- => #<Page pid:"", number:1, text:"Happy families are all alike; every unhappy family is unhappy in its own way."> 
+b = Book.find("test-1")
+ => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
+p = Page.new(id: "test-2", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.")
+ => #<Page id: "test-2", number: 1, text:"Happy families are all alike; every unhappy family is unhappy in its own way."> 
 p.book = b
- => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
+ => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
 p.save
  => true 
 b.reload
- => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo"> 
+ => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
 b.pages
- => [#<Page pid:"changeme:2", number:1, text:"Happy families are all alike; every unhappy family is unhappy in its own way.">] 
+ => [#<Page id: "test-2", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.", book_id: "test-1">]
 ```
 
-### Step 5: Look at the RDF (if you want to)
+### Step 4: Look at the RDF (if you want to)
 
 **Note:** If you don't know what RDF is and don't care to know, you can skip this step.
 
-Let's look at the RDF that active-fedora uses to represent these relationships.  This metadata is written into the RELS-EXT datastream of your objects.  To see that content, either output it on the command line like this:
+Let's look at the RDF that active-fedora uses to represent these relationships. To see that content, either output it on the command line like this:
 
 ```ruby
-puts p.datastreams["RELS-EXT"].to_rels_ext
+puts puts p.resource.dump(:ttl)
 ```
-Alternatively, look at the datastream in your browser at [http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content](http://localhost:8983/fedora/objects/changeme:2/datastreams/RELS-EXT/content)  (You might need to change the pid in the URL if your page's pid isn't changeme:2)
+Alternatively, look at the resource in your browser at [http://127.0.0.1:8983/fedora/rest/dev/test-2](http://127.0.0.1:8983/fedora/rest/dev/test-2)  (You might need to change the pid in the URL if your page's id isn't test-2)
 
 Either way, you should see RDF that looks like this:
 
 ```text
-<?xml version="1.0" encoding="UTF-8"?>
-<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="info:fedora/fedora-system:def/model#" xmlns:ns1="info:fedora/fedora-system:def/relations-external#">
-  <rdf:Description rdf:about="info:fedora/changeme:2">
-    <ns0:hasModel rdf:resource="info:fedora/afmodel:Page"/>
-    <ns1:isPartOf rdf:resource="info:fedora/changeme:1"/>
-  </rdf:Description>
-</rdf:RDF>
+<http://127.0.0.1:8983/fedora/rest/dev/test-2> a <http://www.w3.org/ns/ldp#RDFSource>,
+     <http://www.w3.org/ns/ldp#Container>,
+     <http://www.jcp.org/jcr/nt/1.0folder>,
+     <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
+     <http://www.jcp.org/jcr/nt/1.0base>,
+     <http://www.jcp.org/jcr/mix/1.0created>,
+     <http://fedora.info/definitions/v4/repository#Container>,
+     <http://fedora.info/definitions/v4/repository#Resource>,
+     <http://www.jcp.org/jcr/mix/1.0lastModified>,
+     <http://www.jcp.org/jcr/mix/1.0referenceable>;
+   <http://fedora.info/definitions/v4/repository#created> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/test-2/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8983/fedora/rest/dev>;
+   <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
+   <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
+     "fedora:Resource";
+   <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
+   <http://fedora.info/definitions/v4/repository#uuid> "6c2b0f28-f211-4e91-a1e6-59b86d916ad6";
+   <http://fedora.info/definitions/v4/repository#writable> true;
+   <http://opaquenamespace.org/hydra/pageNumber> 1;
+   <http://opaquenamespace.org/hydra/pageText> "Happy families are all alike; every unhappy family is unhappy in its own way.";
+   <info:fedora/fedora-system:def/model#hasModel> "Page";
+   <info:fedora/fedora-system:def/relations-external#isPartOf> <http://127.0.0.1:8983/fedora/rest/dev/test-1> .
+=> nil
 ```
 
-As you can see, it is creating rdf assertions of `info:fedora/fedora-system:def/relations-external#isPartOf` `info:fedora/changeme:1` and `info:fedora/fedora-system:def/model#hasModel` `info:fedora/afmodel:Page`.  
+As you can see, it is creating rdf assertions of `info:fedora/fedora-system:def/relations-external#isPartOf` `http://127.0.0.1:8983/fedora/rest/dev/test-1` and `info:fedora/fedora-system:def/model#hasModel` `Page`. The model assertion is created automatically based on the name of your ActiveFedora model (in this case, Page)
 
-The model assertion is created automatically based on the name of your ActiveFedora model (in this case, Page), but how did ActiveFedora know to use the predicate `info:fedora/fedora-system:def/relations-external#isPartOf` when your `belongs_to` specified a property called :is_part_of?
-
-In other words, how did we get from 
-
-```ruby
-belongs_to :book, :property=> :is_part_of
-```
-
-to ``info:fedora/fedora-system:def/relations-external#isPartOf`?
-
-The answer is that active-fedora has a config file that it uses to look up RDF predicates based on the property name you specify in your model.  By default, these predicates are read from the active-fedora gem, but you can override them by creating your own copy in config/predicate_mappings.yml in your own application.  To see the default mappings, look at active-fedora's default [predicate mappings YAML file] (https://github.com/projecthydra/active_fedora/blob/master/config/predicate_mappings.yml) on github.
-
-### Step 6: Commit your changes
+### Step 5: Commit your changes
 
 Now that we've added page relationships, it's a great time to commit to git:
 
