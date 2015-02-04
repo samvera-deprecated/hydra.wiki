@@ -28,4 +28,4 @@ If you enter a search query you don't see any results because we haven't created
 In the next step we will create a Book object that will then show up in your search results.
 
 # Next Step
-Go on to [[Lesson: Build a Book Model with RDF]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson: Build a book model with RDF]] or return to the [[Dive into Hydra]] page.
