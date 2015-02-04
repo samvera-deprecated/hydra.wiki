@@ -120,7 +120,7 @@ git commit -m "Created a book page model with relationship to the book model"
 ```
 
 # Next Step
-Go on to **BONUS** [[Lesson: Adding Content Datastreams]] or 
+Go on to **BONUS** [[Lesson: Adding attached files]] or 
 explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
 
 See this lesson using XML metadata: [[Lesson: Define relationships between objects (XML)]]
