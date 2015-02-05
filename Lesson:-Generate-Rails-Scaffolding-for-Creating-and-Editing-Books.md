@@ -26,15 +26,13 @@ When it asks you whether to overwrite `app/models/book.rb`, enter `n` and hit en
 Depending on the specific version of rails you are running the generator creates a few things that we don't want in the `test` and `db` directories.  Delete them with the `git clean` command.
 
 ```bash
-$ git clean -df test db
+$ git clean -df spec db
 ```
 You'll see output something like this:
 ```text
 Removing db/migrate/20130417230046_create_books.rb
-Removing test/fixtures/books.yml
-Removing test/functional/books_controller_test.rb
-Removing test/unit/book_test.rb
-Removing test/unit/helpers/
+Removing spec/controllers/books_controller_test.rb
+Removing spec/helpers/books_helper_spec.rb
 ```
 
 ### Step 2: Run the server & Explore
@@ -42,28 +40,6 @@ Removing test/unit/helpers/
 Run the `rails server` and visit [[http://localhost:3000/books]]
 
 Explore the pages for creating, editing and showing Books.
-
-> ####Rails 3-troubleshooting:
-> If you see 'uninitialized constant Book::BookMetadata' you'll need to edit two files.
-> Open `app/models/datastreams/book_metadata.rb` and replace `BookMetadata` in the class definition with `Datastreams::BookMetadata` i.e.
-> 
-> ```ruby
-> class Datastreams::BookMetadata < ActiveFedora::OmDatastream
-> ```
->
-> You will also need to edit `app/models/book.rb` and replace `BookMetadata` with `Datastreams::BookMetadata`:
->
-> ```ruby
->  has_metadata 'descMetadata', type: Datastreams::BookMetadata
-> ```  
-
-> ####Rails 4-troubleshooting:
-> If you see 'In order to use respond_with, first you need to declare the formats your controller responds to in the class level' you'll need to edit `app/controllers/books_controller.rb`.
-> Add the following line to the top of the file under `before_action`:
-> 
-> ```ruby
->   respond_to :html
-> ```
 
 ### Step 3: Commit your work
 
@@ -77,7 +53,7 @@ git commit -m "Ran Book scaffold generator"
 Open `app/models/book.rb` and edit the multiple setting to be 'true':
 
 ```ruby
-   has_attributes :author, datastream: 'descMetadata', multiple: true
+   property :author, predicate: ::RDF::DC.creator, multiple: true
 ```
 
 Now you need to tell your hydra application how to display multivalued fields in the 'show' (Display) view for this model. 
@@ -140,7 +116,21 @@ This handles displaying existing author values, but what about setting the autho
   </div>
 ```
 
+Update the `book_params` method in `app/controllers/books_controller.rb` from
+```ruby
+    def book_params
+      params.require(:book).permit(:title, :author)
+    end
+```
+to
+```ruby
+    def book_params
+      params.require(:book).permit(:title, :author=>[])
+    end
+```
+
 Now every time you save the form you'll get one more additional author. However you get this author even if you haven't filled any value in. Let's update the BooksController to not save authors that don't have names.
+
 
 ```ruby
 # app/controllers/books_controller.rb
@@ -148,28 +138,21 @@ Now every time you save the form you'll get one more additional author. However 
   def update
     @book.attributes = book_params
     @book.author = params[:book][:author].select { |a| a.present? }
-    @book.save
-    respond_with(@book)
+    respond_to do |format|
+      if @book.save
+        format.html { redirect_to @book, notice: 'Book was successfully updated.' }
+        format.json { render :show, status: :ok, location: @book }
+      else
+        format.html { render :edit }
+        format.json { render json: @book.errors, status: :unprocessable_entity }
+      end
+    end
   end
 
 ```
 
 *Note:* This still doesn't cover the case where you want to _add_ more than one additional Author to a Book.  That goes beyond the scope of this tutorial because it requires javascript (or a multi-page workflow).
 
-> #### Rails 4-only step
->
-> Update the `book_params` method in `app/controllers/books_controller.rb` from
-> ```ruby
->     def book_params
->       params.require(:book).permit(:title, :author)
->     end
-> ```
-> to
-> ```ruby
->     def book_params
->       params.require(:book).permit(:title, :author=>[])
->     end
-> ```
 
 ### Step 6: Try out multiple authors
 
