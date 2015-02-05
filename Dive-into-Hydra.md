@@ -41,7 +41,7 @@ Your system should have the following installed to successfully complete this tu
 You've completed the main tutorial, the following lessons can be completed in any order based on your interests:  
 
 1. [[Lesson: Define Relationships Between Objects]]  
-1. [[Lesson: Adding Content Datastreams]]  
+1. [[Lesson: Adding attached Files]]  
 1. [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]]  
 
 # Next Steps
