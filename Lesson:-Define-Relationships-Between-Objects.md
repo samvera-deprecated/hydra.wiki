@@ -36,7 +36,7 @@ Now we'll add this line to the Page class:
   belongs_to :book, predicate: ActiveFedora::RDF::Fcrepo::RelsExt.isPartOf
 ```
 
- with the exception of the line we just added ```belongs_to :book```.  This establishes a relationship between the book and page model nearly the same as you would do with ActiveRecord.  In ActiveFedora, we have to add the :property attribute as well.  Relationships are stored as RDF within the RELS-EXT datastream.  The :property is actually an RDF predicate. 
+This line establishes a relationship between the book and page model nearly the same as you would do with ActiveRecord.  In ActiveFedora, we have to add the :property attribute as well.  Relationships are stored as RDF within the RELS-EXT datastream.  The :property is actually an RDF predicate. 
 
 ### Step 3: Make Books aware of their Pages
 
