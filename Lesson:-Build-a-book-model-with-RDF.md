@@ -103,7 +103,7 @@ b.id
 
 ### Step 4: See what your Book objects look like in Fedora and Solr
 
-If we go to the URI of your object (see previous console session) we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
+If we go to the URI of your object in a browser, we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
 ![screen shot 2015-02-04 at 3 00 07 pm](https://cloud.githubusercontent.com/assets/92044/6049601/9962014c-ac7e-11e4-873e-2c01014ee699.png)
 
