@@ -101,8 +101,6 @@ b.id
 => "test-1"
 ```
 
-Once you're done, exit the console by typing ```exit```
-
 ### Step 4: See what your Book objects look like in Fedora and Solr
 
 If we go to the URI of your object (see previous console session) we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
@@ -170,6 +168,8 @@ b.to_solr
 ```
 
 As you can see, the the author and title values are not indexed (excluding `object_profile_ssm`).
+
+Once you're done, exit the console by typing ```exit```
 
 ### Step 6: Change how your Book metadata are indexed into Solr
 
