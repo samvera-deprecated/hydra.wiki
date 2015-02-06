@@ -107,7 +107,7 @@ If we go to the URI of your object in a browser, we should see what it looks lik
 
 ![screen shot 2015-02-04 at 3 00 07 pm](https://cloud.githubusercontent.com/assets/92044/6049601/9962014c-ac7e-11e4-873e-2c01014ee699.png)
 
-Let's also see that this book has been ingested into the Solr search index.  You'll use a url like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session .  In my example I'd use [[http://localhost:8983/solr/select?q=test-1]]  It should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
+Let's also see that this book has been ingested into the Solr search index. In my example I used [[http://localhost:8983/solr/select?q=test-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. It should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
 
 ```xml
 <?xml version="1.0"?>
