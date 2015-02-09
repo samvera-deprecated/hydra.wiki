@@ -11,11 +11,11 @@ The tutorial also mentions using [Ruby Version Manager](http://rvm.io), a.k.a RV
 
 # System Requirements
 Your system should have the following installed to successfully complete this tutorial:
-+ [ruby](http://www.ruby-lang.org/en/) >= 2.1
-+ [rubygems](http://rubygems.org/) >= 2.2.3
-+ [rails](http://rubyonrails.org/)  ~> 4.2
++ [Ruby](http://www.ruby-lang.org/en/) >= 2.1
++ [Rubygems](http://rubygems.org/) >= 2.2.3
++ [Rails](http://rubyonrails.org/)  ~> 4.2
 + [git](http://git-scm.com/)
-+ [java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) Development Kit >= 7  
++ [Java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) Development Kit >= 7  
 
 > *Note:* these requirements are specific to this tutorial, please check the Hydra README.md for additional version compatibility information.
 
