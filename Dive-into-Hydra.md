@@ -15,7 +15,7 @@ Your system should have the following installed to successfully complete this tu
 + [rubygems](http://rubygems.org/) >= 2.2.3
 + [rails](http://rubyonrails.org/)  ~> 4.2
 + [git](http://git-scm.com/)
-+ [java](http://www.java.com/en/) runtime >= 7  
++ [java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) Development Kit >= 7  
 
 > *Note:* these requirements are specific to this tutorial, please check the Hydra README.md for additional version compatibility information.
 
