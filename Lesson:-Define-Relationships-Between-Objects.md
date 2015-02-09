@@ -73,7 +73,7 @@ b.pages
 Let's look at the RDF that active-fedora uses to represent these relationships. To see that content, either output it on the command line like this:
 
 ```ruby
-puts puts p.resource.dump(:ttl)
+puts p.resource.dump(:ttl)
 ```
 Alternatively, look at the resource in your browser at [http://127.0.0.1:8983/fedora/rest/dev/test-2](http://127.0.0.1:8983/fedora/rest/dev/test-2)  (You might need to change the pid in the URL if your page's id isn't test-2)
 
