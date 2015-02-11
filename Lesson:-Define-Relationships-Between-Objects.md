@@ -26,7 +26,7 @@ end
 
 ```
 
-This is very similar to how our Book class looks, we're just adding different attributes with different predicates.
+This is very similar to how our Book class looks, we're just adding different attributes defined by different predicates.  I.E. a Book has an _author_ and a _title_, a Page has a _number_ and _text_.
 
 ### Step 2: Create a Page model and make Pages aware of which Book they belong to
 
