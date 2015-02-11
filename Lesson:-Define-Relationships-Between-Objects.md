@@ -111,7 +111,7 @@ Now that we've added page relationships, it's a great time to commit to git:
 
 ```text
 git add .
-git commit -m "Created a book page model with relationship to the book model"
+git commit -m "Created a page model with relationship to the book model"
 ```
 
 # Next Step
