@@ -12,13 +12,29 @@ In this case, we'll add a file where we can store a pdf of a page.
 
 ### Step 1: Add a "pageContent" file resource to the Page model
 
-In our Page model ```app/models/page.rb```, we'll add the following line underneath our descMetadata datastream:
+In our Page model `app/models/page.rb`, we'll add the following line before the end of the class definition:
 
 ```ruby
 contains "pageContent"
 ```
 
 Now we have a resource called "pageContent" that can hold any kind of file we wish to add to it.  
+
+**NOTE:** The order of the property, relationship, and attachment (contains) statements within the class definition is not important.  The edited version of  `app/models/page.rb` should look something like the version below, but the _title_, _number_, _belongs-to-book_, and _pageContent_ statements can come in any order.  We've jumbled things up for demonstration purposes - in real life, we'd probably have some convention that made the code easier to read.
+
+```ruby
+class Page < ActiveFedora::Base
+  contains "pageContent"
+  property :text, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageText'), multiple: false do |index|
+    index.as :stored_searchable
+  end
+  belongs_to :book, predicate: ActiveFedora::RDF::Fcrepo::RelsExt.isPartOf
+  property :number, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageNumber'), multiple: false do |index|
+    index.as :stored_searchable
+    index.type :integer
+  end
+end
+```
 
 ### Step 2: In the console, add a file to a Page object and save it
 
