@@ -130,8 +130,8 @@ Let's also see that this book has been ingested into the Solr search index. If y
       <str name="id">test-1</str>
       <arr name="object_profile_ssm">
         <str>
-{"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}
-</str>
+          {"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}
+        </str>
       </arr>
       <long name="_version_">1492211308347523072</long>
       <date name="timestamp">2015-02-04T20:59:59.422Z</date>
