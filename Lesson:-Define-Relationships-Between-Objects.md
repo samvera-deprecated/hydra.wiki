@@ -15,30 +15,27 @@ Next we're going to add a Page model.  We'll start by creating another simple mo
 
 ```ruby
 class Page < ActiveFedora::Base
+  
   property :number, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageNumber'), multiple: false do |index|
     index.as :stored_searchable
     index.type :integer
   end
+  
   property :text, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageText'), multiple: false do |index|
     index.as :stored_searchable
   end
+
+  belongs_to :book, predicate: ActiveFedora::RDF::Fcrepo::RelsExt.isPartOf
+
 end
 
 ```
 
-This is very similar to how our Book class looks, we're just adding different attributes defined by different predicates.  I.E. a Book has an _author_ and a _title_, a Page has a _number_ and _text_.
+This is very similar to how our Book class looks, we're just adding different attributes defined by different predicates.  I.E. a Book has an _author_ and a _title_, while a Page has a _number_ and _text_.
 
-### Step 2: Create a Page model and make Pages aware of which Book they belong to
+The final line in the page example establishes a relationship between the page and book models.  This works very similarly to the way you would define the relationship with ActiveRecord.  In ActiveFedora, we have to add the :predicate attribute as well that describes the type of relationship.
 
-Now we'll add this line to the Page class: 
-
-```ruby
-  belongs_to :book, predicate: ActiveFedora::RDF::Fcrepo::RelsExt.isPartOf
-```
-
-This line establishes a relationship between the book and page model nearly the same as you would do with ActiveRecord.  In ActiveFedora, we have to add the :property attribute as well.  Relationships are stored as RDF within the RELS-EXT datastream.  The :property is actually an RDF predicate. 
-
-### Step 3: Make Books aware of their Pages
+### Step 2: Make Books aware of their Pages
 
 Let's edit the Book class in ```app/models/book.rb``` and add the other half of the relationship:
 
@@ -47,7 +44,7 @@ Let's edit the Book class in ```app/models/book.rb``` and add the other half of 
   has_many :pages
 ```
 
-### Step 4: In the Console, manipulate relationships between Book and Page objects
+### Step 3: In the Console, manipulate relationships between Book and Page objects
 
 Save your changes and then reopen the rails console. Now we ought to be able to create some associations.
 
@@ -59,9 +56,7 @@ p = Page.new(id: "test-2", number: 1, text: "Happy families are all alike; every
 p.book = b
  => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
 p.save
- => true 
-b.reload
- => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
+ => true
 b.pages
  => [#<Page id: "test-2", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.", book_id: "test-1">]
 ```
