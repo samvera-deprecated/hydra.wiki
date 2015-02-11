@@ -9,7 +9,7 @@ The syntax for declaring relationships between ActiveFedora models is the same s
 
 # Steps
 
-### Step 1: Create an OM Terminology for Page metadata
+### Step 1: Define a Page object model
 
 Next we're going to add a Page model.  We'll start by creating another simple model.  This time open ```app/models/page.rb``` and add this content:
 
