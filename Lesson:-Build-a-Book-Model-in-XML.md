@@ -42,11 +42,6 @@ class BookMetadata < ActiveFedora::OmDatastream
     Nokogiri::XML.parse("<fields/>")
   end
 
-  def prefix
-    # set a datastream prefix if you need to namespace terms that might occur in multiple data streams 
-    ""
-  end
-
 end
 ```
 
@@ -64,7 +59,7 @@ $> rails console
 
 (Or you can abbreviate this as ```rails c```.)
 
-You should see something like `Loading development environment (Rails 3.2.11)`.  Now you're in a "[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)", or *interactive ruby console* that has all of your Rails application's code and configuration loaded. 
+You should see something like `Loading development environment (Rails 4.2.0)`.  Now you're in a "[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)", or *interactive ruby console* that has all of your Rails application's code and configuration loaded. 
 
 ### Step 3: In the console, create Datastream objects that use your OM Terminology
 
@@ -72,13 +67,13 @@ Let's create a new BookMetadata instance. I've shown the expected output after e
 
 ```text
 d = BookMetadata.new
- => #<BookMetadata @pid="" @dsid="" @controlGroup="X" changed="false" @mimeType="text/xml" > 
+ => #<BookMetadata uri="" >
 d.title = "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know."
  => "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know." 
 d.author = "Horn, Zoia"
  => "Horn, Zoia" 
 d.to_xml
- => "<fields>\n  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>\n  <author>Horn, Zoia</author>\n</fields>"
+ => "<?xml version=\"1.0\"?>\n<fields>\n  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>\n  <author>Horn, Zoia</author>\n</fields>"
 ```
 
 Once you're done, exit the console by typing ```exit```
@@ -105,16 +100,16 @@ We've defined our Book model to use the BookMetadata for its datastream called '
 Now we'll open the `rails console` again and see how to work with our book.
 
 ```text
-b = Book.create(title: 'Anna Karenina', author: 'Tolstoy, Leo')
- => #<Book pid:"changeme:1", title:["Anna Karenina"], author:["Tolstoy, Leo"]> 
+b = Book.create(id: 'test-1', title: 'Anna Karenina', author: 'Tolstoy, Leo')
+ => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
 ```
 
-We've created a new Book object in the repository.  You can see that it has a pid (Fedora Commons persistence identifier) of 'changeme:1'.  Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
+We've created a new Book object in the repository. Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
 
 
 ```text
 b.descMetadata
- => #<BookMetadata @pid="changeme:1" @dsid="descMetadata" @controlGroup="M" changed="false" @mimeType="text/xml" > 
+ => #<BookMetadata uri="http://127.0.0.1:8983/fedora/rest/dev/test-1/descMetadata" > 
 b.title
  => "Anna Karenina" 
 b.author
@@ -133,56 +128,55 @@ b.save
 
 ### Step 6: See what your Book objects look like in Fedora and Solr
 
-If we go to [[http://localhost:8983/fedora/objects/changeme:1]] we should see what it looks like in fedora.  Note especially that the xml datastream has been ingested [[http://localhost:8983/fedora/objects/changeme:1/datastreams/descMetadata/content]].  The content of that datastream should look like this in your browser:
+If we go to [[http://localhost:8983/fedora/rest/dev/test-1]] we should see what it looks like in fedora.  If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-1]] - the generic pattern looks like this: http://localhost:8983/solr/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our Book model to add the book metadata to the solr document.
 
 ```xml
-<fields>
-  <title>Anna Karenina</title>
-  <author>Tolstoy, Leo</author>
-</fields>
-```
-
-Let's also see that this book has been ingested into the Solr search index. [[http://localhost:8983/solr/select?q=changeme:1]].  It should look like the sample below.  Note that, at this point, the title and author have not been stored in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our BookMetadata datastream to add the book metadata to the solr document.
-
-```xml
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <response>
   <lst name="responseHeader">
     <int name="status">0</int>
-    <int name="QTime">3</int>
+    <int name="QTime">193</int>
     <lst name="params">
-      <str name="q">changeme:4</str>
+      <str name="q">test-1</str>
     </lst>
   </lst>
-  <result name="response" numFound="1" start="0" maxScore="0.05991731">
+  <result name="response" numFound="1" start="0" maxScore="0.029457245">
     <doc>
-      <date name="system_create_dtsi">2013-05-06T16:22:39Z</date>
-      <date name="system_modified_dtsi">2013-05-06T16:22:39Z</date>
-      <arr name="active_fedora_model_ssim">
-        <str>Book</str>
-      </arr>
-      <str name="id">changeme:4</str>
+      <date name="system_create_dtsi">2015-02-24T23:21:53Z</date>
+      <date name="system_modified_dtsi">2015-02-24T23:21:53Z</date>
+      <str name="active_fedora_model_ssi">Book</str>
+      <arr name="has_model_ssim"><str>Book</str></arr>
+      <str name="id">test-1</str>
       <arr name="object_profile_ssm">
-        <str>{"datastreams":{"RELS-EXT":{"dsLabel":"Fedora Object-to-Object Relationship Metadata","dsVersionID":"RELS-EXT.0","dsCreateDate":"2013-05-06T16:22:40Z","dsState":"A","dsMIME":"application/rdf+xml","dsFormatURI":null,"dsControlGroup":"X","dsSize":277,"dsVersionable":true,"dsInfoType":null,"dsLocation":"changeme:4+RELS-EXT+RELS-EXT.0","dsLocationType":null,"dsChecksumType":"DISABLED","dsChecksum":"none"},"descMetadata":{"dsLabel":null,"dsVersionID":"descMetadata.0","dsCreateDate":"2013-05-06T16:22:41Z","dsState":"A","dsMIME":"text/xml","dsFormatURI":null,"dsControlGroup":"M","dsSize":81,"dsVersionable":true,"dsInfoType":null,"dsLocation":"changeme:4+descMetadata+descMetadata.0","dsLocationType":"INTERNAL_ID","dsChecksumType":"DISABLED","dsChecksum":"none"},"rightsMetadata":{}},"objLabel":null,"objOwnerId":"fedoraAdmin","objModels":["info:fedora/fedora-system:FedoraObject-3.0"],"objCreateDate":"2013-05-06T16:22:39Z","objLastModDate":"2013-05-06T16:22:39Z","objDissIndexViewURL":"http://localhost:8983/fedora/objects/changeme%3A4/methods/fedora-system%3A3/viewMethodIndex","objItemIndexViewURL":"http://localhost:8983/fedora/objects/changeme%3A4/methods/fedora-system%3A3/viewItemIndex","objState":"A"}</str>
+        <str>{"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}</str>
       </arr>
-      <arr name="has_model_ssim">
-        <str>info:fedora/afmodel:Book</str>
-      </arr>
-      <date name="timestamp">2013-05-06T16:22:58.397Z</date>
-      <float name="score">0.05991731</float>
+      <long name="_version_">1494032507951120384</long>
+      <date name="timestamp">2015-02-24T23:27:10.708Z</date>
+      <float name="score">0.029457245</float>
     </doc>
   </result>
   <lst name="facet_counts">
     <lst name="facet_queries"/>
     <lst name="facet_fields">
-      <lst name="active_fedora_model_ssi"/>
+      <lst name="active_fedora_model_ssi"><int name="Book">1</int>
+      </lst>
       <lst name="object_type_si"/>
     </lst>
     <lst name="facet_dates"/>
     <lst name="facet_ranges"/>
+    <lst name="facet_intervals"/>
+  </lst>
+  <lst name="spellcheck">
+    <lst name="suggestions">
+      <bool name="correctlySpelled">true</bool>
+    </lst>
   </lst>
 </response>
 ```
+
+In the next step we will modify our BookMetadata datastream to add the book metadata to the solr document.
+
+
 ### Step 7: See how your Book metadata are indexed into Solr
 
 
@@ -218,15 +212,15 @@ To make the BookMetadata Terminology index the author and title fields, you need
 Now, **restart the rails console** and we can load the object we previously created:
 
 ```text
-b = Book.find('changeme:1')
- => #<Book pid:"changeme:1", title:"Anna Karenina", author:"Tolstoy, Leo">
+b = Book.find('test-1')
+ => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo">
 ```
 
 Check and see that to_solr includes the title and author fields.
 
 ```text
 b.descMetadata.to_solr
- => {"title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]} 
+ => {"title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]}
 ```
 Now when you call `.to_solr` on a BookMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
@@ -237,17 +231,17 @@ Now we'll call the ```update_index``` method, which republishes the Solr documen
 
 ```text
 b.update_index
- => {"responseHeader"=>{"status"=>0, "QTime"=>25}} 
+ => {"responseHeader"=>{"status"=>0, "QTime"=>44}}
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=changeme:1]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-1]]) you should see that these fields have been added to the solr_document:
 
 ```xml
-<arr name="title_tesim">
-    <str>Anna Karenina</str>
+<arr name="desc_metadata__title_tesim">
+  <str>Anna Karenina</str>
 </arr>
-<arr name="author_tesim">
-    <str>Tolstoy, Leo</str>
+<arr name="desc_metadata__author_tesim">
+  <str>Tolstoy, Leo</str>
 </arr>
 ```
 
