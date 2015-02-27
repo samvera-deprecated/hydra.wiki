@@ -76,10 +76,11 @@ git add .gitignore
 git commit -m "Adds /jetty to .gitignore"
 ```
 
-### Step 3: Start Jetty
+### Step 3: Configure and Start Jetty
 At the project root, type 
 
 ```text
+rake jetty:config
 rake jetty:start
 ```
 
