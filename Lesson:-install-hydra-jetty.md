@@ -63,6 +63,7 @@ This generator can trigger a very long download (over 100Mb of download).  When 
 mkdir /tmp/fcrepo4-data
 ln -s /tmp/fcrepo4-data jetty/
 ```
+_**NOTE**_ you'll have to repeat these steps any time you run `rake jetty:clean`
 >
 
 ### Step 2: Make git ignore the jetty directory
