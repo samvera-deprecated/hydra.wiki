@@ -64,6 +64,7 @@ mkdir /tmp/fcrepo4-data
 ln -s /tmp/fcrepo4-data jetty/
 ```
 >
+
 ### Step 2: Make git ignore the jetty directory
 
 We want git to ignore the jetty directory for the same reasons that we don't check our development databases into git -- because it's big and bulky and you don't actually need other developers to have exact copies of your jetty as long as they have all the other code. 
