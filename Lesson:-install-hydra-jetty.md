@@ -57,14 +57,13 @@ This generator can trigger a very long download (over 100Mb of download).  When 
 #	jetty/
 ```
 
->### Step 1a: (Virtual Machines only) Move the Fedora data directory to a non-shared directory
-
->This step is _only_ necessary if you are running jetty from a shared folder within a VM.  File sharing in some VMs is not compatible with the file locking mechanism Fedora 4 uses, so you'll need to move your Fedora data directory to a directory that isn't shared with the host machine:
+>
+**VM Tip**: _Only_ necessary if you are running jetty from a shared folder within a Virtual Machine.  File sharing in some VMs is not compatible with the file locking mechanism Fedora 4 uses, so you'll need to point your Fedora data directory to a directory that isn't shared with the host machine:
 ```bash
 mkdir /tmp/fcrepo4-data
 ln -s /tmp/fcrepo4-data jetty/
 ```
-
+>
 ### Step 2: Make git ignore the jetty directory
 
 We want git to ignore the jetty directory for the same reasons that we don't check our development databases into git -- because it's big and bulky and you don't actually need other developers to have exact copies of your jetty as long as they have all the other code. 
