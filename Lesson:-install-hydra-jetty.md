@@ -18,7 +18,7 @@ For developer environments, we have created a package called hydra-jetty which p
 Use the hydra:jetty generator to install the hydra-jetty package by running:
 
 >
-**TIP** hydra-jetty is a very large download.  If you are completing this lesson as part of a workshop, the facilitator may have a copy of hydra-jetty that you can load from a flash-drive rather than downloading over the internet. The workshop facilitator will provide alternate instructions for this step; probably something like `cp ../v8.1.1.zip tmp/`
+**TIP** hydra-jetty is a very large download.  If you are completing this lesson as part of a workshop, the facilitator may have a copy of hydra-jetty that you can load from a flash-drive rather than downloading over the internet. The workshop facilitator will provide alternate instructions for this step; probably something like `cp ../master.zip tmp/`
 >
 
 ```text
@@ -27,7 +27,7 @@ rails g hydra:jetty
 This generator is provided by the hydra-core gem.
 
 >
-**WINDOWS TIP**:  Currently this rake task doesn't work on Windows (see [jettywrapper issue #14](https://github.com/projecthydra/jettywrapper/issues/14) for status).  Workaround: Download https://github.com/projecthydra/hydra-jetty/archive/v8.1.1.zip, unpack it, and move the unpacked 'jetty' directory to the root of your application.
+**WINDOWS TIP**:  Currently this rake task doesn't work on Windows (see [jettywrapper issue #14](https://github.com/projecthydra/jettywrapper/issues/14) for status).  Workaround: Download https://github.com/projecthydra/hydra-jetty/archive/master.zip, unpack it, and move the unpacked 'jetty' directory to the root of your application.
 >  
 
 &nbsp;   
