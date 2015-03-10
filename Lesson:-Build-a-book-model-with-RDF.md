@@ -83,7 +83,7 @@ puts b.resource.dump(:ttl)
 => nil
 ```
 
-We've created a new Book object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/test-1'.  Because you set title and author you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new Book object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/test-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title and author you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```text
 b.author
