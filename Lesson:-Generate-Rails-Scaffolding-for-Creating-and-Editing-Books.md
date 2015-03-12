@@ -159,7 +159,7 @@ Now every time you save the form you'll get one more additional author. However 
 Start up the rails console and run the following commands to add a second author to our book.
 
 ```ruby
-b = Book.find('changeme:1')
+b = Book.find('test-1')
 b.author += ['Some other author']
 b.save
 ```
