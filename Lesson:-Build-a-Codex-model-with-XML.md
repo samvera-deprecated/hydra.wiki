@@ -1,36 +1,36 @@
 # Goals
-* Define a simple OM (Opinionated Metadata) Terminology for Book Metadata that we will track as XML Datastreams
+* Define a simple OM (Opinionated Metadata) Terminology for Codex Metadata that we will persist as an XML Datastream
 * Start the Rails console and run code interactively in the console
 * Create Datastream objects that use your OM Terminology
-* Define an ActiveFedora Model for Book objects 
-* Declare a Datastream called descMetadata on your Book model and make it use your Book Metadata Terminology
-* Delegate methods from Book objects to their descMetadata Datastream
-* Create Book objects that use your Book Model
+* Define an ActiveFedora Model for Codex objects 
+* Declare a Datastream called descMetadata on your Codex model and make it use your Codex Metadata Terminology
+* Delegate methods from Codex objects to their descMetadata Datastream
+* Create Codex objects that use your Codex Model
 * See how an object has been indexed into Solr
 * See how & where objects and metadata are stored in Fedora
 * Use OM to Manage how your Metadata is indexed in Solr
 * Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
 
 # Explanation
-In Fedora an object can have many 'datastreams' which are either content for the object or metadata about the object. We are going to create a 'book' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the book.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
+In Fedora 4 an object can have many attachments.  Fedora 4 attachments work very similarly to Fedora 3 data streams, but are generalized to support any type of binary attachment. We are going to create a 'codex' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the codex.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
 
 Once you've created an object and saved it in Fedora, you also want to be able to search for it in Solr.  ActiveFedora and OM make it easy to get your metadata into Solr and manage if/when/how your metadata is indexed. 
 
 # Steps
 
-### Step 1: Create an OM Terminology for Book Metadata
+### Step 1: Create an OM Terminology for Codex Metadata
 
 First we'll create a Ruby class that represents this descriptive metadata.  Make a new directory for our datastreams by typing in 
 ```bash
 $> mkdir app/models/datastreams
 ```
 
-Now we'll create a file called `app/models/datastreams/book_metadata.rb`
+Now we'll create a file called `app/models/datastreams/codex_metadata.rb`
 
 Paste the following code into that file:
 
 ```ruby
-class BookMetadata < ActiveFedora::OmDatastream
+class CodexMetadata < ActiveFedora::OmDatastream
 
   set_terminology do |t|
     t.root(path: "fields")
@@ -63,11 +63,11 @@ You should see something like `Loading development environment (Rails 4.2.0)`.  
 
 ### Step 3: In the console, create Datastream objects that use your OM Terminology
 
-Let's create a new BookMetadata instance. I've shown the expected output after each command:
+Let's create a new CodexMetadata instance. I've shown the expected output after each command:
 
 ```text
-d = BookMetadata.new
- => #<BookMetadata uri="" >
+d = CodexMetadata.new
+ => #<CodexMetadata uri="" >
 d.title = "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know."
  => "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know." 
 d.author = "Horn, Zoia"
@@ -79,13 +79,13 @@ d.to_xml
 Once you're done, exit the console by typing ```exit```
 
 
-### Step 4: Define a Book Model
+### Step 4: Define a Codex Object Model
 
-Now let's create a model that uses this datastream.  Create a new file at `app/models/book.rb`. We'll paste in this code:
+Now let's create a model that uses this datastream.  Create a new file at `app/models/codex.rb`. We'll paste in this code:
 
 ```ruby
-class Book < ActiveFedora::Base
-  has_metadata 'descMetadata', type: BookMetadata
+class Codex < ActiveFedora::Base
+  has_metadata 'descMetadata', type: CodexMetadata
 
   has_attributes :title, datastream: 'descMetadata', multiple: false
   has_attributes :author, datastream: 'descMetadata', multiple: false
@@ -100,35 +100,35 @@ We've defined our Book model to use the BookMetadata for its datastream called '
 Now we'll open the `rails console` again and see how to work with our book.
 
 ```text
-b = Book.create(id: 'test-1', title: 'Anna Karenina', author: 'Tolstoy, Leo')
- => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
+c = Codex.create(id: 'test-2', title: 'On the Equilibrium of Planes', author: 'Archimedes of Syracuse')
+ => #<Codex id: "test-2", title: "Anna Karenina", author: "Tolstoy, Leo"> 
 ```
 
-We've created a new Book object in the repository. Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
+We've created a new Codex object in the repository. Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
 
 
 ```text
-b.descMetadata
- => #<BookMetadata uri="http://127.0.0.1:8983/fedora/rest/dev/test-1/descMetadata" > 
-b.title
- => "Anna Karenina" 
-b.author
- => "Tolstoy, Leo"
-b.descMetadata.title
- => ["Anna Karenina"] 
-b.descMetadata.author
- => ["Tolstoy, Leo"] 
+c.descMetadata
+ => #<CodexMetadata uri="http://127.0.0.1:8983/fedora/rest/dev/test-1/descMetadata" > 
+c.title
+ => "Archimedes of Syracuse" 
+c.author
+ => "Archimedes of Syracuse"
+c.descMetadata.title
+ => ["Archimedes of Syracuse"] 
+c.descMetadata.author
+ => ["Archimedes of Syracuse"] 
 ```
 
 Now, we need to save it to fedora
 
 ```ruby
-b.save
+c.save
 ```
 
-### Step 6: See what your Book objects look like in Fedora and Solr
+### Step 6: See what your Codex objects look like in Fedora and Solr
 
-If we go to [[http://localhost:8983/fedora/rest/dev/test-1]] we should see what it looks like in fedora.  If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-1]] - the generic pattern looks like this: http://localhost:8983/solr/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our Book model to add the book metadata to the solr document.
+If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our Codex model to add the codex metadata to the solr document.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -144,11 +144,11 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-1]] we should see what 
     <doc>
       <date name="system_create_dtsi">2015-02-24T23:21:53Z</date>
       <date name="system_modified_dtsi">2015-02-24T23:21:53Z</date>
-      <str name="active_fedora_model_ssi">Book</str>
-      <arr name="has_model_ssim"><str>Book</str></arr>
-      <str name="id">test-1</str>
+      <str name="active_fedora_model_ssi">Codex</str>
+      <arr name="has_model_ssim"><str>Codex</str></arr>
+      <str name="id">test-2</str>
       <arr name="object_profile_ssm">
-        <str>{"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}</str>
+        <str>{"id":"test-2","title":"Anna Karenina","author":"Tolstoy, Leo"}</str>
       </arr>
       <long name="_version_">1494032507951120384</long>
       <date name="timestamp">2015-02-24T23:27:10.708Z</date>
@@ -174,22 +174,22 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-1]] we should see what 
 </response>
 ```
 
-In the next step we will modify our BookMetadata datastream to add the book metadata to the solr document.
+In the next step we will modify our CodexMetadata datastream to add the codex metadata to the solr document.
 
 
-### Step 7: See how your Book metadata are indexed into Solr
+### Step 7: See how your Codex metadata are indexed into Solr
 
 
 The to_solr method is what generates the solr document for your objects and their datastreams.  To see the full solr document for the book we created, call
 
 ```text
-b.to_solr
+c.to_solr
 ```
 
 To see just the part of the solr document that comes from the descMetadata datastream (which has our book title and author), call
 
 ```text
-b.descMetadata.to_solr
+c.descMetadata.to_solr
  => {} 
 ```
 
@@ -197,7 +197,7 @@ As you can see, the descMetadata datastream is returning an empty Hash, meaning 
 
 ### Step 8: Change how your Book metadata are indexed into Solr
 
-To make the BookMetadata Terminology index the author and title fields, you need to reopen `app/models/datastreams/book_metadata.rb` and change the terminology section to look like this:
+To make the BookMetadata Terminology index the author and title fields, you need to reopen `app/models/datastreams/codex_metadata.rb` and change the terminology section to look like this:
 
 ```ruby
   set_terminology do |t|
