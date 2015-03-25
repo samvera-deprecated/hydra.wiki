@@ -237,10 +237,10 @@ Now that we've got our model working, it's a great time to commit to git:
 
 ```text
 git add .
-git commit -m "Created a book model"
+git commit -m "Create a book model using RDF"
 ```
 
 # Next Step
-Go on to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
+If you want to learn about modeling similar data in XML, proceed to [[Lesson: Build a Manuscript model with XML]]; otherwise, go on directly to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
 
 If you want to learn about creating and storing metadata in XML documents go on to [[Lesson: Build a Book Model in XML]]
