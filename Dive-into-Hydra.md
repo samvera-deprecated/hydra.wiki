@@ -35,7 +35,7 @@ Your system should have the following installed to successfully complete this tu
 1. [[Lesson: Install hydra-jetty]]
 1. [[Lesson: Start the Application & Search for Results]]
 1. [[Lesson: Build a Book model with RDF]]
-1. [[Lesson: Build a Manuscript model with XML]]
+1. [[Lesson: Build a Codex model with XML]]
 1. [[Lesson: Make Blacklight Return Search Results]]
 
 ## Bonus
