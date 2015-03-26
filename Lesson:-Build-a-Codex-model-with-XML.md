@@ -148,7 +148,7 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what 
       <arr name="has_model_ssim">
         <str>Codex</str>
       </arr>
-      <str name="id">test-3</str>
+      <str name="id">test-2</str>
       <arr name="object_profile_ssm">
         <str>{"id":"test-2","title":"On the Equilibrium of Planes","author":"Archimedes of Syracuse"}</str>
       </arr>
