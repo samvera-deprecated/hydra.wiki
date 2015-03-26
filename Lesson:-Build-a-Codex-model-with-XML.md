@@ -135,30 +135,33 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what 
 <response>
   <lst name="responseHeader">
     <int name="status">0</int>
-    <int name="QTime">193</int>
+    <int name="QTime">3</int>
     <lst name="params">
-      <str name="q">test-1</str>
+      <str name="q">test-2</str>
     </lst>
   </lst>
   <result name="response" numFound="1" start="0" maxScore="0.029457245">
     <doc>
-      <date name="system_create_dtsi">2015-02-24T23:21:53Z</date>
-      <date name="system_modified_dtsi">2015-02-24T23:21:53Z</date>
+      <date name="system_create_dtsi">2015-03-26T03:39:04Z</date>
+      <date name="system_modified_dtsi">2015-03-26T03:39:04Z</date>
       <str name="active_fedora_model_ssi">Codex</str>
-      <arr name="has_model_ssim"><str>Codex</str></arr>
-      <str name="id">test-2</str>
-      <arr name="object_profile_ssm">
-        <str>{"id":"test-2","title":"Anna Karenina","author":"Tolstoy, Leo"}</str>
+      <arr name="has_model_ssim">
+        <str>Codex</str>
       </arr>
-      <long name="_version_">1494032507951120384</long>
-      <date name="timestamp">2015-02-24T23:27:10.708Z</date>
+      <str name="id">test-3</str>
+      <arr name="object_profile_ssm">
+        <str>{"id":"test-2","title":"On the Equilibrium of Planes","author":"Archimedes of Syracuse"}</str>
+      </arr>
+      <long name="_version_">1496676372795359232</long>
+      <date name="timestamp">2015-03-26T03:50:16.707Z</date>
       <float name="score">0.029457245</float>
     </doc>
   </result>
   <lst name="facet_counts">
     <lst name="facet_queries"/>
     <lst name="facet_fields">
-      <lst name="active_fedora_model_ssi"><int name="Book">1</int>
+      <lst name="active_fedora_model_ssi">
+        <int name="Codex">1</int>
       </lst>
       <lst name="object_type_si"/>
     </lst>
