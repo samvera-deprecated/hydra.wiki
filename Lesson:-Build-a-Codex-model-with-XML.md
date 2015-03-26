@@ -101,7 +101,7 @@ Now we'll open the `rails console` again and see how to work with our book.
 
 ```text
 c = Codex.create(id: 'test-2', title: 'On the Equilibrium of Planes', author: 'Archimedes of Syracuse')
- => #<Codex id: "test-2", title: "Anna Karenina", author: "Tolstoy, Leo"> 
+ => #<Codex id: "test-2", title: "On the Equilibrium of Planes", author: "Archimedes of Syracuse"> 
 ```
 
 We've created a new Codex object in the repository. Because you set title and author to delegate to the descMetadata datastream, they are stored in that datastream's XML and can be accessed either through the delegated methods on the Book, or by going specifically to the datastream. 
@@ -120,11 +120,7 @@ c.descMetadata.author
  => ["Archimedes of Syracuse"] 
 ```
 
-Now, we need to save it to fedora
-
-```ruby
-c.save
-```
+Note, because we used the `.create` method the new object was automatically saved to fedora.  In general, you either need to use the `.new` method followed at some point by the `.save` OR the `.create` method to both build and save a new object.  Any time you make changes to an object, you need to call `.save` on the object to make your changes persistent.  
 
 ### Step 6: See what your Codex objects look like in Fedora and Solr
 
@@ -179,17 +175,16 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what 
 
 In the next step we will modify our CodexMetadata datastream to add the codex metadata to the solr document.
 
-
 ### Step 7: See how your Codex metadata are indexed into Solr
 
 
-The to_solr method is what generates the solr document for your objects and their datastreams.  To see the full solr document for the book we created, call
+The to_solr method is what generates the solr document for your objects and their datastreams. The solr document represents the terms that will be indexed in solr for each object. To see the full solr document for the codex we created, call
 
 ```text
 c.to_solr
 ```
 
-To see just the part of the solr document that comes from the descMetadata datastream (which has our book title and author), call
+To see just the part of the solr document that comes from the descMetadata datastream (which stores our title and author), call
 
 ```text
 c.descMetadata.to_solr
@@ -198,9 +193,9 @@ c.descMetadata.to_solr
 
 As you can see, the descMetadata datastream is returning an empty Hash, meaning that it isn't indexing the author and title values.
 
-### Step 8: Change how your Book metadata are indexed into Solr
+### Step 8: Change how your Codex metadata are indexed into Solr
 
-To make the BookMetadata Terminology index the author and title fields, you need to reopen `app/models/datastreams/codex_metadata.rb` and change the terminology section to look like this:
+To make the CodexMetadata terminology index the author and title fields, you need to reopen `app/models/datastreams/codex_metadata.rb` and change the terminology section to look like this:
 
 ```ruby
   set_terminology do |t|
@@ -210,41 +205,43 @@ To make the BookMetadata Terminology index the author and title fields, you need
   end
 ```
 
-**Note:** Because we have made changes to our Ruby code that we want to use, we need to restart the Rails console so that it will reload all of the code, including our latest changes.
+**Note:** Because we have made changes to our Ruby code that we want to use, we need to reload all of the code, including our latest changes.  There are two methods to do this:
+* Exit and restart the rails console `exit` the rails console followed by `rails c` from the shell prompt
+* Reload the application code by calling `reload!` from within the rails console itself.
 
-Now, **restart the rails console** and we can load the object we previously created:
+So, **restart the rails console** using either method and we can load the object we previously created:
 
 ```text
-b = Book.find('test-1')
- => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo">
+c = Codex.find('test-2')
+ => #<Codex id: "test-2", title: "On the Equilibrium of Planes", author: "Archimedes of Syracuse">
 ```
 
 Check and see that to_solr includes the title and author fields.
 
 ```text
-b.descMetadata.to_solr
- => {"title_tesim"=>["Anna Karenina"], "author_tesim"=>["Tolstoy, Leo"]}
+c.descMetadata.to_solr
+ => {"title_tesim"=>["On the Equilibrium of Planes"], "author_tesim"=>["Archimedes of Syracuse"]}
 ```
-Now when you call `.to_solr` on a BookMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
+Now when you call `.to_solr` on a CodexMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
 
 ### Step 9: Re-index an object in Solr
 
-Now we'll call the ```update_index``` method, which republishes the Solr document using the changes we've made.
+Now we'll call the `update_index` method, which republishes the Solr document using the changes we've made.
 
 ```text
-b.update_index
+c.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>44}}
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-1]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-2]]) you should see that these fields have been added to the solr_document:
 
 ```xml
 <arr name="desc_metadata__title_tesim">
-  <str>Anna Karenina</str>
+  <str>On the Equilibrium of Planes</str>
 </arr>
 <arr name="desc_metadata__author_tesim">
-  <str>Tolstoy, Leo</str>
+  <str>Archimedes of Syracuse</str>
 </arr>
 ```
 
@@ -252,7 +249,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 #### Why doesn't the Book show up in Blacklight?
 
-Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in the next 2 lessons.
+Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in the next lesson.
 
 ### Step 10: Commit your changes
 
@@ -260,7 +257,7 @@ Now that we've got our model working, it's a great time to commit to git:
 
 ```text
 git add .
-git commit -m "Created a book model and a datastream"
+git commit -m "Create a codex model and a datastream"
 ```
 
 # Next Step
