@@ -229,7 +229,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/selec
 
 #### Why doesn't the Book show up in Blacklight?
 
-Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in the next 2 lessons.
+Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in a subsequent lesson, but first we'll take a look at modeling a similar object using XML instead of RDF to store our metadata.
 
 ### Step 8: Commit your changes
 
@@ -241,6 +241,4 @@ git commit -m "Create a book model using RDF"
 ```
 
 # Next Step
-If you want to learn about modeling similar data in XML, proceed to [[Lesson: Build a Manuscript model with XML]]; otherwise, go on directly to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
-
-If you want to learn about creating and storing metadata in XML documents go on to [[Lesson: Build a Book Model in XML]]
+If you want to learn about modeling similar data in XML, proceed to [[Lesson: Build a codex model with XML]]; otherwise, go on directly to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
