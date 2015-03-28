@@ -90,7 +90,7 @@ Now let's create a model that uses this datastream.  Create a new file at `app/m
 
 ```ruby
 class Codex < ActiveFedora::Base
-  has_metadata 'descMetadata', type: CodexMetadata
+  contains 'descMetadata', class_name: 'CodexMetadata'
 
   has_attributes :title, datastream: 'descMetadata', multiple: false
   has_attributes :author, datastream: 'descMetadata', multiple: false
@@ -98,11 +98,11 @@ class Codex < ActiveFedora::Base
 end
 ```
 
-We've defined our Book model to use the BookMetadata for its datastream called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
+We've instructed our Codex model to use the CodexMetadata class to interpret XML metadata stored in a file attachment called 'descMetadata'.  We're telling the model to use the descMetadata as the delegate for the properties 'title' and 'author'.  We are also telling Active Fedora to treat these attributes as single values rather than as multi-valued arrays.
 
-### Step 5: In the console, create Datastream objects that use your OM Terminology and save it
+### Step 5: In the console, add metadata terms to your object using your OM Terminology.
 
-Now we'll open the `rails console` again and see how to work with our book.
+Now we'll open the `rails console` again and see how to work with our codex.
 
 ```text
 c = Codex.create(id: 'test-2', title: 'On the Equilibrium of Planes', author: 'Archimedes of Syracuse')
