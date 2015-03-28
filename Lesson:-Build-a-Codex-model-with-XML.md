@@ -8,8 +8,8 @@
 * Create Codex objects that use your Codex Model
 * See how an object has been indexed into Solr
 * See how & where objects and metadata are stored in Fedora
-* Use OM to Manage how your Metadata is indexed in Solr
-* Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
+* Define how your Metadata is indexed in Solr
+* Re-index objects into Solr (update Solr based on any changes to an object or its Model)
 
 # Explanation
 In Fedora 4 an object can have many attachments.  Fedora 4 attachments work very similarly to Fedora 3 datastreams, but are generalized to support any type of binary attachment. In this lesson, we are going to create a 'codex' object.  This object will have metadata stored as an XML attachment that describes the properties of the codex.  We'll call this attachment 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
@@ -187,31 +187,31 @@ The to_solr method is what generates the solr document for your objects and thei
 
 ```text
 c.to_solr
+ => {"system_create_dtsi"=>"2015-03-28T03:11:45Z", "system_modified_dtsi"=>"2015-03-28T03:11:45Z", "active_fedora_model_ssi"=>"Codex", "has_model_ssim"=>["Codex"], :id=>"test-2", "object_profile_ssm"=>"{\"id\":\"test-2\",\"title\":\"On the Equilibrium of Planes\",\"author\":\"Archimedes of Syracuse\"}"} 
 ```
 
-To see just the part of the solr document that comes from the descMetadata datastream (which stores our title and author), call
-
-```text
-c.descMetadata.to_solr
- => {} 
-```
-
-As you can see, the descMetadata datastream is returning an empty Hash, meaning that it isn't indexing the author and title values.
+As you can see, the author and title values are included in the object profit, but they aren't being indexed as individual terms.
 
 ### Step 8: Change how your Codex metadata are indexed into Solr
 
-To make the CodexMetadata terminology index the author and title fields, you need to reopen `app/models/datastreams/codex_metadata.rb` and change the terminology section to look like this:
+To make your codex object the author and title fields, you need to reopen `app/models/codex.rb` and specify which terms you would like indexed and how:
 
 ```ruby
-  set_terminology do |t|
-    t.root(path: "fields")
-    t.title(index_as: :stored_searchable)
-    t.author(index_as: :stored_searchable)
+class Codex < ActiveFedora::Base
+  contains 'descMetadata', class_name: 'CodexMetadata'
+
+  has_attributes :title, datastream: 'descMetadata', multiple: false  do |index|
+    index.as :stored_searchable
   end
+  has_attributes :author, datastream: 'descMetadata', multiple: false do |index|
+    index.as :stored_searchable
+  end
+
+end
 ```
 
 **Note:** Because we have made changes to our Ruby code that we want to use, we need to reload all of the code, including our latest changes.  There are two methods to do this:
-* Exit and restart the rails console `exit` the rails console followed by `rails c` from the shell prompt
+* Exit and restart the rails console: `exit` the rails console followed by `rails c` from the shell prompt
 * Reload the application code by calling `reload!` from within the rails console itself.
 
 So, **restart the rails console** using either method and we can load the object we previously created:
@@ -224,10 +224,10 @@ c = Codex.find('test-2')
 Check and see that to_solr includes the title and author fields.
 
 ```text
-c.descMetadata.to_solr
- => {"title_tesim"=>["On the Equilibrium of Planes"], "author_tesim"=>["Archimedes of Syracuse"]}
+c.to_solr
+ => {"system_create_dtsi"=>"2015-03-28T03:11:45Z", "system_modified_dtsi"=>"2015-03-28T03:11:45Z", "active_fedora_model_ssi"=>"Codex", "has_model_ssim"=>["Codex"], :id=>"test-2", "object_profile_ssm"=>"{\"id\":\"test-2\",\"title\":\"On the Equilibrium of Planes\",\"author\":\"Archimedes of Syracuse\"}", "title_tesim"=>["On the Equilibrium of Planes"], "author_tesim"=>["Archimedes of Syracuse"]} 
 ```
-Now when you call `.to_solr` on a CodexMetadata datastream it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
+Now when you call `.to_solr` on a codex it returns a solr document with fields named `title_tesim` and `author_tesim` that contain your title and author values.  Those are the field names that we will add to Blacklight's queries in [[Lesson: Make Blacklight Return Search Results]].
 
 
 ### Step 9: Re-index an object in Solr
@@ -242,19 +242,20 @@ c.update_index
 If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-2]]) you should see that these fields have been added to the solr_document:
 
 ```xml
-<arr name="desc_metadata__title_tesim">
+<arr name="title_tesim">
   <str>On the Equilibrium of Planes</str>
 </arr>
-<arr name="desc_metadata__author_tesim">
+<arr name="author_tesim">
   <str>Archimedes of Syracuse</str>
 </arr>
+
 ```
 
 **Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/projecthydra/solrizer). You can read about them in the [solrizer documentaton](https://github.com/projecthydra/hydra-head/wiki/Solr-Schema). In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
 
 #### Why doesn't the Book show up in Blacklight?
 
-Now your object is indexed properly, but it **won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in the next lesson.
+Now your object is indexed properly, but it **still won't show up in Blacklight's search results** until you've turned off access controls and added the appropriate fields to Blacklight's queries.  We cover those in the next lesson.
 
 ### Step 10: Commit your changes
 
