@@ -129,22 +129,22 @@ Note, because we used the `.create` method the new object was automatically save
 
 ### Step 6: See what your Codex objects look like in Fedora and Solr
 
-If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our Codex model to add the codex metadata to the solr document.
+If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-2 for your codex's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our codex model to add the codex metadata to the solr document.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <response>
   <lst name="responseHeader">
     <int name="status">0</int>
-    <int name="QTime">3</int>
+    <int name="QTime">2</int>
     <lst name="params">
       <str name="q">test-2</str>
     </lst>
   </lst>
   <result name="response" numFound="1" start="0" maxScore="0.029457245">
     <doc>
-      <date name="system_create_dtsi">2015-03-26T03:39:04Z</date>
-      <date name="system_modified_dtsi">2015-03-26T03:39:04Z</date>
+      <date name="system_create_dtsi">2015-03-28T03:11:45Z</date>
+      <date name="system_modified_dtsi">2015-03-28T03:11:45Z</date>
       <str name="active_fedora_model_ssi">Codex</str>
       <arr name="has_model_ssim">
         <str>Codex</str>
@@ -153,8 +153,8 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what 
       <arr name="object_profile_ssm">
         <str>{"id":"test-2","title":"On the Equilibrium of Planes","author":"Archimedes of Syracuse"}</str>
       </arr>
-      <long name="_version_">1496676372795359232</long>
-      <date name="timestamp">2015-03-26T03:50:16.707Z</date>
+      <long name="_version_">1496855143638892544</long>
+      <date name="timestamp">2015-03-28T03:11:45.868Z</date>
       <float name="score">0.029457245</float>
     </doc>
   </result>
@@ -178,7 +178,7 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what 
 </response>
 ```
 
-In the next step we will modify our CodexMetadata datastream to add the codex metadata to the solr document.
+If you completed the RDF modeling lesson, you can see that other than the object model name, the Solr output looks identical regardless of whether we use XML or RDF to store out metadata.  In the next step we will modify our CodexMetadata datastream to add the codex metadata to the solr document.
 
 ### Step 7: See how your Codex metadata are indexed into Solr
 
