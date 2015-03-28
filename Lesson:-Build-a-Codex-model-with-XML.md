@@ -1,5 +1,5 @@
 # Goals
-* Define a simple OM (Opinionated Metadata) Terminology for Codex Metadata that we will persist as an XML Datastream
+* Define a simple OM (Opinionated Metadata) Terminology for Codex Metadata that will be saved as an XML file attachment to our object (formerly known as a Datastream)
 * Start the Rails console and run code interactively in the console
 * Create Datastream objects that use your OM Terminology
 * Define an ActiveFedora Model for Codex objects 
@@ -12,7 +12,7 @@
 * Re-index objects into Solr (update Solr based on any changes to an object, its Model, or the OM Terminologies it uses)
 
 # Explanation
-In Fedora 4 an object can have many attachments.  Fedora 4 attachments work very similarly to Fedora 3 data streams, but are generalized to support any type of binary attachment. We are going to create a 'codex' object.  This object will have a metadata datastream which will contain some XML that describes the properties of the codex.  We'll call this datastream 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
+In Fedora 4 an object can have many attachments.  Fedora 4 attachments work very similarly to Fedora 3 datastreams, but are generalized to support any type of binary attachment. In this lesson, we are going to create a 'codex' object.  This object will have metadata stored as an XML attachment that describes the properties of the codex.  We'll call this attachment 'descMetadata'.  You are free to call it whatever you like, but 'descMetadata' is a loose convention that stands for 'descriptive metadata'.
 
 Once you've created an object and saved it in Fedora, you also want to be able to search for it in Solr.  ActiveFedora and OM make it easy to get your metadata into Solr and manage if/when/how your metadata is indexed. 
 
