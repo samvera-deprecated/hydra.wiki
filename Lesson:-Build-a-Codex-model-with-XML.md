@@ -72,8 +72,13 @@ d.title = "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know."
  => "ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know." 
 d.author = "Horn, Zoia"
  => "Horn, Zoia" 
-d.to_xml
- => "<?xml version=\"1.0\"?>\n<fields>\n  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>\n  <author>Horn, Zoia</author>\n</fields>"
+puts d.to_xml
+<?xml version="1.0"?>
+<fields>
+  <title>ZOIA! Memoirs of Zoia Horn, Battler for the People's Right to Know.</title>
+  <author>Horn, Zoia</author>
+</fields>
+ => nil 
 ```
 
 Once you're done, exit the console by typing ```exit```
