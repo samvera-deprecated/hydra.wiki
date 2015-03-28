@@ -35,11 +35,11 @@ Then, save the file.
 
 ### Step 2: Run a search in the CatalogController
 
-Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you search for 'Anna' you don't see any results even though we created a Book called "Anna Karenina" and indexed it in Solr in the last lesson.  
+Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the object(s) you've created using the rails console.  **HOWEVER** If you search for your title by typing part of it into your search box and then hitting enter, you don't see any results.  This happens even though you just saw results when you submitted and unconstrained (blank) search. This is because we haven't told Blacklight which fields to search against *and* Blacklight does not know which Hydra fields to search against by default.
 
 ### Step 3: Tell Blacklight which fields to use in Queries
 
-The reason why we're not getting any hits is because we haven't told Blacklight which fields to search in.  Let's fix that by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 18) to this:
+In general, we always need to tell Blacklight which fields to search in.  Let's fix that by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 18) to this:
 
 ```ruby
     config.default_solr_params = { 
@@ -49,11 +49,13 @@ The reason why we're not getting any hits is because we haven't told Blacklight 
     }
 ```
 
+> NOTE: Because we used the same names, 'author' and 'title' for both our book and codex models, blacklight will return results that match either digital object type.  We'll talk about filtering object types in one of the bonus lessons.
+
 ### Step 4: Re-run your search
 
-Save the file, and refresh your web browser. You should now see a result for "Anna Karenina" when you search for "Anna"
+Save the changes to your `catalog_controller.rb` file, and restart your web server from the terminal (Ctrl-C to stop the server and `rails server` to restart it.)  Now, in your browser, search for one of the words in your author or title fields and you should see a list of matching results.
 
-**Tip:** When you make changes like this, you *don't* need to restart the Rails server.  This is because in development mode (which is the default environment for the Rails server), the Rails server reloads any files in app/models, app/controllers, app/views, etc. for every request it receives from a browser.  This makes the server slower, but it makes life much smoother when you're actively developing and making changes.
+~~**Tip:** When you make changes like this, you *don't* need to restart the Rails server.  This is because in development mode (which is the default environment for the Rails server), the Rails server reloads any files in app/models, app/controllers, app/views, etc. for every request it receives from a browser.  This makes the server slower, but it makes life much smoother when you're actively developing and making changes.~~
 
 ### Step 5: Commit your changes
 
