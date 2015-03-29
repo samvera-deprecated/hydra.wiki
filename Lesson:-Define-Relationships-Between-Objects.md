@@ -57,14 +57,14 @@ Save your changes and then reopen the rails console. Now we ought to be able to 
 ```ruby
 b = Book.find("test-1")
  => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
-p = Page.new(id: "test-2", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.")
- => #<Page id: "test-2", number: 1, text:"Happy families are all alike; every unhappy family is unhappy in its own way."> 
+p = Page.new(id: "test-3", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.")
+ => #<Page id: "test-3", number: 1, text:"Happy families are all alike; every unhappy family is unhappy in its own way."> 
 p.book = b
  => #<Book id: "test-1", title: "Anna Karenina", author: "Tolstoy, Leo"> 
 p.save
  => true
 b.pages
- => [#<Page id: "test-2", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.", book_id: "test-1">]
+ => [#<Page id: "test-3", number: 1, text: "Happy families are all alike; every unhappy family is unhappy in its own way.", book_id: "test-1">]
 ```
 
 ### Step 4: Look at the RDF (if you want to)
@@ -76,12 +76,12 @@ Let's look at the RDF that active-fedora uses to represent these relationships. 
 ```ruby
 puts p.resource.dump(:ttl)
 ```
-Alternatively, look at the resource in your browser at [http://127.0.0.1:8983/fedora/rest/dev/test-2](http://127.0.0.1:8983/fedora/rest/dev/test-2)  (You might need to change the pid in the URL if your page's id isn't test-2)
+Alternatively, look at the resource in your browser at [http://127.0.0.1:8983/fedora/rest/dev/test-3](http://127.0.0.1:8983/fedora/rest/dev/test-3)  (You might need to change the pid in the URL if your page's id isn't test-3)
 
 Either way, you should see RDF that looks like this:
 
 ```text
-<http://127.0.0.1:8983/fedora/rest/dev/test-2> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8983/fedora/rest/dev/test-3> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -93,7 +93,7 @@ Either way, you should see RDF that looks like this:
      <http://www.jcp.org/jcr/mix/1.0referenceable>;
    <http://fedora.info/definitions/v4/repository#created> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/test-2/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/test-3/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8983/fedora/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
