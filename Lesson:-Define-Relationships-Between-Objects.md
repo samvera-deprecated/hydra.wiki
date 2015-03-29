@@ -33,6 +33,8 @@ end
 
 This is very similar to how our Book class looks, we're just adding different attributes defined by different predicates.  I.E. a Book has an _author_ and a _title_, while a Page has a _number_ and _text_.
 
+Note that we are explicitly assigning a type for the page number index.  This lets us control our indexing and searching to use integer sorting (e.g. 1,2,3,4,...9,10,11) instead of the default lexical sorting use for strings (e.g. '1','10','11','2','21','27','5','6','60').  By default, Hydra and Active Fedora assume all metadata are text values.  You can find additional information on the available indexing options in the [Solrizer ReadME](https://github.com/projecthydra/solrizer) and in the [solrizer code that defines the default indexing strategies](https://github.com/projecthydra/solrizer/blob/master/lib/solrizer/default_descriptors.rb)
+
 The final line in the page example establishes a relationship between the page and book models.  This works very similarly to the way you would define the relationship with ActiveRecord.  In ActiveFedora, we have to add the :predicate attribute as well that describes the type of relationship.
 
 ### Step 2: Make Books aware of their Pages
