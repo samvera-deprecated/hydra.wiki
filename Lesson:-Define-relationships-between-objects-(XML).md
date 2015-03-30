@@ -1,3 +1,5 @@
+> DEPRECTED: This lesson is only valid with active-fedora <=7.x, removing it from the tutorial flow for AF 9.x
+
 # Goals
 * Set up Models to represent relationships between different types of objects
 * Create and modify relationships between objects
