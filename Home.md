@@ -31,3 +31,4 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 If you are making changes to the hydra-head code itself, you will want to read
 
 - [How to Contribute](https://github.com/projecthydra/hydra/blob/master/CONTRIBUTING.md)
+- [Hackfest ideas]
