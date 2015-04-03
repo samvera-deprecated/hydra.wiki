@@ -1,0 +1,2 @@
+- AngularJS editor (replacement/substitute for hydra-editor)
+- Put Oargun metadata into Sufia
