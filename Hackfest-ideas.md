@@ -1,2 +1,3 @@
 - AngularJS editor (replacement/substitute for hydra-editor)
-- Put Oargun metadata into Sufia
+- Put Oargun metadata into a plugin/add-on for Sufia
+- Linked Data Caching - Explore Apache Stanbol maybe?
