@@ -92,8 +92,8 @@ Now let's create a model that uses this datastream.  Create a new file at `app/m
 class Codex < ActiveFedora::Base
   contains 'descMetadata', class_name: 'CodexMetadata'
 
-  has_attributes :title, datastream: 'descMetadata', multiple: false
-  has_attributes :author, datastream: 'descMetadata', multiple: false
+  property :title, delegate_to: 'descMetadata', multiple: false
+  property :author, delegate_to: 'descMetadata', multiple: false
 
 end
 ```
@@ -200,10 +200,10 @@ To make your codex object the author and title fields, you need to reopen `app/m
 class Codex < ActiveFedora::Base
   contains 'descMetadata', class_name: 'CodexMetadata'
 
-  has_attributes :title, datastream: 'descMetadata', multiple: false  do |index|
+  property :title, delegate_to: 'descMetadata', multiple: false  do |index|
     index.as :stored_searchable
   end
-  has_attributes :author, datastream: 'descMetadata', multiple: false do |index|
+  property :author, delegate_to: 'descMetadata', multiple: false do |index|
     index.as :stored_searchable
   end
 
