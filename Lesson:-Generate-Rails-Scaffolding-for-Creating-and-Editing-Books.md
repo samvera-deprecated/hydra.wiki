@@ -23,16 +23,14 @@ rails generate scaffold Book title:string author:string
 
 When it asks you whether to overwrite `app/models/book.rb`, enter `n` and hit enter. 
 
-Depending on the specific version of rails you are running the generator creates a few things that we don't want in the `spec` and `db` directories.  Delete them with the `git clean` command.
+Rails assumes that you're using an ActiveRecord based model stored in a SQL databases and creates the necessary database migrations to setup a table to store books.  We're using Fedora, not SQL, to persist our book objects, so you don't need this database migration.  You can delete it with the `git clean` command.
 
 ```bash
-$ git clean -df spec db
+git clean -df db
 ```
 You'll see output something like this:
 ```text
 Removing db/migrate/20130417230046_create_books.rb
-Removing spec/controllers/books_controller_test.rb
-Removing spec/helpers/books_helper_spec.rb
 ```
 
 ### Step 2: Run the server & Explore
@@ -177,5 +175,7 @@ git commit -m "Handling multivalued author fields"
 
 Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
 
+In general, you might not want to build all the views to edit your metadata by hand.  The [hydra-editor](https://github.com/projecthydra/hydra-editor) gem is used by many hydra adopters as a way to handle providing metadata editing forms without having to hand-code for each field.  It also provides javascript support for repeating fields like our author field above so you can add multiple values to a single term without having to save each time.
+
 # Next Step
-Proceed to additional hydra tutorials including [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) and [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) or go back to explore other [Dive into Hydra](Dive into Hydra#bonus) tutorial bonus lessons.
+Proceed to additional hydra tutorials including [Tame your RDF Metadata with ActiveFedora](https://github.com/projecthydra/active_fedora/wiki/Tame-your-RDF-Metadata-with-ActiveFedora) [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) and [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) or go back to explore other [Dive into Hydra](Dive into Hydra#bonus) tutorial bonus lessons.
