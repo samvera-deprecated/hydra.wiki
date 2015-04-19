@@ -21,6 +21,8 @@ Tell the generator to build scaffolding for the Book model and make it assume bo
 rails generate scaffold Book title:string author:string
 ```
 
+>NOTE: If you completed the XML based Codex example instead of the RDF based Book example earlier, all you need to do is replace `Book` with `Codex` in the line above.
+
 When it asks you whether to overwrite `app/models/book.rb`, enter `n` and hit enter. 
 
 Rails assumes that you're using an ActiveRecord based model stored in a SQL databases and creates the necessary database migrations to setup a table to store books.  We're using Fedora, not SQL, to persist our book objects, so you don't need this database migration.  You can delete it with the `git clean` command.
@@ -53,6 +55,8 @@ Open `app/models/book.rb` and edit the multiple setting to be 'true':
 ```ruby
    property :author, predicate: ::RDF::DC.creator, multiple: true
 ```
+
+>NOTE: you might be editing the file `app/models/codex.rb` if you completed the XML step of the tutorial, just make sure the value for `multiple:` in the author property is set to `true`
 
 Now you need to tell your hydra application how to display multivalued fields in the 'show' (Display) view for this model. 
 In `app/views/books/show.html.erb` find the lines that display the author field.
