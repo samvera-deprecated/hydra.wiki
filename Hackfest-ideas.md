@@ -4,4 +4,5 @@ Here are some projects we the community could get started if we had some time to
 - Put [Oargun](https://github.com/curationexperts/oargun) metadata into a plugin/add-on for Sufia
 - Linked Data Caching - Explore Apache Stanbol maybe?
 - A recipe for deploying the stack with Docker
+- Replacement for jettywrapper that can startup multiple services (e.g. Solr 5, Fedora 4 standalone, Marmotta?)
 - Port the LDP gem to Hurley (from Faraday) https://github.com/lostisland/hurley
