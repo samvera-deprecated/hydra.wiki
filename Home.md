@@ -25,6 +25,7 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 - [Deployment Hardware](https://wiki.duraspace.org/display/hydra/Deployment+Hardware+Information)
 - [[Migration Notes]]
 - [[Hydra Recipes]] - short how-to articles
+- [[LDP Containers for the perplexed]]
 
 ### Reference for Hydra Contributors/Committers
 
