@@ -63,8 +63,8 @@ The first two items are identical to what we saw in the Basic Container example.
 Issuing an `HTTP GET /blog/entry1/` will show the new triple with `ldp:contains` predicate, just like in the Basic Container example:
 
     </blog/entry1/> a ldp:DirectContainer .
-    </blog/entry1/> a ldp:membershipResource </blog/comments> .
-    </blog/entry1/> a ldp:hasMemberRelation hasComment .
+    </blog/entry1/> ldp:membershipResource </blog/comments> .
+    </blog/entry1/> ldp:hasMemberRelation hasComment .
     </blog/entry1/> ldp:contains </blog/entry1/comments1> .
 
 The third item is what sets the Direct Container appart from the Basic Container. Issuing an `HTTP GET /blog/comments` will show also a new triple in this resource but this one with predicate `hasComment` as indicated by the `hasMembershipRelation` triple on the container: 
