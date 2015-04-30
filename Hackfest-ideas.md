@@ -6,3 +6,4 @@ Here are some projects we the community could get started if we had some time to
 - A recipe for deploying the stack with Docker
 - Replacement for jettywrapper that can startup multiple services (e.g. Solr 5, Fedora 4 standalone, Marmotta?)
 - Port the LDP gem to Hurley (from Faraday) https://github.com/lostisland/hurley
+- Replace Sufia's queuing with ActiveJob
