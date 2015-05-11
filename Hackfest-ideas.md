@@ -8,3 +8,4 @@ Here are some projects we the community could get started if we had some time to
 - Port the LDP gem to Hurley (from Faraday) https://github.com/lostisland/hurley
 - Replace Sufia's queuing with ActiveJob
 - Extract the shared methods out of ActiveFedora::Base (Core) and ActiveFedora::File
+- Bring sufia's various metadata forms into a state of consistency / uniformity (post-upload form, single file edit, batch edit all have different UX and present fields in different orders) 
