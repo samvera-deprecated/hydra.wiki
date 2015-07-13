@@ -16,7 +16,6 @@ Open up `Gemfile` in your editor.   We're going to add the following lines after
 
 ```ruby
 gem 'hydra', '9.1.0.rc1'
-gem 'hydra-head'
 ```
 
 This includes the hydra-gem in our application.  Bundler will then ensure that the hydra-head, blacklight, active-fedora and other gems required by hydra get included (required) correctly.
