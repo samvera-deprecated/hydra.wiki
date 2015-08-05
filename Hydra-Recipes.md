@@ -9,3 +9,5 @@
 [Uniqueness validator for ActiveFedora](https://gist.github.com/dchandekstark/f969ad21bf518c7cd3c5) - Inspired by the ActiveRecord uniqueness validator, with some limitations.
 
 [[Using rdf:resource within your models]] 
+
+[[Recipe: Add full text indexing to your app]]
