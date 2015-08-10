@@ -116,11 +116,11 @@ We've created a new Codex object in the repository. Because you set title and au
 c.descMetadata
  => #<CodexMetadata uri="http://127.0.0.1:8983/fedora/rest/dev/test-1/descMetadata" > 
 c.title
- => "Archimedes of Syracuse" 
+ => "On the Equilibrium of Planes" 
 c.author
  => "Archimedes of Syracuse"
 c.descMetadata.title
- => ["Archimedes of Syracuse"] 
+ => ["On the Equilibrium of Planes"] 
 c.descMetadata.author
  => ["Archimedes of Syracuse"] 
 ```
