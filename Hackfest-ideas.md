@@ -9,6 +9,7 @@ Here are some projects we the community could get started if we had some time to
 - Replace Sufia's queuing with ActiveJob (already done for https://github.com/projecthydra-labs/curation_concerns)
 - Bring sufia's various metadata forms into a state of consistency / uniformity (post-upload form, single file edit, batch edit all have different UX and present fields in different orders) 
 - Use Raptor (https://ruby-rdf.github.io/rdf-raptor/) to speed up ActiveFedora
+- Store ACLs as hash code resources. This should reduce the number of LDP requests.
 
 
 Past projects:
