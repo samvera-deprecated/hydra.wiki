@@ -169,4 +169,4 @@ If you are using a virtual machine created with [fcrepo4-vagrant](https://github
 
 
 # Next Step
-Go on to [[Lesson: Start the Application & Search for Results]] or return to the [[Dive into Hydra]] page.
+Go on to [[Lesson - Start the Application & Search for Results]] or return to the [[Dive into Hydra]] page.
