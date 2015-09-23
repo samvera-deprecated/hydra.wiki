@@ -121,5 +121,5 @@ git commit -m "Created a page model with relationship to the book model"
 ```
 
 # Next Step
-Go on to **BONUS** [[Lesson: Adding attached files]] or 
+Go on to **BONUS** [[Lesson - Adding attached files]] or 
 explore other [Dive into Hydra](Dive into Hydra#Bonus) tutorial bonus lessons.
