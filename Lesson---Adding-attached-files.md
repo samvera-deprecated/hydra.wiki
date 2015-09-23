@@ -82,4 +82,4 @@ git commit -m "Created a content resource"
 ```
 
 # Next Step
-Proceed to **BONUS** [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]] or explore other [Dive into Hydra](Dive into Hydra#bonus) tutorial bonus lessons.
+Proceed to **BONUS** [[Lesson - Generate Rails Scaffolding for Creating and Editing Books]] or explore other [Dive into Hydra](Dive into Hydra#bonus) tutorial bonus lessons.
