@@ -241,4 +241,4 @@ git commit -m "Create a book model using RDF"
 ```
 
 # Next Step
-If you want to learn about modeling similar data in XML, proceed to [[Lesson: Build a codex model with XML]]; otherwise, go on directly to [[Lesson: Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
+If you want to learn about modeling similar data in XML, proceed to [[Lesson - Build a codex model with XML]]; otherwise, go on directly to [[Lesson - Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
