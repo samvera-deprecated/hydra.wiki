@@ -30,7 +30,7 @@ Your system should have the following installed to successfully complete this tu
 * Start Using Git to Track Code Changes
 
 # Steps/Lessons
-1. [[Lesson: Generate a Rails Application]]
+1. [[Lesson - Generate a Rails Application]]
 1. [[Lesson: Add the Hydra Dependencies]]
 1. [[Lesson: Install hydra-jetty]]
 1. [[Lesson: Start the Application & Search for Results]]
