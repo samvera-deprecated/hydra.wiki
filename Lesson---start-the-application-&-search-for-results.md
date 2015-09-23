@@ -28,4 +28,4 @@ If you enter a search query you don't see any results because we haven't created
 In the next lessons we will create a objects in your Fedora repository, then we will show you how to make them appear in your search results.
 
 # Next Step
-If you're interested in how RDF object modeling works, go on to [[Lesson: Build a book model with RDF]]; otherwise go on to [[Lesson: Build a codex model with XML]] or return to the [[Dive into Hydra]] page.
+If you're interested in how RDF object modeling works, go on to [[Lesson - Build a book model with RDF]]; otherwise go on to [[Lesson - Build a codex model with XML]] or return to the [[Dive into Hydra]] page.
