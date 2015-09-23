@@ -41,9 +41,9 @@ Your system should have the following installed to successfully complete this tu
 ## Bonus
 You've completed the main tutorial, the following lessons can be completed in any order based on your interests:  
 
-1. [[Lesson: Define Relationships Between Objects]]  
-1. [[Lesson: Adding attached Files]]  
-1. [[Lesson: Generate Rails Scaffolding for Creating and Editing Books]]  
+1. [[Lesson - Define Relationships Between Objects]]  
+1. [[Lesson - Adding attached Files]]  
+1. [[Lesson - Generate Rails Scaffolding for Creating and Editing Books]]  
 
 # Next Steps
 You've finished the initial Hydra tutorial and learned about setting up the basic hydra framework, building basic data models, establishing relationships between models, and modifying the basic user interface provided in a default hydra install.  There is still lots more to learn.  At this point, you can explore the ideas in this tutorial further by spending some time building out your models to support more complex metadata, further customizing your application views, and/or adding tests to make your applications more robust and easy to maintain.
