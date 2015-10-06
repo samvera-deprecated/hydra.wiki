@@ -1,4 +1,4 @@
-There are number of areas in the Hydra stack that need to be touched to do full-text indexing.  Sufia supports full-text indexing using Apache Tika (which is provided in Apache Solr), and here's how it's implemented
+There are number of areas in the Hydra stack that need to be touched to do full-text indexing.  Sufia supports full-text indexing using Apache Tika (which is provided in Apache Solr), and here's how it's implemented. (Note: if you're using Sufia, this is already done for you!)
 
 # Solr
 
