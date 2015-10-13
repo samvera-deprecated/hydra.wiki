@@ -1,5 +1,6 @@
 Here are some projects we the community could get started if we had some time to hack:
 
+- Memory adapter for active fedora.
 - AngularJS editor (replacement/substitute for hydra-editor)
 - Put [Oargun](https://github.com/curationexperts/oargun) metadata into a plugin/add-on for Sufia
 - Linked Data Caching - Explore Apache Stanbol maybe?
