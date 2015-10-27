@@ -190,7 +190,7 @@ c.to_solr
  => {"system_create_dtsi"=>"2015-03-28T03:11:45Z", "system_modified_dtsi"=>"2015-03-28T03:11:45Z", "active_fedora_model_ssi"=>"Codex", "has_model_ssim"=>["Codex"], :id=>"test-2", "object_profile_ssm"=>"{\"id\":\"test-2\",\"title\":\"On the Equilibrium of Planes\",\"author\":\"Archimedes of Syracuse\"}"} 
 ```
 
-As you can see, the author and title values are included in the object profit, but they aren't being indexed as individual terms.
+As you can see, the author and title values are included in the object profile, but they aren't being indexed as individual terms.
 
 ### Step 8: Change how your Codex metadata are indexed into Solr
 
