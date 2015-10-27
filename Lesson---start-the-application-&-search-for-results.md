@@ -10,8 +10,12 @@
 Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing:
 
 ```bash
-rails server
+rails server -b 0.0.0.0
 ```
+
+>
+*NOTE: -b 0.0.0.0 isn't strictly required, but lets you access your server from your host browser if you're running it in a VM
+>
 
 Leave this terminal window open through the rest of the tutorial.  It will print info whenever the server does anything.  You will return to this window when you want to stop or restart the server.
 
