@@ -35,11 +35,11 @@ Then, save the file.
 
 ### Step 2: Run a search in the CatalogController
 
-Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the object(s) you've created using the rails console.  **HOWEVER** If you search for your title by typing part of it into your search box and then hitting enter, you don't see any results.  This happens even though you just saw results when you submitted and unconstrained (blank) search. This is because we haven't told Blacklight which fields to search against *and* Blacklight does not know which Hydra fields to search against by default.
+Visit or reload the page at [[http://localhost:3000/]].  You should see the Blacklight search interface with a search box.  If you just hit enter on the blank search box (effectively asking blacklight to return all objects) you should get a response with the object(s) you've created using the rails console.  **IN ADDITION** If you search for your title or author by typing part of it into your search box and then hitting enter, you'll see any matching results.  This happens because Blacklight configures 'title', 'author', and 'subject' as default search fields out of the box.  
 
 ### Step 3: Tell Blacklight which fields to use in Queries
 
-In general, we always need to tell Blacklight which fields to search in.  Let's fix that by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 18) to this:
+Sometimes, we want to tell Blacklight explicitly which fields to search in.  Let's fix that by setting the default 'qf' solr parameter.  Open `app/controllers/catalog_controller.rb` and set the `default_solr_params` section (around line 18) to this:
 
 ```ruby
     config.default_solr_params = { 
