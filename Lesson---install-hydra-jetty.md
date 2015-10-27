@@ -12,8 +12,7 @@ For developer environments, we have created a package called hydra-jetty which p
 Use this process instead
 ```
 wget https://github.com/projecthydra/hydra-jetty/archive/v8.3.1.zip -O tmp/v8.3.1.zip
-JETTY_ZIP="tmp/v8.3.1.zip" 
-rails g hydra:jetty
+JETTY_ZIP="tmp/v8.3.1.zip" rails g hydra:jetty
 ```
 >
 
