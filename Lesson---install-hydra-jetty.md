@@ -8,22 +8,21 @@ In order to use blacklight and hydra-head, you need an installation of Solr.  In
 For developer environments, we have created a package called hydra-jetty which provides both services pre-installed within a Jetty Java application server. Whenever you need Fedora and Solr running in your development environment, just start or stop that copy of hydra-jetty.
 
 >
-**TEMPORARY NOTE** *Hydra 9.1.0.rc1* is not compatible with the versions of Fedora in hydra-jetty master.  
-Use this process instead
-```
-wget https://github.com/projecthydra/hydra-jetty/archive/v8.3.1.zip -O tmp/v8.3.1.zip
-JETTY_ZIP="tmp/v8.3.1.zip" rails g hydra:jetty
-```
->
-
-
->
 **TIP** *DO NOT* use hydra-jetty for production installations.  The hydra-jetty passwords are well-known and the installation has not been secured for non-local use.
 >
 
 # Steps
 
 ### Step 1: Install the hydra-jetty package 
+
+>
+**2015-10-26 TEMPORARY NOTE** *Hydra 9.1.0.rc1* is not compatible with the version of Fedora in hydra-jetty/master.  
+Use the following command to download the v8.3.1 release of hydra-jetty, which is compatible:
+```
+wget https://github.com/projecthydra/hydra-jetty/archive/v8.3.1.zip -O tmp/master.zip
+```
+After downloading this version to the `tmp` directory, you can follow the remaining steps without any changes.
+>
 
 Use the hydra:jetty generator to install the hydra-jetty package by running:
 
