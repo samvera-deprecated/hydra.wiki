@@ -38,6 +38,8 @@ end
 
 ### Step 2: In the console, add a file to a Page object and save it
 
+>*Note:* you can grab a copy of the sample file for this step by running `curl https://raw.githubusercontent.com/mark-dce/camper/master/sample-assets/AK-Page-4.pdf -o AK-Page-4.pdf` from the command line.
+
 To add the file to one of our page objects, open up the console again:
 
 ```ruby
@@ -48,8 +50,6 @@ To add the file to one of our page objects, open up the console again:
 ```
 
 Now you're ready to add the file.  Choose a file on your computer that you want to add as the "pageContent".  In the lines below we're assuming that you have a file named "AK-Page-4.pdf" in the parent directory where you started the tutorial.  Replace this with the correct local path for the file you want to use.
-
->*Note:* you can grab a copy of this particular sample file by running `curl https://raw.githubusercontent.com/mark-dce/camper/master/sample-assets/AK-Page-4.pdf -o AK-Page-4.pdf` from the command line.
 
 ```ruby
  > p.pageContent.content = File.open("AK-Page-4.pdf")
