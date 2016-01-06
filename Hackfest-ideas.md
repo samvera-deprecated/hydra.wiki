@@ -7,7 +7,6 @@ Here are some projects we the community could get started if we had some time to
 - A recipe for deploying the stack with Docker
 - Replacement for jettywrapper that can startup multiple services (e.g. Solr 5, Fedora 4 standalone, Marmotta?)
 - Port the LDP gem to Hurley (from Faraday) https://github.com/lostisland/hurley
-- Replace Sufia's queuing with ActiveJob (already done for https://github.com/projecthydra-labs/curation_concerns)
 - Bring sufia's various metadata forms into a state of consistency / uniformity (post-upload form, single file edit, batch edit all have different UX and present fields in different orders) 
 - Use Raptor (https://ruby-rdf.github.io/rdf-raptor/) to speed up ActiveFedora
 - Store ACLs as hash code resources. This should reduce the number of LDP requests.
@@ -15,4 +14,4 @@ Here are some projects we the community could get started if we had some time to
 
 Past projects:
 - Extract the shared methods out of ActiveFedora::Base (Core) and ActiveFedora::File. Several commits around 24 June 2015 https://github.com/projecthydra/active_fedora/commit/bc551d68f81d9dc10f45f652cd01dba36a158897
-
+- Replace Sufia's queuing with ActiveJob (done for Sufia 7 / CurationConcerns)
