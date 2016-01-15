@@ -178,7 +178,7 @@ If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what 
 </response>
 ```
 
-If you completed the RDF modeling lesson, you can see that other than the object model name, the Solr output looks identical regardless of whether we use XML or RDF to store out metadata.  In the next step we will modify our CodexMetadata datastream to add the codex metadata to the solr document.
+If you completed the RDF modeling lesson, you can see that other than the object model name, the Solr output looks identical regardless of whether we use XML or RDF to store our metadata.  In the next step we will modify our CodexMetadata datastream to add the codex metadata to the solr document.
 
 ### Step 7: See how your Codex metadata are indexed into Solr
 
