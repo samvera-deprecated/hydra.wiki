@@ -53,9 +53,6 @@ git commit -m "Adds /fcrepo4-data to .gitignore"
 ### Step 4: Stop FCRepo and Solr
 In order to stop either service, open the window they are running in and type `<Control>-C`. Wait a few moments for the process to terminate.
 
-```text
-rake jetty:stop
-```
 
 >
 **Tip:** Sometimes people are confused about whether they need to restart Fedora or Solr when they restart their Rails application.  In most cases it is fine to leave Fedora and Solr running when you start, stop, and restart the Rails application.  The only exception is when you make changes to Solr's configuration or Fedora's configuration -- these would be changes to files inside of your copy of the solr configuration (i.e. solr/config), not changes to files in your Rails application's Ruby code.  In those cases, where you have made changes to Solr or Fedora's configuration, you need to restart the processes in order for those changes to take effect.  The most common change that requires restarting Solr is when you modify the solrconfig.xml or schema.xml in your solr config directory. Normally, changes to your data steams or models do not require restarts to Solr and Fedora because these changes are indexed dynamically by Hydra.
