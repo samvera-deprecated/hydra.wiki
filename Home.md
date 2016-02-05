@@ -22,7 +22,6 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 - [Filtering Search Results With Hydra Access Controls](https://github.com/projecthydra/hydra-head/wiki/Filtering-search-results-with-hydra-access-controls)
 - [File Uploads](https://github.com/projecthydra/hydra-head/wiki/File-uploads)
 - [File Downloads](https://github.com/projecthydra/hydra-head/wiki/File-downloads)
-- [[Configuring Solr and Fedora]]
 - [Deployment Hardware](https://wiki.duraspace.org/display/hydra/Deployment+Hardware+Information)
 - [[Migration Notes]]
 - [[Hydra Recipes]] - short how-to articles
