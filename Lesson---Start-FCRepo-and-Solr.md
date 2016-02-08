@@ -16,7 +16,7 @@ For developer environments, we have created a `solr_wrapper` and `fcrepo_wrapper
 ### Step 1: Start Solr 
 Open a new terminal window and type:
 ```
-solr_wrapper -d solr/config/ --collection_name hydra-test
+solr_wrapper -d solr/config/ --collection_name hydra-dev
 ```
 
 You can check to see if Solr is started by going to [[http://localhost:8983/]]
