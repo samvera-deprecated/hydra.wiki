@@ -19,8 +19,8 @@ Create a new file at `app/models/book.rb`. We'll paste in this code:
 
 ```ruby
 class Book < ActiveFedora::Base
-  property :title, predicate: ::RDF::DC.title, multiple: false
-  property :author, predicate: ::RDF::DC.creator, multiple: false
+  property :title, predicate: ::RDF::Vocab::DC.title, multiple: false
+  property :author, predicate: ::RDF::Vocab::DC.creator, multiple: false
 end
 ```
 
@@ -177,10 +177,10 @@ To make the Book model index the author and title fields, you need to reopen `ap
 
 ```ruby
 class Book < ActiveFedora::Base
-  property :title, predicate: ::RDF::DC.title, multiple: false do |index|
+  property :title, predicate: ::RDF::Vocab::DC.title, multiple: false do |index|
     index.as :stored_searchable
   end
-  property :author, predicate: ::RDF::DC.creator, multiple: false do |index|
+  property :author, predicate: ::RDF::Vocab::DC.creator, multiple: false do |index|
     index.as :stored_searchable
   end
 end
