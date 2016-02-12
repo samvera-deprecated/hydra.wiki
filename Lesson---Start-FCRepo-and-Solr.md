@@ -31,7 +31,8 @@ gem install solr_wrapper
 ### Step 1: Start Solr 
 Open a new terminal window and type:
 ```
-solr_wrapper -d solr/config/ --collection_name hydra-dev
+cd <hydra-demo app path>
+solr_wrapper --collection_config solr_conf/conf/ --collection_name hydra-dev
 ```
 
 You can check to see if Solr is started by going to [[http://localhost:8983/]]
