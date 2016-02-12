@@ -56,7 +56,7 @@ b.save
 => true
 puts b.resource.dump(:ttl)
 
-<http://127.0.0.1:8983/fedora/rest/dev/test-1> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8984/rest/dev/test-1> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -69,8 +69,8 @@ puts b.resource.dump(:ttl)
    <http://purl.org/dc/terms/title> "Anna Karenina";
    <http://fedora.info/definitions/v4/repository#created> "2015-02-04T20:51:20.337Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/test-1/fcr:export?format=jcr/xml>;
-   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8983/fedora/rest/dev>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/test-1/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T20:51:20.337Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
@@ -83,7 +83,7 @@ puts b.resource.dump(:ttl)
 => nil
 ```
 
-We've created a new Book object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8983/fedora/rest/dev/test-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title and author you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
+We've created a new Book object in the repository.  You can see that it has a URI (Fedora Commons persistence identifier) of 'http://127.0.0.1:8984/rest/dev/test-1' (default username/password  `fedoraAdmin/fedoraAdmin`).  Because you set title and author you can see they are also stored in the RDF graph.  We can use those values by calling their accessors.
 
 ```text
 b.author
@@ -96,18 +96,18 @@ Finally we'll get the Fedora URI and the abbreviated version (`id`) of the objec
 
 ```text
 b.uri
-=> "http://127.0.0.1:8983/fedora/rest/dev/test-1"
+=> "http://127.0.0.1:8984/rest/dev/test-1"
 b.id
 => "test-1"
 ```
 
 ### Step 4: See what your Book objects look like in Fedora and Solr
 
-If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8983/fedora/rest/dev/test-1](http://127.0.0.1:8983/fedora/rest/dev/test-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
+If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8984/rest/dev/test-1](http://127.0.0.1:8984/rest/dev/test-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
 
 ![screen shot 2015-02-04 at 3 00 07 pm](https://cloud.githubusercontent.com/assets/92044/6049601/9962014c-ac7e-11e4-873e-2c01014ee699.png)
 
-Let's also see that this book has been ingested into the Solr search index. If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
+Let's also see that this book has been ingested into the Solr search index. If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/hydra-dev/select?q=test-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/hydra-dev/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
 
 ```xml
 <?xml version="1.0"?>
@@ -214,7 +214,7 @@ b.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>25}} 
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-1]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-dev/select?q=test-1]]) you should see that these fields have been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
