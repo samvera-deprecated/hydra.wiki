@@ -114,7 +114,7 @@ We've created a new Codex object in the repository. Because you set title and au
 
 ```text
 c.descMetadata
- => #<CodexMetadata uri="http://127.0.0.1:8983/fedora/rest/dev/test-1/descMetadata" > 
+ => #<CodexMetadata uri="http://127.0.0.1:8984/rest/dev/test-1/descMetadata" > 
 c.title
  => "On the Equilibrium of Planes" 
 c.author
@@ -129,7 +129,7 @@ Note, because we used the `.create` method the new object was automatically save
 
 ### Step 6: See what your Codex objects look like in Fedora and Solr
 
-If we go to [[http://localhost:8983/fedora/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-2 for your codex's ID, the solr page will be [[http://localhost:8983/solr/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our codex model to add the codex metadata to the solr document.
+If we go to [[http://localhost:8984/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-2 for your codex's ID, the solr page will be [[http://localhost:8983/solr/hydra-dev/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/hydra-dev/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our codex model to add the codex metadata to the solr document.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -239,7 +239,7 @@ c.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>44}}
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/select?q=test-2]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-dev/select?q=test-2]]) you should see that these fields have been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
