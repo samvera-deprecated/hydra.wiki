@@ -61,12 +61,12 @@ Now you're ready to add the file.  Choose a file on your computer that you want 
  > p.save
  => true
  > p.pageContent.uri
- => "http://127.0.0.1:8983/fedora/rest/dev/test-3/pageContent"
+ => "http://127.0.0.1:8984/rest/dev/test-3/pageContent"
 ```
 
 ### Step 3: See where the file was saved in Fedora
 
-Now if you go to [[http://127.0.0.1:8983/fedora/rest/dev/test-3]], you'll see the pageContent sub-resource  listed in the "children" section.
+Now if you go to [[http://127.0.0.1:8984/rest/dev/test-3]], you'll see the pageContent sub-resource  listed in the "children" section.
 
 ![screen shot 2015-02-04 at 5 27 58 pm](https://cloud.githubusercontent.com/assets/92044/6052002/3871bdfe-ac93-11e4-838f-a6cafd99ca37.png)
 
