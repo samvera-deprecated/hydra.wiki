@@ -76,12 +76,12 @@ Let's look at the RDF that active-fedora uses to represent these relationships. 
 ```ruby
 puts p.resource.dump(:ttl)
 ```
-Alternatively, look at the resource in your browser at [http://127.0.0.1:8983/fedora/rest/dev/test-3](http://127.0.0.1:8983/fedora/rest/dev/test-3)  (You might need to change the pid in the URL if your page's id isn't test-3)
+Alternatively, look at the resource in your browser at [http://127.0.0.1:8984/rest/dev/test-3](http://127.0.0.1:8984/rest/dev/test-3)  (You might need to change the pid in the URL if your page's id isn't test-3)
 
 Either way, you should see RDF that looks like this:
 
 ```text
-<http://127.0.0.1:8983/fedora/rest/dev/test-3> a <http://www.w3.org/ns/ldp#RDFSource>,
+<http://127.0.0.1:8984/rest/dev/test-3> a <http://www.w3.org/ns/ldp#RDFSource>,
      <http://www.w3.org/ns/ldp#Container>,
      <http://www.jcp.org/jcr/nt/1.0folder>,
      <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
@@ -93,8 +93,8 @@ Either way, you should see RDF that looks like this:
      <http://www.jcp.org/jcr/mix/1.0referenceable>;
    <http://fedora.info/definitions/v4/repository#created> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8983/fedora/rest/dev/test-3/fcr:export?format=jcr/xml>;
-   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8983/fedora/rest/dev>;
+   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/test-3/fcr:export?format=jcr/xml>;
+   <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
    <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
    <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
@@ -105,11 +105,11 @@ Either way, you should see RDF that looks like this:
    <http://opaquenamespace.org/hydra/pageNumber> 1;
    <http://opaquenamespace.org/hydra/pageText> "Happy families are all alike; every unhappy family is unhappy in its own way.";
    <info:fedora/fedora-system:def/model#hasModel> "Page";
-   <info:fedora/fedora-system:def/relations-external#isPartOf> <http://127.0.0.1:8983/fedora/rest/dev/test-1> .
+   <info:fedora/fedora-system:def/relations-external#isPartOf> <http://127.0.0.1:8984/rest/dev/test-1> .
 => nil
 ```
 
-As you can see, it is creating rdf assertions of `info:fedora/fedora-system:def/relations-external#isPartOf` `http://127.0.0.1:8983/fedora/rest/dev/test-1` and `info:fedora/fedora-system:def/model#hasModel` `Page`. The model assertion is created automatically based on the name of your ActiveFedora model (in this case, Page)
+As you can see, it is creating rdf assertions of `info:fedora/fedora-system:def/relations-external#isPartOf` `http://127.0.0.1:8984/rest/dev/test-1` and `info:fedora/fedora-system:def/model#hasModel` `Page`. The model assertion is created automatically based on the name of your ActiveFedora model (in this case, Page)
 
 ### Step 5: Commit your changes
 
