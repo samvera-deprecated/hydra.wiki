@@ -25,7 +25,7 @@ gem install solr_wrapper
 # Using FCRepo and Solr
 
 >
-**TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window.
+**TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window, or install https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard for Mac OSX.
 >
 
 ### Step 1: Start Solr 
