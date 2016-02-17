@@ -14,14 +14,14 @@ There are a couple configurations that need to be set, or verified, before start
 The urls and collection name must be set to match what is running by solr_wrapper.
 ``` 
 development:
-  url: http://localhost:8983/solr/hydra-dev
+  url: http://127.0.0.1:<%= ENV['SOLR_TEST_PORT'] || 8983 %>/solr/hydra-development
 ```
 
 #### config/fedora.yml
 The urls to the Fedora server must be properly set for production and what is running by fcrepo_wrapper.
 ```
 development:
-  url: http://localhost:8984/rest
+  url: http://127.0.0.1:<%= ENV['FCREPO_DEVELOPMENT_PORT'] || 8984 %>/rest
   ...
 ```
 
