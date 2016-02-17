@@ -43,9 +43,9 @@ Sometimes, we want to tell Blacklight explicitly which fields to search in.  Let
 
 ```ruby
     config.default_solr_params = { 
-      :qf => 'title_tesim author_tesim',
-      :qt => 'search',
-      :rows => 10 
+      qf: 'title_tesim author_tesim',
+      qt: 'search',
+      rows: 10 
     }
 ```
 
