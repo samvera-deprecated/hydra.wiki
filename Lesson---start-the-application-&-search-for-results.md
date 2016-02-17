@@ -25,10 +25,6 @@ development:
   ...
 ```
 
-#### config/initializers/assets.rb
-Add ``` Rails.application.config.assets.precompile += %w( favicon.ico ) ``` to the assets.rb file.
-
-
 ### Step 2: Start the Rails server
 
 Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing:
