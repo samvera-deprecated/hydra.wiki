@@ -61,7 +61,7 @@ Now you're ready to add the file.  Choose a file on your computer that you want 
  > p.save
  => true
  > p.pageContent.uri
- => "http://127.0.0.1:8984/rest/dev/test-3/pageContent"
+ => #<RDF::URI:0x3ff1d58f9bb4 URI:http://127.0.0.1:8984/rest/dev/test-3/pageContent>
 ```
 
 ### Step 3: See where the file was saved in Fedora
