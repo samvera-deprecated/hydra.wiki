@@ -101,6 +101,11 @@ b.id
 => "test-1"
 ```
 
+In the last command of the sequence, we printed the RDF graph for the Book object using Turtle (:ttl) syntax `b.resource.dump(:ttl)`. You can also print the graph using other RDF serialization formats such as N-Triples and JSON-LD
+
+* `b.resource.dump(:ntriples)`
+* `b.resource.dump(:jsonld)`
+
 ### Step 4: See what your Book objects look like in Fedora and Solr
 
 If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8984/rest/dev/test-1](http://127.0.0.1:8984/rest/dev/test-1), we should see what it looks like in Fedora.  In the properties section you should see the attributes we set:
