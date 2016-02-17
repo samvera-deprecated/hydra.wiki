@@ -112,7 +112,7 @@ If we go to the URI of your object in a browser; i.e. [http://127.0.0.1:8984/res
 
 ![screen shot 2015-02-04 at 3 00 07 pm](https://cloud.githubusercontent.com/assets/92044/6049601/9962014c-ac7e-11e4-873e-2c01014ee699.png)
 
-Let's also see that this book has been ingested into the Solr search index. If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/hydra-dev/select?q=test-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/hydra-dev/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
+Let's also see that this book has been ingested into the Solr search index. If you followed the example and used test-1 for your book's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=test-1]] - the generic pattern looks like this: [[http://localhost:8983/solr/hydra-development/select?q=XXX]] and replace the `XXX` with the `id` from your console session. The page should look like the sample below.  Note that, at this point, the title and author have not been indexed in solr.  You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`.  In the next step we will modify our Book model to add the book metadata to the solr document.
 
 ```xml
 <?xml version="1.0"?>
@@ -219,7 +219,7 @@ b.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>25}} 
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-dev/select?q=test-1]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-development/select?q=test-1]]) you should see that these fields have been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
