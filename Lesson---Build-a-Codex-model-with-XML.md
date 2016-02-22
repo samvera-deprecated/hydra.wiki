@@ -129,7 +129,7 @@ Note, because we used the `.create` method the new object was automatically save
 
 ### Step 6: See what your Codex objects look like in Fedora and Solr
 
-If we go to [[http://localhost:8984/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-2 for your codex's ID, the solr page will be [[http://localhost:8983/solr/hydra-dev/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/hydra-dev/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our codex model to add the codex metadata to the solr document.
+If we go to [[http://localhost:8984/rest/dev/test-2]] we should see what it looks like in fedora.  If you followed the example and used test-2 for your codex's ID, the solr page will be [[http://localhost:8983/solr/hydra-development/select?q=test-2]] - the generic pattern looks like this: http://localhost:8983/solr/hydra-development/select?q=XXX and replace the XXX with the id from your console session. The page should look like the sample below. Note that, at this point, the `title` and `author` have not been indexed in solr. You only get fields like `system_create_dtsi`, `system_modified_dtsi`, `id`, `object_profile_ssm`, and `has_model_ssim`. In the next step we will modify our codex model to add the codex metadata to the solr document.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
