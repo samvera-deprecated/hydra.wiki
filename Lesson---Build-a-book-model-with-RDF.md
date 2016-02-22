@@ -31,7 +31,7 @@ This class extends from ActiveFedora::Base the abstract class which all ActiveFe
 Let's take a look at how this class works.  We'll start the rails console by typing 
 
 ```bash
-$> rails console
+rails console
 ```
 
 (Or you can abbreviate this as ```rails c```.)
