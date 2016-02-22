@@ -11,23 +11,6 @@ For developer environments, we have created a `solr_wrapper` and `fcrepo_wrapper
 **TIP** *DO NOT* use `solr_wrapper` or `fcrepo_wrapper` for production installations.
 >
 
-# Install fcrepo_wrapper and solr_wrapper Gems
-
-### Step 1: Install fcrepo_wrapper
-```
-gem install fcrepo_wrapper
-```
-
-### Step 2: Install solr_wrapper
-```
-gem install solr_wrapper
-```
-# Using FCRepo and Solr
-
->
-**TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window, or install https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard for Mac OSX.
->
-
 ### Step 1: Start Solr 
 Open a new terminal window and type:
 ```
@@ -36,6 +19,11 @@ solr_wrapper -d solr/config/ --collection_name hydra-development
 ```
 
 You can check to see if Solr is started by going to [[http://localhost:8983/]]
+
+>
+**TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window, or install https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard for Mac OSX.
+>
+
 
 
 ### Step 2: Start FCRepo
