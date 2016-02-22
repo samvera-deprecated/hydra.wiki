@@ -239,7 +239,7 @@ c.update_index
  => {"responseHeader"=>{"status"=>0, "QTime"=>44}}
 ```
 
-If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-dev/select?q=test-2]]) you should see that these fields have been added to the solr_document:
+If you refresh the document result from solr ([[http://localhost:8983/solr/hydra-development/select?q=test-2]]) you should see that these fields have been added to the solr_document:
 
 ```xml
 <arr name="title_tesim">
