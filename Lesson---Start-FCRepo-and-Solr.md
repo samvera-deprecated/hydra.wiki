@@ -11,6 +11,10 @@ For developer environments, we have created a `solr_wrapper` and `fcrepo_wrapper
 **TIP** *DO NOT* use `solr_wrapper` or `fcrepo_wrapper` for production installations.
 >
 
+>
+**HYDRA CAMP** if you're using a VM, there's probably a copy of solr and fedora already on your VM, follow the instructions in the syllabus to copy them as needed.
+>
+
 ### Step 1: Start Solr 
 Open a new terminal window and type:
 ```
