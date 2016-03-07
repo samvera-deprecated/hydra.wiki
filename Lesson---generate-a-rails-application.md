@@ -44,7 +44,7 @@ README.rdoc	config		doc		public		tmp
 
 #### Step 1a: (**Linux only**) Enable javascript runtime
 
-Find the line in your Gemfile that has ```# em 'therubyracer', platforms: :ruby``` and uncomment that line.  This allows your system to identify the appropriate javascript runtime.
+Find the line in your Gemfile that has ```# gem 'therubyracer', platforms: :ruby``` and uncomment that line.  This allows your system to identify the appropriate javascript runtime.
 
 Now save the Gemfile and run ```bundle install```. This tells bundler to update your dependencies to reflect the change in your Gemfile.
 
