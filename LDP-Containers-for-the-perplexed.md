@@ -5,7 +5,7 @@ LDP specifies three types of containers:
   2. Direct Container
   3. Indirect Container. 
 
-This documents describes the differences between the three types of containers by showing what triples are added by an LDP Server when adding a new element to each kind of container. 
+This document describes the differences between the three types of containers by showing what triples are added by an LDP Server when adding a new element to each kind of container. 
 
 In particular we assume we have a fictitious blog entry (`/blog/entry1/`) and we want to add a comment to it. We start by showing what happens if the blog entry is a Basic Container, then we show what happens if the blog entry was instead a Direct Container, and lastly if it was an Indirect Container.
 
