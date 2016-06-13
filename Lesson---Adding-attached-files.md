@@ -20,11 +20,11 @@ has_subresource "pageContent"
 
 Now we have a resource called "pageContent" that can hold any kind of file we wish to add to it.  
 
-**NOTE:** The order of the property, relationship, and attachment (has_resource) statements within the class definition is not significant.  The edited version of  `app/models/page.rb` should look something like the version below, but the _title_, _number_, _belongs-to-book_, and _pageContent_ statements can come in any order.  We've jumbled things up for demonstration purposes - in real life, we'd probably have some convention that made the code easier to read.
+**NOTE:** The order of the property, relationship, and attachment (has_subresource) statements within the class definition is not significant.  The edited version of  `app/models/page.rb` should look something like the version below, but the _title_, _number_, _belongs-to-book_, and _pageContent_ statements can come in any order.  We've jumbled things up for demonstration purposes - in real life, we'd probably have some convention that made the code easier to read.
 
 ```ruby
 class Page < ActiveFedora::Base
-  has_resource "pageContent"
+  has_subresource "pageContent"
   property :text, predicate: ::RDF::URI.new('http://opaquenamespace.org/hydra/pageText'), multiple: false do |index|
     index.as :stored_searchable
   end
