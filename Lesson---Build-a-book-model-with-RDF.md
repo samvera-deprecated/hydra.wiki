@@ -120,46 +120,37 @@ Let's also see that this book has been ingested into the Solr search index. If y
 <response>
   <lst name="responseHeader">
     <int name="status">0</int>
-    <int name="QTime">27</int>
+    <int name="QTime">153</int>
     <lst name="params">
       <str name="q">test-1</str>
     </lst>
   </lst>
-  <result name="response" numFound="1" start="0" maxScore="0.0010456265">
+  <result name="response" numFound="1" start="0" maxScore="0.04987544">
     <doc>
-      <date name="system_create_dtsi">2015-02-04T20:51:20Z</date>
-      <date name="system_modified_dtsi">2015-02-04T20:59:59Z</date>
-      <str name="active_fedora_model_ssi">Book</str>
+      <date name="system_create_dtsi">2016-06-13T02:08:42Z</date>
+      <date name="system_modified_dtsi">2016-06-13T02:08:42Z</date>
       <arr name="has_model_ssim">
         <str>Book</str>
       </arr>
       <str name="id">test-1</str>
       <arr name="object_profile_ssm">
-        <str>
-          {"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}
-        </str>
+        <str>{"id":"test-1","title":"Anna Karenina","author":"Tolstoy, Leo"}</str>
       </arr>
-      <long name="_version_">1492211308347523072</long>
-      <date name="timestamp">2015-02-04T20:59:59.422Z</date>
-      <float name="score">0.0010456265</float>
+      <long name="_version_">1536985632954384384</long>
+      <date name="timestamp">2016-06-13T02:08:42.763Z</date>
+      <float name="score">0.04987544</float>
     </doc>
   </result>
   <lst name="facet_counts">
     <lst name="facet_queries"/>
-    <lst name="facet_fields">
-      <lst name="active_fedora_model_ssi">
-        <int name="Book">1</int>
-      </lst>
-      <lst name="object_type_si"/>
-    </lst>
-    <lst name="facet_dates"/>
+    <lst name="facet_fields"/>
     <lst name="facet_ranges"/>
     <lst name="facet_intervals"/>
+    <lst name="facet_heatmaps"/>
   </lst>
   <lst name="spellcheck">
-    <lst name="suggestions">
-      <bool name="correctlySpelled">true</bool>
-    </lst>
+    <lst name="suggestions"/>
+    <bool name="correctlySpelled">true</bool>
   </lst>
 </response>
 ```
