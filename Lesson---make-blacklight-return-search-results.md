@@ -19,8 +19,6 @@ If you open ```app/controllers/catalog_controller.rb``` and look at the code nea
 ```ruby
   # These before_filters apply the hydra access controls
   before_filter :enforce_show_permissions, :only=>:show
-  # This applies appropriate access controls to all solr queries
-  Hydra::SearchBuilder.default_processor_chain += [:add_access_controls_to_solr_params]
 ```
 
 This code tells blacklight to enforce access controls on the search and result view pages.  For the time being we will turn this off by commenting out the before_filter and changing ``` += ``` to ``` -= ``` in order to remove ``` :add_access_controls_to_solr_params ``` from the default_processor_chain, the code should look like this:
@@ -28,8 +26,6 @@ This code tells blacklight to enforce access controls on the search and result v
 ```ruby
   # These before_filters apply the hydra access controls
   #before_filter :enforce_show_permissions, :only=>:show
-  # This applies appropriate access controls to all solr queries
-  Hydra::SearchBuilder.default_processor_chain -= [:add_access_controls_to_solr_params]
 ```
 Then, save the file.
 
