@@ -15,7 +15,7 @@ In this case, we'll add a file where we can store a pdf of a page.
 In our Page model `app/models/page.rb`, we'll add the following line before the end of the class definition:
 
 ```ruby
-contains "pageContent"
+has_subresource "pageContent"
 ```
 
 Now we have a resource called "pageContent" that can hold any kind of file we wish to add to it.  
