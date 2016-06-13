@@ -19,7 +19,7 @@ We'll also initialize our Git repository in this lesson so we can track incremen
 Once you have installed a suitable rails gem (4.2.x releases work best for this tutorial), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
 ```text
-rails new hydra-demo
+rails new hydra-demo   # in Vagrant:  rails new /vagrant/hydra-demo
 ```
 
 This generates the file structure for an empty rails application. And it runs 'bundler' which loads in all of the external dependencies for rails.
@@ -27,7 +27,7 @@ This generates the file structure for an empty rails application. And it runs 'b
 Enter the directory for the new rails app:
 
 ```text
-cd hydra-demo
+cd hydra-demo          # in Vagrant:  cd /vagrant/hydra-demo
 ```
 
 When you type `ls` at the command prompt, you should see a file structure like this:
