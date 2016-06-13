@@ -1,4 +1,4 @@
-This tutorial is tested to work with [hydra](http://rubygems.org/gems/hydra) release version 9.1.0
+This tutorial is tested to work with [hydra](http://rubygems.org/gems/hydra) release version 10.0.0
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Prerequisites
@@ -11,11 +11,11 @@ The tutorial also mentions using [Ruby Version Manager](http://rvm.io), a.k.a RV
 
 # System Requirements
 Your system should have the following installed to successfully complete this tutorial:
-+ [Ruby](http://www.ruby-lang.org/en/) >= 2.1
++ [Ruby](http://www.ruby-lang.org/en/) >= 2.2.4
 + [Rubygems](http://rubygems.org/) >= 2.5.2
 + [Rails](http://rubyonrails.org/)  ~> 4.2
-+ [git](http://git-scm.com/)
-+ [Java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) Development Kit >= 8  
++ [git](http://git-scm.com/) >= 2.7.4
++ [Java](http://openjdk.java.net) Development Kit >= 8  
 
 > *Note:* these requirements are specific to this tutorial, please check the Hydra README.md for additional version compatibility information.
 
