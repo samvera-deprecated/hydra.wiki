@@ -13,17 +13,15 @@ Once you've turned off access controls in step #1, we show you how to tell black
 
 # Steps
 
-### Step 1: Comment out and change the lines that enforce access controls in Blacklight's CatalogController
+### Step 1: Explicitly disable the code that enforces access controls in Blacklight's CatalogController
 
 If you open ```app/controllers/catalog_controller.rb``` and look at the code near lines 8-12 you should see this:
 ```ruby
   # These before_filters apply the hydra access controls
   before_filter :enforce_show_permissions, :only=>:show
-  # This applies appropriate access controls to all solr queries
-  Hydra::SearchBuilder.default_processor_chain += [:add_access_controls_to_solr_params]
 ```
 
-This code tells blacklight to enforce access controls on the search and result view pages.  For the time being we will turn this off by commenting out the before_filter and changing ``` += ``` to ``` -= ``` in order to remove ``` :add_access_controls_to_solr_params ``` from the default_processor_chain, the code should look like this:
+The first line tells blacklight to enforce access controls on result view pages.  For the time being we also need to disable access controls on the query side by adding a line to explicitly remove [-=] access controls in the SearchBuilder default_processor_chain, the code should look like this:
 
 ```ruby
   # These before_filters apply the hydra access controls
