@@ -14,8 +14,7 @@ For developer environments, we have created a `solr_wrapper` and `fcrepo_wrapper
 >
 **WORKSHOPS & HYDRA CAMP** if you're using a VM provided for the workshop, there's probably a copy of solr and fedora already on your VM, follow the instructions your facilitator provides to copy the files instead of having to download them again.  Probably something like
 ```
-cp /var/tmp/solr-6.0.1.zip /tmp
-cp /var/tmp/fcrepo-webapp-4.5.1-jetty-console.jar /tmp
+cp /var/tmp/* /tmp
 ```
 >
 
