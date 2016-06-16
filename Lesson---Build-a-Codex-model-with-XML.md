@@ -51,10 +51,10 @@ This class extends from OmDatastream. OM is a gem that allows us to describe the
 
 ### Step 2: Start the Rails console
 
-Let's take a look at how this class works.  We'll start the rails console by typing 
+Let's take a look at how this class works.  We'll start the rails console by typing: 
 
 ```bash
-$> rails console
+rails console
 ```
 
 (Or you can abbreviate this as ```rails c```.)
