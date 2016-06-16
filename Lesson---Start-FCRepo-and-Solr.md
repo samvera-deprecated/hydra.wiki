@@ -11,7 +11,8 @@ For developer environments, we have created a `solr_wrapper` and `fcrepo_wrapper
 **TIP** *DO NOT* use `solr_wrapper` or `fcrepo_wrapper` for production installations.
 >
 
->
+> 
+<img src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vagrant.png/197px-Vagrant.png' align=left height=60px> 
 **WORKSHOPS & HYDRA CAMP** if you're using a VM provided for the workshop, there's probably a copy of solr and fedora already on your VM, follow the instructions your facilitator provides to copy the files instead of having to download them again.  Probably something like
 ```
 cp /var/tmp/* /tmp
@@ -20,27 +21,42 @@ cp /var/tmp/* /tmp
 
 ### Step 1: Start Solr 
 Open a new terminal window and type:
+
 ```
-cd <hydra-demo app path>
+# cd <hydra-demo app path>
 solr_wrapper -d solr/config/ --collection_name hydra-development
 ```
 
 You can check to see if Solr is started by going to [[http://localhost:8983/]]
 
+> 
+<img src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vagrant.png/197px-Vagrant.png' align=left height=60px> If you're running a VM, remember that in addition to opening a new terminal window, you need to connect to your VM and change to your application directory again:
+```
+vagrant ssh
+cd /vagrant/hydra-demo
+solr_wrapper
+```  
+**ADDITIONAL TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window, or install https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard for Mac OSX.
 >
-**TIP** Running solr_wrapper in a tmux panel can silently fail. Use a separate new terminal window, or install https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard for Mac OSX.
->
-
-
 
 ### Step 2: Start FCRepo
 Open a new terminal window and type:
 
 ```
-fcrepo_wrapper -p 8984
+fcrepo_wrapper
 ```
 
 You can check to see if FCRepo is started by going to [[http://localhost:8984/]]
+
+> 
+<img src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vagrant.png/197px-Vagrant.png' align=left height=60px> Remember to connect to your VM again.  On a VM, you also need to make sure the fedora data directory is not hosted on a shared folder:
+```
+vagrant ssh
+cd /vagrant/hydra-demo
+fcrepo_wrapper -d ~/services/fcrepo-data
+```  
+**ADDITIONAL TIP** If fedora fails on startup, make sure that the data directory `-d` is pointed at an unshared folder.
+>
 
 ### Step 3: Make git ignore the `fcrepo4-data` directory
 
