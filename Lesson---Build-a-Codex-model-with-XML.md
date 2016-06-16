@@ -20,9 +20,9 @@ Once you've created an object and saved it in Fedora, you also want to be able t
 
 ### Step 1: Create an OM Terminology for Codex Metadata
 
-First we'll create a Ruby class that represents this descriptive metadata.  Make a new directory for our datastreams by typing in 
+First we'll create a Ruby class that represents this descriptive metadata.  Make a new directory for our datastreams by typing: 
 ```bash
-$> mkdir app/models/datastreams
+mkdir app/models/datastreams
 ```
 
 Now we'll create a file called `app/models/datastreams/codex_metadata.rb`
