@@ -81,26 +81,15 @@ Alternatively, look at the resource in your browser at [http://127.0.0.1:8984/re
 Either way, you should see RDF that looks like this:
 
 ```text
-<http://127.0.0.1:8984/rest/dev/test-3> a <http://www.w3.org/ns/ldp#RDFSource>,
-     <http://www.w3.org/ns/ldp#Container>,
-     <http://www.jcp.org/jcr/nt/1.0folder>,
-     <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
-     <http://www.jcp.org/jcr/nt/1.0base>,
-     <http://www.jcp.org/jcr/mix/1.0created>,
-     <http://fedora.info/definitions/v4/repository#Container>,
+<http://127.0.0.1:8984/rest/dev/test-3> a <http://fedora.info/definitions/v4/repository#Container>,
      <http://fedora.info/definitions/v4/repository#Resource>,
-     <http://www.jcp.org/jcr/mix/1.0lastModified>,
-     <http://www.jcp.org/jcr/mix/1.0referenceable>;
-   <http://fedora.info/definitions/v4/repository#created> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+     <http://www.w3.org/ns/ldp#RDFSource>,
+     <http://www.w3.org/ns/ldp#Container>;
+   <http://fedora.info/definitions/v4/repository#created> "2016-10-06T20:14:36.861Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/test-3/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
-   <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T23:09:20.012Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#lastModified> "2016-10-06T20:14:36.861Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
-     "fedora:Resource";
-   <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
-   <http://fedora.info/definitions/v4/repository#uuid> "6c2b0f28-f211-4e91-a1e6-59b86d916ad6";
    <http://fedora.info/definitions/v4/repository#writable> true;
    <http://opaquenamespace.org/hydra/pageNumber> 1;
    <http://opaquenamespace.org/hydra/pageText> "Happy families are all alike; every unhappy family is unhappy in its own way.";
