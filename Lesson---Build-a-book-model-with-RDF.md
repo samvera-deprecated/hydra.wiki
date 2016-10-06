@@ -56,27 +56,16 @@ b.save
 => true
 puts b.resource.dump(:ttl)
 
-<http://127.0.0.1:8984/rest/dev/test-1> a <http://www.w3.org/ns/ldp#RDFSource>,
-     <http://www.w3.org/ns/ldp#Container>,
-     <http://www.jcp.org/jcr/nt/1.0folder>,
-     <http://www.jcp.org/jcr/nt/1.0hierarchyNode>,
-     <http://www.jcp.org/jcr/nt/1.0base>,
-     <http://www.jcp.org/jcr/mix/1.0created>,
-     <http://fedora.info/definitions/v4/repository#Container>,
+<http://127.0.0.1:8984/rest/dev/test-1> a <http://fedora.info/definitions/v4/repository#Container>,
      <http://fedora.info/definitions/v4/repository#Resource>,
-     <http://www.jcp.org/jcr/mix/1.0lastModified>,
-     <http://www.jcp.org/jcr/mix/1.0referenceable>;
+     <http://www.w3.org/ns/ldp#RDFSource>,
+     <http://www.w3.org/ns/ldp#Container>;
    <http://purl.org/dc/terms/title> "Anna Karenina";
-   <http://fedora.info/definitions/v4/repository#created> "2015-02-04T20:51:20.337Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#created> "2016-10-06T15:26:50.43Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#createdBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#exportsAs> <http://127.0.0.1:8984/rest/dev/test-1/fcr:export?format=jcr/xml>;
    <http://fedora.info/definitions/v4/repository#hasParent> <http://127.0.0.1:8984/rest/dev>;
-   <http://fedora.info/definitions/v4/repository#lastModified> "2015-02-04T20:51:20.337Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+   <http://fedora.info/definitions/v4/repository#lastModified> "2016-10-06T15:26:50.43Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
    <http://fedora.info/definitions/v4/repository#lastModifiedBy> "bypassAdmin";
-   <http://fedora.info/definitions/v4/repository#mixinTypes> "fedora:Container",
-     "fedora:Resource";
-   <http://fedora.info/definitions/v4/repository#primaryType> "nt:folder";
-   <http://fedora.info/definitions/v4/repository#uuid> "3ed7ee9d-68c7-4b8e-b703-d8a547842aa3";
    <http://fedora.info/definitions/v4/repository#writable> true;
    <http://purl.org/dc/terms/creator> "Tolstoy, Leo";
    <info:fedora/fedora-system:def/model#hasModel> "Book" .
