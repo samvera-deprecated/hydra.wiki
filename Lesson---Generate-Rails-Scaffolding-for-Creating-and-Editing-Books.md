@@ -62,7 +62,7 @@ Now you need to tell your hydra application how to display multivalued fields in
 In `app/views/books/show.html.erb` find the lines that display the author field.
 ```erb
   <p>
-    <b>Author:</b>
+    <strong>Author:</strong>
     <%= @book.author %>
   </p>
 ```
@@ -70,7 +70,7 @@ In `app/views/books/show.html.erb` find the lines that display the author field.
 We want to make these lines iterate over the values returned by `@book.author` and put them in a list
 ```erb
 <p>
-  <b>Author(s):</b>
+  <strong>Author(s):</strong>
   <ul>
     <% @book.author.each do |author|%>
       <li><%= author %></li>
