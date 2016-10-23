@@ -24,7 +24,7 @@ class Book < ActiveFedora::Base
 end
 ```
 
-This class extends from ActiveFedora::Base the abstract class which all ActiveFedora models should descend.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each Book.   Author is similar, except it uses the Dublin Core RDF 'creator' predicate.
+This class extends from ActiveFedora::Base the abstract class from which all ActiveFedora models should descend.  The code says, create one property called title, which will be expressed in RDF using the Dublin Core RDF title predicate.  Since multiple is set to false, there may only be one title on each Book.   Author is similar, except it uses the Dublin Core RDF 'creator' predicate.
 
 ### Step 2: Start the Rails console
 
