@@ -21,7 +21,7 @@ If you open ```app/controllers/catalog_controller.rb``` and look at the code nea
   before_filter :enforce_show_permissions, :only=>:show
 ```
 
-The first line tells blacklight to enforce access controls on result view pages.  For the time being we also need to disable access controls on the query side by adding a line to explicitly remove [-=] access controls in the SearchBuilder default_processor_chain, the code should look like this:
+The first line tells blacklight to enforce access controls on result view pages.  For the time being we also need to disable access controls on the query side by adding a line to explicitly remove [-=] access controls in the SearchBuilder default_processor_chain. The code should look like this:
 
 ```ruby
   # These before_filters apply the hydra access controls
