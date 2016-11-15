@@ -11,7 +11,7 @@ All of our code is hosted on Github in the [projecthydra](https://github.com/pro
 ### For New and Potential Adopters:
 * New adopters and potential adopters may find the pages here useful: http://projecthydra.org/
 * See Hydra Heads (Known Implementations) for more information about each of the Hydra Heads.
-* Developers may find the [Hydra-Head Walkthrough](https://github.com/projecthydra/hydra-head/wiki/Code4lib-walkthrough) useful.
+* Developers may find [Dive Into Hydra](https://github.com/projecthydra/hydra/wiki/Dive-into-Hydra) useful.
 
 ### For Architecture Level:
 * See the Duraspace projecthydra wikis for information at the architecture level: http://wiki.duraspace.org/display/hydra/
