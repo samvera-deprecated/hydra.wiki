@@ -17,7 +17,6 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 - [Developer documentation](https://github.com/projecthydra/hydra/wiki/For-Developers)
 - [Technical Framework and its Parts](https://wiki.duraspace.org/display/hydra/Technical+Framework+and+its+Parts)
 - [API Documentation](http://rdoc.info/github/projecthydra/hydra-head/)
-- [[Rake Tasks in Hydra Head]]
 - [Understanding Hydra Access Controls](https://github.com/projecthydra/hydra-head/wiki/Access-Controls)
 - [Filtering Search Results With Hydra Access Controls](https://github.com/projecthydra/hydra-head/wiki/Filtering-search-results-with-hydra-access-controls)
 - [File Uploads](https://github.com/projecthydra/hydra-head/wiki/File-uploads)
