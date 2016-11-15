@@ -1,4 +1,4 @@
-*This tutorial is written for Hydra-Head 4 and Fedora 3, fairly out-of-date. Do not take this word-for-word or expect that the examples will work. However, it is a useful introduction to all the pieces involved in content modification, including tests. If you want to take over maintenance of this page, please do so.*
+*This tutorial is only known to work with Hydra-Head 4 and Fedora 3. However, it is a useful introduction to all the pieces involved in content modification, including tests. Do not take this word-for-word or expect that examples will work. If you want to take over maintenance of this page, please do so.*
 
 h1. Adding a Content Type to Your Hydra Application:  Journal Article Example
 
