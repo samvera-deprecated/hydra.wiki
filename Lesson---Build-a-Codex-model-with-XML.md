@@ -1,3 +1,5 @@
+> Note that this chapter of the tutorial no longer works with ActiveFedora 10. It fails at Step 4, due to the deprecation of ActiveFedora::Base#contains. This chapter should be skipped if using ActiveFedora 10. You can check which version of ActiveFedora you are using by issuing `bundle show | grep active-fedora`.
+
 # Goals
 * Define a simple OM (Opinionated Metadata) Terminology for Codex Metadata that will be saved as an XML file attachment to our object (formerly known as a Datastream)
 * Start the Rails console and run code interactively in the console
