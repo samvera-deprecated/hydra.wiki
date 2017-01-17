@@ -26,7 +26,7 @@ bundle install
 ```
 
 >
-**NOTE:** The Hydra gem currently has a dependency pinned on an older version of Nokogiri that may cause errors in your `bundle install` depending on which version of rails you have installed.  If you receive and error that looks something like **Bundler could not find compatible versions for gem "nokogiri":**, try running `bundle update nokogiri` and then re-run `bundle install`
+**NOTE:** The Hydra gem currently has a dependency pinned on an older version of Nokogiri that may cause errors when running `bundle install` depending on which version of rails you have installed.  If you receive and error that looks something like **Bundler could not find compatible versions for gem "nokogiri":**, try running `bundle update nokogiri` instead of `bundle install`.
 >
 
 Check which files have been changed:
