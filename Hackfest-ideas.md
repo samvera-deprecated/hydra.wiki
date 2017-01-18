@@ -10,6 +10,7 @@ Here are some projects we the community could get started if we had some time to
 - Use Raptor (https://ruby-rdf.github.io/rdf-raptor/) to speed up ActiveFedora
 - Store ACLs as hash code resources. This should reduce the number of LDP requests.
 - Dynamically configure metadata for Hyrax (see https://github.com/projectblacklight/blacklight/pull/1417)
+- Write documentation for how to use XML with Hydra 10+
 
 
 Past projects:
