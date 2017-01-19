@@ -6,7 +6,7 @@
 
 **Note:** This lesson is roughly covers the [Getting Started](http://curriculum.railsbridge.org/curriculum/getting_started) and [Create A New Git Repo](http://curriculum.railsbridge.org/curriculum/create_a_new_git_repo) steps in the RailsBridge Curriculum.
 
-This lesson assumes you are using a **4.2.x version of rails**.  To avoid confusion, it's better to have a clean gemset with only one version of rails installed.  Most people use either [RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
+This lesson assumes you are using a **5.0.x version of rails**.  To avoid confusion, it's better to have a clean gemset with only one version of rails installed.  Most people use either [RVM](http://rvm.io) or [rbenv](https://github.com/sstephenson/rbenv) to handle gemsets and ruby versions.
 
 The first step to creating a Hydra Head, or any other type of Rails Application, is to generate the basic skeleton of the application code.
 
@@ -19,7 +19,7 @@ We'll also initialize our Git repository in this lesson so we can track incremen
 Once you have installed a suitable rails gem (4.2.6 has been tested for this tutorial, change the version number in the command below to use a different version), begin by using it to generate a new rails application.  You can choose any name for your application.  In this tutorial we are calling it hydra-demo 
 
 ```text
-rails _4.2.6_ new hydra-demo   # in Vagrant:  rails new /vagrant/hydra-demo
+rails _5.0_ new hydra-demo   # in Vagrant:  rails new /vagrant/hydra-demo
 ```
 
 This generates the file structure for an empty rails application. And it runs 'bundler' which loads in all of the external dependencies for rails.
