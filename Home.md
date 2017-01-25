@@ -8,9 +8,8 @@ This wiki is targeted towards developers who are implementing Hydra Heads. The [
 ## Getting Started
 
 - **Tutorial:** [[Dive into Hydra]]
-- **Tutorial:** [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM)
+- **Tutorial:** [Dive into Hydra Works](https://github.com/projecthydra/hydra-works/wiki/Dive-into-Hydra-Works)
 - **Tutorial:** [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra)
-
 
 ## Documentation
 
