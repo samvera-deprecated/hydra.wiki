@@ -2,7 +2,7 @@ Here are some projects we the community could get started if we had some time to
 
 - Memory adapter for active fedora.
 - AngularJS editor (replacement/substitute for hydra-editor)
-- Put [Oargun](https://github.com/curationexperts/oargun) metadata into a plugin/add-on for Sufia
+- Put [Oargun](https://github.com/curationexperts/oargun) metadata into a plugin/add-on for Hyrax
 - Linked Data Caching - Explore Apache Stanbol maybe?
 - A recipe for deploying the stack with Docker
 - Service wrapper for that can startup multiple services (e.g. Solr 5, Fedora 4, Marmotta?) with one command
