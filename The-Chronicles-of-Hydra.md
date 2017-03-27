@@ -1,6 +1,6 @@
 This is the history of major technological changes in the Hydra stack.
 
-* Blacklight
+* 2006. Blacklight started
 * June 2006. Mediashelf founded
 * January 2007. Fedora REST API
 * 2007\. ActiveFedora created by Mediashelf.
