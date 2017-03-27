@@ -13,10 +13,10 @@ This is the history of major technological changes in the Hydra stack.
 * Fall 2012. Sufia, a Rails engine, was extracted from Penn State's ScholarSphere application
 * Spring 2013. Hydra-editor created for Tufts. It is later adopted by Sufia & CurationConcerns.
 * Spring 2013. Curate, a Rails engine, was created to be an easy to use solution (like Sufia), with works that have multiple files. It uses Sufia's models and jobs.
-* Spring 2013. hydra-collections gem started (possibly extracted from Sufia)
-* Summer 2013. hydra-derivatives was started (possibly extracted from Sufia)
+* Spring 2013. hydra-collections gem started (extracted from Sufia)
+* Summer 2013. hydra-derivatives was started (extracted from Sufia)
 * Winter 2013. Fedora 4 was started.
-* Spring 2014. Worthwhile, a Rails engine, was extracted from Curate. It uses Sufia models
+* Spring 2014. Worthwhile, a Rails engine, was extracted from Curate. It uses Sufia's models.
 * Fall 2014. Work for Hydra to support Fedora 4 sponsored by Penn State.  This went into ActiveFedora 9.
 * Spring 2015. Portland Common Data Model (PCDM) was created.  Work on the hydra-pcdm and hydra-works gem began.
 * Spring 2015. Sufia 6 released. This is the first release of Sufia on Fedora 4.
