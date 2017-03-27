@@ -3,8 +3,8 @@ This is the history of major technological changes in the Hydra stack.
 * Blacklight
 * June 2006. Mediashelf founded
 * January 2007. Fedora REST API
-* 2007. ActiveFedora created by Mediashelf.
-* 2008. University of Hull, University of Virginia & Stanford create Hydra. Mediashelf invited to join.
+* 2007\. ActiveFedora created by Mediashelf.
+* 2008\. University of Hull, University of Virginia & Stanford create Hydra. Mediashelf invited to join.
 * Summer 2011. Rails 2 -> 3 upgrade. ActiveFedora3
 * Summer 2011. Hydra as an engine
 * Spring 2012. Active Fedora is refactored to look and behave much like ActiveRecord. Released as ActiveFedora 4?.
