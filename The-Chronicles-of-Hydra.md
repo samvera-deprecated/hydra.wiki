@@ -24,4 +24,4 @@ This is the history of major technological changes in the Hydra stack.
 * Spring 2016 hydra-collections merged back into curation_concerns.
 * Summer 2016 Sufia 7 released. This release of Sufia depended on CurationConcerns an added works with multiple files. Additionally this uses PCDM.
 * Fall 2016. Sipity workflows was extracted from Notre Dame's Sipity project and moved into CurationConcerns (later Sufia & Hyrax)
-* Spring 2017. Hyrax a gem that merges Sufia & CurationConcerns together. This change was made because Sufia developers had to work across gem boundaries and this enables consolidation of the communities efforts.
+* Spring 2017. Hyrax, a Rails engine, that merges Sufia & CurationConcerns together is created. This effort was undertaken because Sufia developers had to work across gem boundaries and this enables consolidation of the communities efforts.
