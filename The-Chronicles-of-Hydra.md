@@ -11,6 +11,7 @@ This is the history of major technological changes in the Hydra stack.
 * Spring 2012. ActiveFedora is refactored to look and behave much like ActiveRecord. Released as ActiveFedora 4?.
 * Summer/Fall 2012. Split the hydra-head gem into hydra-access-controls & hydra-core
 * Fall 2012. Sufia, a Rails engine, was extracted from Penn State's ScholarSphere application
+* February 2013. Sufia 1.0 is released.
 * Spring 2013. Hydra-editor created for Tufts. It is later adopted by Sufia & CurationConcerns.
 * Spring 2013. Curate, a Rails engine, was created to be an easy to use solution (like Sufia), with works that have multiple files. It uses Sufia's models and jobs.
 * Spring 2013. hydra-collections gem started (extracted from Sufia)
