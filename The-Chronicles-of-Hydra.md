@@ -15,6 +15,7 @@ This is the history of major technological changes in the Hydra stack.
 * Spring 2013. Hydra-editor created for Tufts. It is later adopted by Sufia & CurationConcerns.
 * Spring 2013. Curate, a Rails engine, was created to be an easy to use solution (like Sufia), with works that have multiple files. It uses Sufia's models and jobs.
 * Spring 2013. hydra-collections gem started (extracted from Sufia)
+* May 2013. Avalon 1.0 is released. (Based on hydra-head, Fedora 3)
 * Summer 2013. hydra-derivatives was started (extracted from Sufia)
 * Winter 2013. Fedora 4 was started.
 * Spring 2014. Worthwhile, a Rails engine, was extracted from Curate. It uses Sufia's models.
