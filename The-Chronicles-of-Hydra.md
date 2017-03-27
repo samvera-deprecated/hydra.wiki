@@ -23,6 +23,8 @@ This is the history of major technological changes in the Hydra stack.
 * Summer 2015. CurationConcerns is created from Worthwhile. PCDM added. Work begins to base Sufia atop CurationConcerns.
 * November - December 2015. Blacklight-access-controls was extracted from hydra-access-controls.  This enabled Blackight applications that filtered on indexed access controls. Originally created for Penn State for their ETD application.
 * Spring 2016. hydra-collections merged back into curation_concerns.
-* Summer 2016. Sufia 7 released. This release of Sufia depended on CurationConcerns an added works with multiple files. Additionally this uses PCDM.
-* Fall 2016. Sipity workflows was extracted from Notre Dame's Sipity project and moved into CurationConcerns (later Sufia & Hyrax)
-* Spring 2017. Hyrax, a Rails engine, that merges Sufia & CurationConcerns together is created. This effort was undertaken because Sufia developers had to work across gem boundaries and this enables consolidation of the communities efforts.
+* Summer 2016. Sufia 7 released. This release of Sufia depended on CurationConcerns and added PCDM-based works with multiple files.
+* Fall 2016. Sipity workflows were extracted from Notre Dame's Sipity project and moved into CurationConcerns (later Sufia & Hyrax)
+* December 2016. Hyrax, a Rails engine, that merges Sufia & CurationConcerns together is created. This effort was undertaken because Sufia developers had to work across gem boundaries and this enables consolidation of the communities efforts. The Hyku application moves from using Sufia 7.3 to Hyrax.
+* March 2017: Hyrax 1.0 is released
+* February 2017. Plum, a CurationConcerns-based application, is migrated to Hyrax and begins to define the requirements for Hyrax 2.0
