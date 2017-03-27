@@ -6,9 +6,9 @@ This is the history of major technological changes in the Hydra stack.
 * 2007. ActiveFedora created by Mediashelf.
 * 2008. University of Hull, University of Virginia & Stanford create Hydra. Mediashelf invited to join.
 * Summer 2011. Rails 2 -> 3 upgrade. ActiveFedora3
-* Hydra as an engine
-* Active Fedora is refactored to look and behave much like ActiveRecord. Released as ActiveFedora 4?.
-* Fall 2012. Split the hydra-head gem into hydra-access-controls & hydra-core
+* Summer 2011. Hydra as an engine
+* Spring 2012. Active Fedora is refactored to look and behave much like ActiveRecord. Released as ActiveFedora 4?.
+* Summer/Fall 2012. Split the hydra-head gem into hydra-access-controls & hydra-core
 * Fall 2012. Sufia an engine was extracted from Penn State's Scholarsphere application
 * Spring 2013. Hydra-editor created for Tufts. It is later adopted by Sufia & CurationConcerns.
 * Spring 2013. Curate an engine was created to be an easy to use solution (like Sufia), with works that have multiple files.
