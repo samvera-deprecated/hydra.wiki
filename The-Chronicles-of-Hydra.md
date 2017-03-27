@@ -19,7 +19,7 @@ This is the history of major technological changes in the Hydra stack.
 * Fall 2014. Work for Hydra to support Fedora 4 sponsored by Penn State.  This went into ActiveFedora 9.
 * Spring 2015. Portland Common Data Model (PCDM) was created.  Work on the hydra-pcdm and hydra-works gem began.
 * Spring 2015. Sufia 6 released. This is the first release of Sufia on Fedora 4.
-* Summer 2015. Worthwhile becomes curation_concerns.
+* Summer 2015. Worthwhile morphed into CurationConcerns. PCDM added.
 * November - December 2015. Blacklight-access-controls was extracted from hydra-access-controls.  This enabled Blackight applications that filtered on indexed access controls. Originally created for Penn State for their ETD application.
 * Spring 2016. hydra-collections merged back into curation_concerns.
 * Summer 2016. Sufia 7 released. This release of Sufia depended on CurationConcerns an added works with multiple files. Additionally this uses PCDM.
