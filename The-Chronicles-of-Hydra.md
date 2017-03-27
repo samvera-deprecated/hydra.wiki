@@ -3,15 +3,16 @@ This is the history of major technological changes in the Hydra stack.
 * 2006\. Blacklight started
 * June 2006. Mediashelf founded
 * January 2007. Fedora REST API
+* April 2007. Blacklight made public by UVa
 * 2007\. ActiveFedora created by Mediashelf.
 * 2008\. University of Hull, University of Virginia & Stanford create Hydra. Mediashelf invited to join.
 * Summer 2011. Rails 2 -> 3 upgrade. ActiveFedora 3
-* Summer 2011. Hydra as an engine
-* Spring 2012. Active Fedora is refactored to look and behave much like ActiveRecord. Released as ActiveFedora 4?.
+* Summer 2011. Hydra-head as an engine
+* Spring 2012. ActiveFedora is refactored to look and behave much like ActiveRecord. Released as ActiveFedora 4?.
 * Summer/Fall 2012. Split the hydra-head gem into hydra-access-controls & hydra-core
-* Fall 2012. Sufia, a Rails engine, was extracted from Penn State's Scholarsphere application
+* Fall 2012. Sufia, a Rails engine, was extracted from Penn State's ScholarSphere application
 * Spring 2013. Hydra-editor created for Tufts. It is later adopted by Sufia & CurationConcerns.
-* Spring 2013. Curate, a Rails engine, was created to be an easy to use solution (like Sufia), with works that have multiple files.
+* Spring 2013. Curate, a Rails engine, was created to be an easy to use solution (like Sufia), with works that have multiple files. It uses Sufia's models and jobs.
 * Spring 2013. hydra-collections gem started (possibly extracted from Sufia)
 * Summer 2013. hydra-derivatives was started (possibly extracted from Sufia)
 * Winter 2013. Fedora 4 was started.
