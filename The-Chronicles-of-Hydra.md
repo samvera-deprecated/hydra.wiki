@@ -19,7 +19,7 @@ This is the history of major technological changes in the Hydra stack.
 * Spring 2014. Worthwhile, a Rails engine, was extracted from Curate. It uses Sufia's models.
 * Fall 2014. Work for Hydra to support Fedora 4 sponsored by Penn State.  This went into ActiveFedora 9.
 * Spring 2015. Portland Common Data Model (PCDM) was created.  Work on the hydra-pcdm and hydra-works gem began.
-* Spring 2015. Sufia 6 released. This is the first release of Sufia on Fedora 4.
+* Spring 2015. Sufia 6 released. This is the first release of Sufia on Fedora 4. (This was the first front-end to use Fedora 4, and Penn State's ScholarSphere is among the first production Fedora 4 applications.)
 * Summer 2015. Worthwhile morphed into CurationConcerns. PCDM added.
 * November - December 2015. Blacklight-access-controls was extracted from hydra-access-controls.  This enabled Blackight applications that filtered on indexed access controls. Originally created for Penn State for their ETD application.
 * Spring 2016. hydra-collections merged back into curation_concerns.
