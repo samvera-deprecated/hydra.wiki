@@ -21,7 +21,7 @@ This is the history of major technological changes in the Hydra stack.
 * Spring 2015. Sufia 6 released. This is the first release of Sufia on Fedora 4.
 * Summer 2015. Worthwhile becomes curation_concerns.
 * November - December 2015. Blacklight-access-controls was extracted from hydra-access-controls.  This enabled Blackight applications that filtered on indexed access controls. Originally created for Penn State for their ETD application.
-* Spring 2016 hydra-collections merged back into curation_concerns.
-* Summer 2016 Sufia 7 released. This release of Sufia depended on CurationConcerns an added works with multiple files. Additionally this uses PCDM.
+* Spring 2016. hydra-collections merged back into curation_concerns.
+* Summer 2016. Sufia 7 released. This release of Sufia depended on CurationConcerns an added works with multiple files. Additionally this uses PCDM.
 * Fall 2016. Sipity workflows was extracted from Notre Dame's Sipity project and moved into CurationConcerns (later Sufia & Hyrax)
 * Spring 2017. Hyrax, a Rails engine, that merges Sufia & CurationConcerns together is created. This effort was undertaken because Sufia developers had to work across gem boundaries and this enables consolidation of the communities efforts.
