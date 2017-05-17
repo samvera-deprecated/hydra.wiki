@@ -60,15 +60,11 @@ cd ..
 rm -rf hydra-demo
 rails new hydra-demo -T
 cd hydra-demo/
-git init .
-git commit -m 'Initial rails 5.x app, without tests'
 echo 'gem "rspec-rails", :group => [:development, :test]' >> Gemfile
 bundle install
 rails generate rspec:install
 rake db:migrate && rake db:test:prepare
 rake spec
-git add .
-git commit -m 'add, init and run rspec'
 ```
 
 ### Step 2: Initialize your git repository
