@@ -48,7 +48,7 @@ Find the line in your Gemfile that has ```# gem 'therubyracer', platforms: :ruby
 
 Now save the Gemfile and run ```bundle install```. This tells bundler to update your dependencies to reflect the change in your Gemfile.
 
-Alternatively, a Node.js runtime will be resolved without adding `therubyracer`. Joyent maintains simple instructions for [installing Node.js with various Linux package managers](https://github.com/joyent/node/wiki/installing-node.js-via-package-manager).
+Alternatively, a Node.js runtime will be resolved without adding `therubyracer`. See the Node.js instructions for [installing Node.js with package managers](https://nodejs.org/en/download/package-manager/).
 
 
 ### Step 2: Initialize your git repository
