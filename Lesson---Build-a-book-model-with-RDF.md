@@ -36,7 +36,7 @@ rails console
 
 (Or you can abbreviate this as ```rails c```.)
 
-You should see something like `Loading development environment (Rails 4.2.0)`.  Now you're in a "[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)", or *interactive ruby console* that has all of your Rails application's code and configuration loaded. 
+You should see something like `Loading development environment (Rails 5.x.x)`.  Now you're in a "[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)", or *interactive ruby console* that has all of your Rails application's code and configuration loaded. 
 
 ### Step 3: In the console, create a Book object
 
