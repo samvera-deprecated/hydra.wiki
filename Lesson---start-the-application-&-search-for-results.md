@@ -27,7 +27,7 @@ development:
 
 ### Step 2: Start the Rails server
 
-Now, let's see our model on the web.  You can start 'webrick', a development server that comes with rails by typing:
+Now, let's see our model on the web.  You can start 'Puma', a development server that comes with rails by typing:
 
 ```bash
 rails server -b 0.0.0.0
