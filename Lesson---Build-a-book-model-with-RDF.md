@@ -85,7 +85,7 @@ Finally we'll get the Fedora URI and the abbreviated version (`id`) of the objec
 
 ```text
 b.uri
-=> "http://127.0.0.1:8984/rest/dev/test-1"
+=> #<RDF::URI:0x2aab26ca2f78 URI:http://127.0.0.1:8984/rest/dev/test-1>
 b.id
 => "test-1"
 ```
