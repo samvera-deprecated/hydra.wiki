@@ -14,6 +14,6 @@ Here are some projects we the community could get started if we had some time to
 
 
 Past projects:
-- Extract the shared methods out of ActiveFedora::Base (Core) and ActiveFedora::File. Several commits around 24 June 2015 https://github.com/projecthydra/active_fedora/commit/bc551d68f81d9dc10f45f652cd01dba36a158897
+- Extract the shared methods out of ActiveFedora::Base (Core) and ActiveFedora::File. Several commits around 24 June 2015 https://github.com/samvera/active_fedora/commit/bc551d68f81d9dc10f45f652cd01dba36a158897
 - Replace Sufia's queuing with ActiveJob (done for Sufia 7 / CurationConcerns)
 - Replace jetty_wrapper with solr_wrapper and fcrepo_wrapper (Spring 2016 dev retreat)

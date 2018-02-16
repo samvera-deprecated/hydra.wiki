@@ -15,11 +15,11 @@ Terminology note:  the Hydra and Blacklight gems are engines plugins for Rails a
 
 h4. The Vanilla, Freshly Created Hydra Application
 
-By following the instructions of the "README":https://github.com/projecthydra/hydra-head/blob/master/README.textile, "Getting Started":https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started and so on, you should have gotten to a running rails application, with the default rails home page.
+By following the instructions of the "README":https://github.com/samvera/hydra-head/blob/master/README.textile, "Getting Started":https://github.com/samvera/hydra-head/wiki/How-to-Get-Started and so on, you should have gotten to a running rails application, with the default rails home page.
 
 h2. Making local changes to your Hydra Application
 
-In order to make it easy to get any new functionality added to the hydra stack (see "README":http://hudson.projecthydra.org/job/hydra-head-rails3-plugin/Documentation/file.README.html), while retaining your Hydra application's localizations, your local hydra application code should be set up to override the upstream Hydra stack code. 
+In order to make it easy to get any new functionality added to the hydra stack, while retaining your Hydra application's localizations, your local hydra application code should be set up to override the upstream Hydra stack code. 
 
 Luckily, rails engines has made this easy - the Hydra code is organized so your localizations are kept separate from the core hydra application code.
 
@@ -305,7 +305,7 @@ h4. (1) Write the test.
 
 Write the cucumber tests for the facets you want
 
-Create a file in your features directory called homepage_facets.feature and put the following feature description in it.  Note that this cucumber test is assuming you have imported the Hydra sample/fixture objects. To import sample/fixture objects follow the "Import some Sample Content" instructions in "Out of the Box Tour":https://github.com/projecthydra/hydra-head/wiki/Out-of-the-Box-Tour.
+Create a file in your features directory called homepage_facets.feature and put the following feature description in it.  Note that this cucumber test is assuming you have imported the Hydra sample/fixture objects. To import sample/fixture objects follow the "Import some Sample Content" instructions in "Out of the Box Tour":https://github.com/samvera/hydra-head/wiki/Out-of-the-Box-Tour.
 
 <pre>
   Feature: Homepage Facets

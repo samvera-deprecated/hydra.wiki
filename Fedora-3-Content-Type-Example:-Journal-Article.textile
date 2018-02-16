@@ -4,7 +4,7 @@ h1. Adding a Content Type to Your Hydra Application:  Journal Article Example
 
 h2. Before You Begin
 
-This document assumes you have read "How to Get Started":https://github.com/projecthydra/hydra-head/wiki/How-to-Get-Started
+This document assumes you have read "How to Get Started":https://github.com/samvera/hydra-head/wiki/How-to-Get-Started
 
 h3. What you will learn from this document
 
@@ -304,7 +304,7 @@ class JournalArticleModsDatastream < ActiveFedora::NokogiriDatastream
 
   # This defines what the default xml should look like when you create empty MODS datastreams.
   # We are reusing the ModsArticle xml_template that Hydra provides, but you can make this method return any xml you desire.
-  # See the API docs for more info. http://rubydoc.info/github/projecthydra/om/OM/XML/Container/ClassMethods#xml_template-instance_method
+  # See the API docs for more info. http://rubydoc.info/github/samvera/om/OM/XML/Container/ClassMethods#xml_template-instance_method
   def self.xml_template
     return Hydra::ModsArticle.xml_template
   end
@@ -336,7 +336,7 @@ Try deleting lines from the datastream definition or changing values in the fixt
 
 h4. rightsMetadata -- The Hydra Rights Metadata Datastream
 
-The hydra-head plugin provides a class definition for the rightsMetadata datastream, so you won't have to define the OM Terminology yourself.  The definition is in the hydra-head plugin code in "lib/fedora_migrate/rights_metadata.rb":https://github.com/projecthydra-labs/fedora-migrate/blob/master/lib/fedora_migrate/rights_metadata.rb.
+The hydra-head plugin provides a class definition for the rightsMetadata datastream, so you won't have to define the OM Terminology yourself.  The definition is in the hydra-head plugin code in "lib/fedora_migrate/rights_metadata.rb":https://github.com/samvera-labs/fedora-migrate/blob/master/lib/fedora_migrate/rights_metadata.rb.
 
 Here's an example of what rightsMetadata XML looks like:
 
@@ -713,8 +713,8 @@ h3. The _index partial
 
 h2. Hydra Modeling Conventions
 
-See "Hydra Modeling Conventions":https://github.com/projecthydra/hydra-head/wiki/Models---Hydra-Conventions
+See "Hydra Modeling Conventions":https://github.com/samvera/hydra-head/wiki/Models---Hydra-Conventions
 
 h2. For Further Information
 
-See "Reference":https://github.com/projecthydra/hydra-head/wiki/Reference for more links.
+See "Reference":https://github.com/samvera/hydra-head/wiki/Reference for more links.

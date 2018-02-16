@@ -16,7 +16,7 @@ We will use the Rails scaffold generator to set up the routes, Controller and Vi
 
 **Note:** If you are not familiar with the ideas of Controllers, Views and routes, or aren't familiar with the Rails scaffold generator, go through the [Railsbridge Curriculum](http://curriculum.railsbridge.org/curriculum/curriculum) and then come back to this lesson.  You might also want to read the [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html) guide.
 
-Tell the generator to build scaffolding for the Book model and make it assume books have `title` and `author` attributes like the ones we set up earlier in [Lesson Build a book model with RDF](https://github.com/projecthydra/hydra/wiki/Lesson---Build-a-book-model-with-RDF).
+Tell the generator to build scaffolding for the Book model and make it assume books have `title` and `author` attributes like the ones we set up earlier in [Lesson Build a book model with RDF](https://github.com/samvera/hydra/wiki/Lesson---Build-a-book-model-with-RDF).
 ```text
 rails generate scaffold Book title:string author:string
 ```
@@ -179,7 +179,7 @@ git commit -m "Handling multivalued author fields"
 
 Based on the concepts in steps 1-7, determine whether you want 'Title' to display as a single or multi-valued field and make appropriate edits to the 'show' view and '_form' partial on your own.
 
-In general, you might not want to build all the views to edit your metadata by hand.  The [hydra-editor](https://github.com/projecthydra/hydra-editor) gem is used by many hydra adopters as a way to handle providing metadata editing forms without having to hand-code for each field.  It also provides javascript support for repeating fields like our author field above so you can add multiple values to a single term without having to save each time.
+In general, you might not want to build all the views to edit your metadata by hand.  The [hydra-editor](https://github.com/samvera/hydra-editor) gem is used by many hydra adopters as a way to handle providing metadata editing forms without having to hand-code for each field.  It also provides javascript support for repeating fields like our author field above so you can add multiple values to a single term without having to save each time.
 
 # Next Step
-Proceed to additional hydra tutorials including [Tame your RDF Metadata with ActiveFedora](https://github.com/projecthydra/active_fedora/wiki/Tame-your-RDF-Metadata-with-ActiveFedora) [Tame Your XML With OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) and [Access Controls with Hydra](https://github.com/projecthydra/hydra-head/wiki/Access-Controls-with-Hydra) or go back to explore other [Dive into Hydra](Dive into Hydra#bonus) tutorial bonus lessons.
+Proceed to additional hydra tutorials including [Tame your RDF Metadata with ActiveFedora](https://github.com/samvera/active_fedora/wiki/Tame-your-RDF-Metadata-with-ActiveFedora) [Tame Your XML With OM](https://github.com/samvera/om/wiki/Tame-your-XML-with-OM) and [Access Controls with Hydra](https://github.com/samvera/hydra-head/wiki/Access-Controls-with-Hydra) or go back to explore other [Dive into Hydra](Dive into Hydra#bonus) tutorial bonus lessons.

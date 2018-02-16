@@ -1,37 +1,37 @@
-[Hydra](https://github.com/projecthydra/hydra/wiki)
+[Hydra](https://github.com/samvera/hydra/wiki)
 
-[Sufia](https://github.com/projecthydra/sufia/wiki)
+[Sufia](https://github.com/samvera/sufia/wiki)
 
-[Curation Concerns](https://github.com/projecthydra/curation_concerns/wiki)
+[Curation Concerns](https://github.com/samvera/curation_concerns/wiki)
 
 [Blacklight](https://github.com/projectblacklight/blacklight/wiki)
 
-[Hydra-Works](https://github.com/projecthydra/hydra-works/wiki)
+[Hydra-Works](https://github.com/samvera/hydra-works/wiki)
 
-[PCDM](https://github.com/projecthydra/hydra-pcdm/wiki)
+[PCDM](https://github.com/samvera/hydra-pcdm/wiki)
 
-[Active Fedora](https://github.com/projecthydra/active_fedora/wiki)
+[Active Fedora](https://github.com/samvera/active_fedora/wiki)
 
 [Active Triples](https://github.com/ActiveTriples/ActiveTriples/wiki)
 
-[LDP (readme)](https://github.com/projecthydra/ldp)
+[LDP (readme)](https://github.com/samvera/ldp)
 
-[Browse-Everything](https://github.com/projecthydra/browse-everything/wiki)
+[Browse-Everything](https://github.com/samvera/browse-everything/wiki)
 
-[Solrizer](https://github.com/projecthydra/solrizer/wiki)
+[Solrizer](https://github.com/samvera/solrizer/wiki)
 
 [fcrepo-wrapper (readme)](https://github.com/cbeer/fcrepo_wrapper)
 
 [solr-wrapper (readme)](https://github.com/cbeer/solr_wrapper)
 
-[Om](https://github.com/projecthydra/om/wiki)
+[Om](https://github.com/samvera/om/wiki)
 
 [Nom-xml (readme)](https://github.com/cbeer/nom-xml)
 
-[Hydra-Editor](https://github.com/projecthydra/hydra-editor/wiki/General-Use)
+[Hydra-Editor](https://github.com/samvera/hydra-editor/wiki/General-Use)
 
-[Hydra File Characterization (readme)](https://github.com/projecthydra/hydra-file_characterization)
+[Hydra File Characterization (readme)](https://github.com/samvera/hydra-file_characterization)
 
-[JettyWrapper](https://github.com/projecthydra/jettywrapper/wiki)
+[JettyWrapper](https://github.com/samvera/jettywrapper/wiki)
 
-[Rubydora](https://github.com/projecthydra/rubydora/wiki/General-Use)
+[Rubydora](https://github.com/samvera/rubydora/wiki/General-Use)

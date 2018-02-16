@@ -49,7 +49,7 @@ end
 
 This class extends from OmDatastream. OM is a gem that allows us to describe the format of an xml file and access properties. We are using OM by calling the `set_terminology` method.  The xml_template method tells OM how to create a new xml document for this class. 
 
-**Tip:** If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) Tutorial.
+**Tip:** If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/samvera/om/wiki/Tame-your-XML-with-OM) Tutorial.
 
 ### Step 2: Start the Rails console
 
@@ -253,7 +253,7 @@ If you refresh the document result from solr ([[http://localhost:8983/solr/hydra
 
 ```
 
-**Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/projecthydra/solrizer). You can read about them in the [solrizer documentaton](https://github.com/projecthydra/hydra-head/wiki/Solr-Schema). In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
+**Aside:** The strange suffixes on the field names are provided by [solrizer](http://github.com/samvera/solrizer). You can read about them in the [solrizer documentaton](https://github.com/samvera/hydra-head/wiki/Solr-Schema). In short, the **_tesim** suffix tells Solr to treat the values as _**t**ext_ in the _**e**nglish_ language that should be _**s**tored_, _**i**ndexed_ and allowed to be _**m**ultivalued_. This _tesim suffix is a useful catch-all that gets your searches working predictably with minimal fuss. As you encounter cases where you need to index your content in more nuanced ways, there are ways to change these suffixes in order to achieve different results in Solr.
 
 #### Why doesn't the Book show up in Blacklight?
 
@@ -271,4 +271,4 @@ git commit -m "Create a codex model and a datastream"
 # Next Step
 Go on to [[Lesson - Make Blacklight Return Search Results]] or return to the [[Dive into Hydra]] page.
 
-If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) Tutorial.
+If you want to learn about OM Terminologies and how they work, visit the [Tame your XML with OM](https://github.com/samvera/om/wiki/Tame-your-XML-with-OM) Tutorial.
